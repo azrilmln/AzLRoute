@@ -1,167 +1,176 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="780" viewBox="0 0 900 780" id="still" role="img" aria-labelledby="title desc">
-<title id="title">AzLRoute — vertical routing study</title>
-<desc id="desc">A portrait-oriented monochrome routing illustration. Three simple pictograms for terminal, editor and agent lead through long, smooth curved connections into a small linear switch. The connections fan out to cloud, layer and model symbols for preferred, alternate and standby provider routes. Request and response strokes move between the actual connected ports; an illustrated rejected preferred request re-enters the same switch, takes an alternate route and returns to its source. The 21-second motion is an illustration, not live traffic or a certified provider list.</desc>
+<title id="title">AzLRoute — symmetric routing study</title>
+<desc id="desc">A vertical, monochrome illustration of terminal, editor and agent glyphs connecting to one shared linear gateway and then to model provider routes. The left and right rails are precisely mirrored; both pairs smoothly change curvature and neck length together around a fixed central axis. Each illustrated request follows the animated route, returns to its source, or on rejection re-enters the shared switch and follows an alternate. The repeating twenty-one-second sequence is a diagram, not actual traffic or a certified provider list.</desc>
 <style>
-.word{font-family:"Segoe UI",Arial,sans-serif;font-weight:650}
+svg{--ink:#242424;--secondary:#505050;--muted:#646464;--rail:#767676;--seam:#575757;--selected:#3b3b3b;--tail:#525252;--response:#424242;--reject:#666666;--divider:#c9c9c9}
+@media(prefers-color-scheme:dark){svg{--ink:#f2f2f2;--secondary:#c4c4c4;--muted:#a8a8a8;--rail:#8b8b8b;--seam:#b0b0b0;--selected:#d4d4d4;--tail:#c6c6c6;--response:#e1e1e1;--reject:#a9a9a9;--divider:#454545}}
+#dark:target,#dark-still:target{--ink:#f2f2f2;--secondary:#c4c4c4;--muted:#a8a8a8;--rail:#8b8b8b;--seam:#b0b0b0;--selected:#d4d4d4;--tail:#c6c6c6;--response:#e1e1e1;--reject:#a9a9a9;--divider:#454545}
+#light:target,#light-still:target{--ink:#242424;--secondary:#505050;--muted:#646464;--rail:#767676;--seam:#575757;--selected:#3b3b3b;--tail:#525252;--response:#424242;--reject:#666666;--divider:#c9c9c9}
+.word{font-family:"Segoe UI",Arial,sans-serif;font-weight:650;fill:var(--ink)}
 .sans{font-family:"Segoe UI",Arial,sans-serif}
 .mono{font-family:Consolas,"Liberation Mono",monospace}
-.kicker{fill:#aaa;font-size:12px;font-weight:500;letter-spacing:1.8px}
-.section{font-family:"Segoe UI",Arial,sans-serif;fill:#eee;font-size:17px;font-weight:600}
-.support{font-family:"Segoe UI",Arial,sans-serif;fill:#a8a8a8;font-size:14px;font-weight:400}
-.icon-label{font-family:"Segoe UI",Arial,sans-serif;fill:#dedede;font-size:17px;font-weight:500}
-.glyph{fill:none;stroke:#eeece8;stroke-width:2.65;stroke-linecap:round;stroke-linejoin:round}
-.rail,.switch-path,.selected,.pulse,.endpoint-marker,.switch-marker,.reject-mark{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.rail{stroke:#666;stroke-width:1.65}
-.switch-path{stroke:#959595;stroke-width:1.55}
-.selected{stroke:#c1c1c1;stroke-width:1.8;opacity:0}
+.kicker{fill:var(--muted);font-size:12px;font-weight:500;letter-spacing:1.8px}
+.section{font-family:"Segoe UI",Arial,sans-serif;fill:var(--ink);font-size:17px;font-weight:600}
+.support{font-family:"Segoe UI",Arial,sans-serif;fill:var(--secondary);font-size:14px;font-weight:400}
+.icon-label{font-family:"Segoe UI",Arial,sans-serif;fill:var(--ink);font-size:17px;font-weight:500}
+.glyph{fill:none;stroke:var(--ink);stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+.rail,.selected,.pulse,.marker,.switch-lit,.reject-mark{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rail{stroke:var(--rail);stroke-width:1.7}
+.seam{stroke:var(--seam);stroke-width:1.72}
+.selected{stroke:var(--selected);stroke-width:1.9;opacity:0}
 .pulse{opacity:0}
-.tail{stroke:#bababa;stroke-width:2;stroke-dasharray:12 125;stroke-dashoffset:12}
-.request{stroke:#f4f4f4;stroke-width:2.7;stroke-dasharray:5 125;stroke-dashoffset:5}
-.response{stroke:#dbdbdb;stroke-width:2.05;stroke-dasharray:2.4 2.1 2.4 2.1 2.4 125;stroke-dashoffset:5}
-.rejected-pulse{stroke:#a7a7a7;stroke-width:2.05;stroke-dasharray:5 125;stroke-dashoffset:5}
-.endpoint-marker{stroke:#efefef;stroke-width:1.85;opacity:0}
-.switch-marker{stroke:#f3f3f3;stroke-width:2.65;opacity:0}
-.reject-mark{stroke:#dcdcdc;stroke-width:1.95;opacity:0}
+.tail{stroke:var(--tail);stroke-width:2.15;stroke-dasharray:12 125;stroke-dashoffset:12}
+.request{stroke:var(--ink);stroke-width:2.75;stroke-dasharray:5 125;stroke-dashoffset:5}
+.response{stroke:var(--response);stroke-width:2.12;stroke-dasharray:2.4 2.1 2.4 2.1 2.4 125;stroke-dashoffset:5}
+.reject-packet{stroke:var(--reject);stroke-width:2.05;stroke-dasharray:5 125;stroke-dashoffset:5}
+.marker{stroke:var(--ink);stroke-width:1.8;opacity:0}
+.switch-lit{stroke:var(--ink);stroke-width:2.35;opacity:0}
+.reject-mark{stroke:var(--reject);stroke-width:1.95;opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.pulse-aq-tail{animation:aqtail 21s linear infinite}
-.pulse-aq-head{animation:aqhead 21s linear infinite}
-.pulse-ar-tail{animation:artail 21s linear infinite}
-.pulse-ar-head{animation:arhead 21s linear infinite}
-.route-a{animation:routea 21s linear infinite}
-.pulse-bq-tail{animation:bqtail 21s linear infinite}
-.pulse-bq-head{animation:bqhead 21s linear infinite}
-.route-b{animation:routeb 21s linear infinite}
-.pulse-cq-tail{animation:cqtail 21s linear infinite}
-.pulse-cq-head{animation:cqhead 21s linear infinite}
-.pulse-cr-tail{animation:crtail 21s linear infinite}
-.pulse-cr-head{animation:crhead 21s linear infinite}
-.route-c{animation:routec 21s linear infinite}
-.pulse-dq-tail{animation:dqtail 21s linear infinite}
-.pulse-dq-head{animation:dqhead 21s linear infinite}
-.pulse-dr-tail{animation:drtail 21s linear infinite}
-.pulse-dr-head{animation:drhead 21s linear infinite}
-.route-d{animation:routed 21s linear infinite}
-.pulse-reject-tail{animation:rejecttail 21s linear infinite}
-.pulse-reject-head{animation:rejecthead 21s linear infinite}
-.pulse-retry-tail{animation:retrytail 21s linear infinite}
-.pulse-retry-head{animation:retryhead 21s linear infinite}
-.pulse-retryBack-tail{animation:retryBacktail 21s linear infinite}
-.pulse-retryBack-head{animation:retryBackhead 21s linear infinite}
-.route-retry{animation:routeretry 21s linear infinite}
+.rail-u0{animation:geo_u0 21s cubic-bezier(.46,0,.54,1) infinite}
+.rail-u1{animation:geo_u1 21s cubic-bezier(.46,0,.54,1) infinite}
+.rail-u2{animation:geo_u2 21s cubic-bezier(.46,0,.54,1) infinite}
+.rail-spine{animation:geo_spine 21s cubic-bezier(.46,0,.54,1) infinite}
+.rail-d0{animation:geo_d0 21s cubic-bezier(.46,0,.54,1) infinite}
+.rail-d1{animation:geo_d1 21s cubic-bezier(.46,0,.54,1) infinite}
+.rail-d2{animation:geo_d2 21s cubic-bezier(.46,0,.54,1) infinite}
+.packet-aq-tail{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,aqtail 21s linear infinite}
+.packet-aq-head{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,aqhead 21s linear infinite}
+.packet-ar-tail{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,artail 21s linear infinite}
+.packet-ar-head{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,arhead 21s linear infinite}
+.route-a{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,selecteda 21s linear infinite}
+.packet-bq-tail{animation:geo_u1_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,bqtail 21s linear infinite}
+.packet-bq-head{animation:geo_u1_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,bqhead 21s linear infinite}
+.route-b{animation:geo_u1_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,selectedb 21s linear infinite}
+.packet-cq-tail{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,cqtail 21s linear infinite}
+.packet-cq-head{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,cqhead 21s linear infinite}
+.packet-cr-tail{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,crtail 21s linear infinite}
+.packet-cr-head{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,crhead 21s linear infinite}
+.route-c{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,selectedc 21s linear infinite}
+.packet-dq-tail{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,dqtail 21s linear infinite}
+.packet-dq-head{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,dqhead 21s linear infinite}
+.packet-dr-tail{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,drtail 21s linear infinite}
+.packet-dr-head{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,drhead 21s linear infinite}
+.route-d{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,selectedd 21s linear infinite}
+.packet-reject-tail{animation:geo_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,rejecttail 21s linear infinite}
+.packet-reject-head{animation:geo_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,rejecthead 21s linear infinite}
+.packet-retry-tail{animation:geo_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,retrytail 21s linear infinite}
+.packet-retry-head{animation:geo_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,retryhead 21s linear infinite}
+.packet-retryBack-tail{animation:geo_u1_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,retryBacktail 21s linear infinite}
+.packet-retryBack-head{animation:geo_u1_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,retryBackhead 21s linear infinite}
+.route-retry{animation:geo_u1_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,selectedretry 21s linear infinite}
+.switch-lit{animation:geo_spine 21s cubic-bezier(.46,0,.54,1) infinite,switchActive 21s linear infinite}
 .active-c0{animation:client0 21s linear infinite}
 .active-p0{animation:provider0 21s linear infinite}
 .active-c1{animation:client1 21s linear infinite}
 .active-p1{animation:provider1 21s linear infinite}
 .active-c2{animation:client2 21s linear infinite}
 .active-p2{animation:provider2 21s linear infinite}
-.active-i0{animation:switchi0 21s linear infinite}
-.active-i1{animation:switchi1 21s linear infinite}
-.active-i2{animation:switchi2 21s linear infinite}
-.active-e0{animation:switche0 21s linear infinite}
-.active-e1{animation:switche1 21s linear infinite}
-.active-e2{animation:switche2 21s linear infinite}
 .reject-mark{animation:rejectMark 21s linear infinite}
-@keyframes aqtail{0%{stroke-dashoffset:12;opacity:0}2.1429%{stroke-dashoffset:12;opacity:0}2.8095%{stroke-dashoffset:9;opacity:0.43}19.8095%{stroke-dashoffset:-97;opacity:0.43}20.4762%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes geo_u0{0%{d:path("M194 288 C194 337 450 352 450 396")}25%{d:path("M194 288 C194 350 450 369 450 411")}50%{d:path("M194 288 C194 318 450 342 450 383")}75%{d:path("M194 288 C194 344 450 363 450 406")}100%{d:path("M194 288 C194 337 450 352 450 396")}}
+@keyframes geo_u1{0%{d:path("M450 288 C450 337 450 352 450 396")}25%{d:path("M450 288 C450 350 450 369 450 411")}50%{d:path("M450 288 C450 318 450 342 450 383")}75%{d:path("M450 288 C450 344 450 363 450 406")}100%{d:path("M450 288 C450 337 450 352 450 396")}}
+@keyframes geo_u2{0%{d:path("M706 288 C706 337 450 352 450 396")}25%{d:path("M706 288 C706 350 450 369 450 411")}50%{d:path("M706 288 C706 318 450 342 450 383")}75%{d:path("M706 288 C706 344 450 363 450 406")}100%{d:path("M706 288 C706 337 450 352 450 396")}}
+@keyframes geo_spine{0%{d:path("M450 396 C450 419.333 450 442.667 450 466")}25%{d:path("M450 411 C450 424.333 450 437.667 450 451")}50%{d:path("M450 383 C450 415 450 447 450 479")}75%{d:path("M450 406 C450 422.667 450 439.333 450 456")}100%{d:path("M450 396 C450 419.333 450 442.667 450 466")}}
+@keyframes geo_d0{0%{d:path("M450 466 C450 510 194 525 194 574")}25%{d:path("M450 451 C450 493 194 512 194 574")}50%{d:path("M450 479 C450 520 194 544 194 574")}75%{d:path("M450 456 C450 499 194 518 194 574")}100%{d:path("M450 466 C450 510 194 525 194 574")}}
+@keyframes geo_d1{0%{d:path("M450 466 C450 510 450 525 450 574")}25%{d:path("M450 451 C450 493 450 512 450 574")}50%{d:path("M450 479 C450 520 450 544 450 574")}75%{d:path("M450 456 C450 499 450 518 450 574")}100%{d:path("M450 466 C450 510 450 525 450 574")}}
+@keyframes geo_d2{0%{d:path("M450 466 C450 510 706 525 706 574")}25%{d:path("M450 451 C450 493 706 512 706 574")}50%{d:path("M450 479 C450 520 706 544 706 574")}75%{d:path("M450 456 C450 499 706 518 706 574")}100%{d:path("M450 466 C450 510 706 525 706 574")}}
+@keyframes geo_u0_spine_d0{0%{d:path("M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}25%{d:path("M194 288 C194 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 194 512 194 574")}50%{d:path("M194 288 C194 318 450 342 450 383 C450 415 450 447 450 479 C450 520 194 544 194 574")}75%{d:path("M194 288 C194 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 194 518 194 574")}100%{d:path("M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}}
+@keyframes aqtail{0%{stroke-dashoffset:12;opacity:0}2.1429%{stroke-dashoffset:12;opacity:0}2.8095%{stroke-dashoffset:9;opacity:0.4}19.8095%{stroke-dashoffset:-97;opacity:0.4}20.4762%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes aqhead{0%{stroke-dashoffset:5;opacity:0}2.1429%{stroke-dashoffset:5;opacity:0}2.8095%{stroke-dashoffset:2;opacity:1}19.8095%{stroke-dashoffset:-97;opacity:1}20.4762%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes artail{0%{stroke-dashoffset:-100;opacity:0}22.2857%{stroke-dashoffset:-100;opacity:0}22.9524%{stroke-dashoffset:-97;opacity:0.43}40.0476%{stroke-dashoffset:9;opacity:0.43}40.7143%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
+@keyframes artail{0%{stroke-dashoffset:-100;opacity:0}22.2857%{stroke-dashoffset:-100;opacity:0}22.9524%{stroke-dashoffset:-97;opacity:0.4}40.0476%{stroke-dashoffset:9;opacity:0.4}40.7143%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
 @keyframes arhead{0%{stroke-dashoffset:-100;opacity:0}22.2857%{stroke-dashoffset:-100;opacity:0}22.9524%{stroke-dashoffset:-97;opacity:1}40.0476%{stroke-dashoffset:2;opacity:1}40.7143%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes routea{0%{opacity:0}2.1429%{opacity:0}2.6905%{opacity:0.6}40.1667%{opacity:0.6}40.7143%{opacity:0}100%{opacity:0}}
-@keyframes bqtail{0%{stroke-dashoffset:12;opacity:0}9.7619%{stroke-dashoffset:12;opacity:0}10.4286%{stroke-dashoffset:9;opacity:0.43}27.9048%{stroke-dashoffset:-97;opacity:0.43}28.5714%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes selecteda{0%{opacity:0}2.1429%{opacity:0}2.7143%{opacity:0.6}40.1429%{opacity:0.6}40.7143%{opacity:0}100%{opacity:0}}
+@keyframes geo_u1_spine_d0{0%{d:path("M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}25%{d:path("M450 288 C450 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 194 512 194 574")}50%{d:path("M450 288 C450 318 450 342 450 383 C450 415 450 447 450 479 C450 520 194 544 194 574")}75%{d:path("M450 288 C450 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 194 518 194 574")}100%{d:path("M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}}
+@keyframes bqtail{0%{stroke-dashoffset:12;opacity:0}9.7619%{stroke-dashoffset:12;opacity:0}10.4286%{stroke-dashoffset:9;opacity:0.4}27.9048%{stroke-dashoffset:-97;opacity:0.4}28.5714%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes bqhead{0%{stroke-dashoffset:5;opacity:0}9.7619%{stroke-dashoffset:5;opacity:0}10.4286%{stroke-dashoffset:2;opacity:1}27.9048%{stroke-dashoffset:-97;opacity:1}28.5714%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes routeb{0%{opacity:0}9.7619%{opacity:0}10.3095%{opacity:0.6}29.8333%{opacity:0.6}30.381%{opacity:0}100%{opacity:0}}
-@keyframes cqtail{0%{stroke-dashoffset:12;opacity:0}19.0476%{stroke-dashoffset:12;opacity:0}19.7143%{stroke-dashoffset:9;opacity:0.43}38.1429%{stroke-dashoffset:-97;opacity:0.43}38.8095%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes selectedb{0%{opacity:0}9.7619%{opacity:0}10.3333%{opacity:0.6}29.8095%{opacity:0.6}30.381%{opacity:0}100%{opacity:0}}
+@keyframes geo_u2_spine_d2{0%{d:path("M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574")}25%{d:path("M706 288 C706 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 706 512 706 574")}50%{d:path("M706 288 C706 318 450 342 450 383 C450 415 450 447 450 479 C450 520 706 544 706 574")}75%{d:path("M706 288 C706 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 706 518 706 574")}100%{d:path("M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574")}}
+@keyframes cqtail{0%{stroke-dashoffset:12;opacity:0}19.0476%{stroke-dashoffset:12;opacity:0}19.7143%{stroke-dashoffset:9;opacity:0.4}38.1429%{stroke-dashoffset:-97;opacity:0.4}38.8095%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes cqhead{0%{stroke-dashoffset:5;opacity:0}19.0476%{stroke-dashoffset:5;opacity:0}19.7143%{stroke-dashoffset:2;opacity:1}38.1429%{stroke-dashoffset:-97;opacity:1}38.8095%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes crtail{0%{stroke-dashoffset:-100;opacity:0}40.7143%{stroke-dashoffset:-100;opacity:0}41.381%{stroke-dashoffset:-97;opacity:0.43}59.8095%{stroke-dashoffset:9;opacity:0.43}60.4762%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
+@keyframes crtail{0%{stroke-dashoffset:-100;opacity:0}40.7143%{stroke-dashoffset:-100;opacity:0}41.381%{stroke-dashoffset:-97;opacity:0.4}59.8095%{stroke-dashoffset:9;opacity:0.4}60.4762%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
 @keyframes crhead{0%{stroke-dashoffset:-100;opacity:0}40.7143%{stroke-dashoffset:-100;opacity:0}41.381%{stroke-dashoffset:-97;opacity:1}59.8095%{stroke-dashoffset:2;opacity:1}60.4762%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes routec{0%{opacity:0}19.0476%{opacity:0}19.5952%{opacity:0.6}59.9286%{opacity:0.6}60.4762%{opacity:0}100%{opacity:0}}
-@keyframes dqtail{0%{stroke-dashoffset:12;opacity:0}45%{stroke-dashoffset:12;opacity:0}45.6667%{stroke-dashoffset:9;opacity:0.43}64.3333%{stroke-dashoffset:-97;opacity:0.43}65%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes selectedc{0%{opacity:0}19.0476%{opacity:0}19.619%{opacity:0.6}59.9048%{opacity:0.6}60.4762%{opacity:0}100%{opacity:0}}
+@keyframes geo_u0_spine_d1{0%{d:path("M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}25%{d:path("M194 288 C194 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 450 512 450 574")}50%{d:path("M194 288 C194 318 450 342 450 383 C450 415 450 447 450 479 C450 520 450 544 450 574")}75%{d:path("M194 288 C194 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 450 518 450 574")}100%{d:path("M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}}
+@keyframes dqtail{0%{stroke-dashoffset:12;opacity:0}45%{stroke-dashoffset:12;opacity:0}45.6667%{stroke-dashoffset:9;opacity:0.4}64.3333%{stroke-dashoffset:-97;opacity:0.4}65%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes dqhead{0%{stroke-dashoffset:5;opacity:0}45%{stroke-dashoffset:5;opacity:0}45.6667%{stroke-dashoffset:2;opacity:1}64.3333%{stroke-dashoffset:-97;opacity:1}65%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes drtail{0%{stroke-dashoffset:-100;opacity:0}66.8571%{stroke-dashoffset:-100;opacity:0}67.5238%{stroke-dashoffset:-97;opacity:0.43}85.8571%{stroke-dashoffset:9;opacity:0.43}86.5238%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
+@keyframes drtail{0%{stroke-dashoffset:-100;opacity:0}66.8571%{stroke-dashoffset:-100;opacity:0}67.5238%{stroke-dashoffset:-97;opacity:0.4}85.8571%{stroke-dashoffset:9;opacity:0.4}86.5238%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
 @keyframes drhead{0%{stroke-dashoffset:-100;opacity:0}66.8571%{stroke-dashoffset:-100;opacity:0}67.5238%{stroke-dashoffset:-97;opacity:1}85.8571%{stroke-dashoffset:2;opacity:1}86.5238%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes routed{0%{opacity:0}45%{opacity:0}45.5476%{opacity:0.6}85.9762%{opacity:0.6}86.5238%{opacity:0}100%{opacity:0}}
+@keyframes selectedd{0%{opacity:0}45%{opacity:0}45.5714%{opacity:0.6}85.9524%{opacity:0.6}86.5238%{opacity:0}100%{opacity:0}}
+@keyframes geo_spine_d0{0%{d:path("M450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}25%{d:path("M450 411 C450 424.333 450 437.667 450 451 C450 493 194 512 194 574")}50%{d:path("M450 383 C450 415 450 447 450 479 C450 520 194 544 194 574")}75%{d:path("M450 406 C450 422.667 450 439.333 450 456 C450 499 194 518 194 574")}100%{d:path("M450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}}
 @keyframes rejecttail{0%{stroke-dashoffset:-100;opacity:0}30.7619%{stroke-dashoffset:-100;opacity:0}31.4286%{stroke-dashoffset:-97;opacity:0.24}39.2381%{stroke-dashoffset:9;opacity:0.24}39.9048%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
 @keyframes rejecthead{0%{stroke-dashoffset:-100;opacity:0}30.7619%{stroke-dashoffset:-100;opacity:0}31.4286%{stroke-dashoffset:-97;opacity:1}39.2381%{stroke-dashoffset:2;opacity:1}39.9048%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes retrytail{0%{stroke-dashoffset:12;opacity:0}40.1905%{stroke-dashoffset:12;opacity:0}40.8571%{stroke-dashoffset:9;opacity:0.43}49.4286%{stroke-dashoffset:-97;opacity:0.43}50.0952%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes geo_spine_d1{0%{d:path("M450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}25%{d:path("M450 411 C450 424.333 450 437.667 450 451 C450 493 450 512 450 574")}50%{d:path("M450 383 C450 415 450 447 450 479 C450 520 450 544 450 574")}75%{d:path("M450 406 C450 422.667 450 439.333 450 456 C450 499 450 518 450 574")}100%{d:path("M450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}}
+@keyframes retrytail{0%{stroke-dashoffset:12;opacity:0}40.1905%{stroke-dashoffset:12;opacity:0}40.8571%{stroke-dashoffset:9;opacity:0.4}49.4286%{stroke-dashoffset:-97;opacity:0.4}50.0952%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes retryhead{0%{stroke-dashoffset:5;opacity:0}40.1905%{stroke-dashoffset:5;opacity:0}40.8571%{stroke-dashoffset:2;opacity:1}49.4286%{stroke-dashoffset:-97;opacity:1}50.0952%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes retryBacktail{0%{stroke-dashoffset:-100;opacity:0}52%{stroke-dashoffset:-100;opacity:0}52.6667%{stroke-dashoffset:-97;opacity:0.43}70.6667%{stroke-dashoffset:9;opacity:0.43}71.3333%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
+@keyframes geo_u1_spine_d1{0%{d:path("M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}25%{d:path("M450 288 C450 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 450 512 450 574")}50%{d:path("M450 288 C450 318 450 342 450 383 C450 415 450 447 450 479 C450 520 450 544 450 574")}75%{d:path("M450 288 C450 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 450 518 450 574")}100%{d:path("M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}}
+@keyframes retryBacktail{0%{stroke-dashoffset:-100;opacity:0}52%{stroke-dashoffset:-100;opacity:0}52.6667%{stroke-dashoffset:-97;opacity:0.4}70.6667%{stroke-dashoffset:9;opacity:0.4}71.3333%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
 @keyframes retryBackhead{0%{stroke-dashoffset:-100;opacity:0}52%{stroke-dashoffset:-100;opacity:0}52.6667%{stroke-dashoffset:-97;opacity:1}70.6667%{stroke-dashoffset:2;opacity:1}71.3333%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes routeretry{0%{opacity:0}40.1905%{opacity:0}40.7381%{opacity:0.6}70.7857%{opacity:0.6}71.3333%{opacity:0}100%{opacity:0}}
-@keyframes client0{0%{opacity:0}1.381%{opacity:0}1.9286%{opacity:1}3.4048%{opacity:1}3.9524%{opacity:0}39.9524%{opacity:0}40.5%{opacity:1}41.9762%{opacity:1}42.5238%{opacity:0}44.2381%{opacity:0}44.7857%{opacity:1}46.2619%{opacity:1}46.8095%{opacity:0}85.7619%{opacity:0}86.3095%{opacity:1}87.7857%{opacity:1}88.3333%{opacity:0}100%{opacity:0}}
-@keyframes provider0{0%{opacity:0}19.7143%{opacity:0}20.2619%{opacity:1}23.5476%{opacity:1}24.0952%{opacity:0}27.8095%{opacity:0}28.3571%{opacity:1}32.0238%{opacity:1}32.5714%{opacity:0}100%{opacity:0}}
-@keyframes client1{0%{opacity:0}9%{opacity:0}9.5476%{opacity:1}11.0238%{opacity:1}11.5714%{opacity:0}70.5714%{opacity:0}71.119%{opacity:1}72.5952%{opacity:1}73.1429%{opacity:0}100%{opacity:0}}
-@keyframes provider1{0%{opacity:0}49.3333%{opacity:0}49.881%{opacity:1}53.2619%{opacity:1}53.8095%{opacity:0}64.2381%{opacity:0}64.7857%{opacity:1}68.119%{opacity:1}68.6667%{opacity:0}100%{opacity:0}}
-@keyframes client2{0%{opacity:0}18.2857%{opacity:0}18.8333%{opacity:1}20.3095%{opacity:1}20.8571%{opacity:0}59.7143%{opacity:0}60.2619%{opacity:1}61.7381%{opacity:1}62.2857%{opacity:0}100%{opacity:0}}
-@keyframes provider2{0%{opacity:0}38.0476%{opacity:0}38.5952%{opacity:1}41.9762%{opacity:1}42.5238%{opacity:0}100%{opacity:0}}
-@keyframes switchi0{0%{opacity:0}9.2375%{opacity:0}9.7851%{opacity:1}11.2613%{opacity:1}11.8089%{opacity:0}32.0551%{opacity:0}32.6027%{opacity:1}34.0789%{opacity:1}34.6265%{opacity:0}55.691%{opacity:0}56.2386%{opacity:1}57.7148%{opacity:1}58.2624%{opacity:0}74.4999%{opacity:0}75.0475%{opacity:1}76.5237%{opacity:1}77.0713%{opacity:0}100%{opacity:0}}
-@keyframes switchi1{0%{opacity:0}12.9431%{opacity:0}13.4907%{opacity:1}14.9669%{opacity:1}15.5145%{opacity:0}39.1429%{opacity:0}39.6905%{opacity:1}41.4524%{opacity:1}42%{opacity:0}64.2171%{opacity:0}64.7647%{opacity:1}66.2409%{opacity:1}66.7885%{opacity:0}100%{opacity:0}}
-@keyframes switchi2{0%{opacity:0}26.7544%{opacity:0}27.302%{opacity:1}28.7782%{opacity:1}29.3258%{opacity:0}51.2456%{opacity:0}51.7932%{opacity:1}53.2694%{opacity:1}53.817%{opacity:0}100%{opacity:0}}
-@keyframes switche0{0%{opacity:0}11.6298%{opacity:0}12.1774%{opacity:1}13.6536%{opacity:1}14.2013%{opacity:0}16.4693%{opacity:0}17.0169%{opacity:1}18.4931%{opacity:1}19.0407%{opacity:0}29.6503%{opacity:0}30.1979%{opacity:1}31.6741%{opacity:1}32.2217%{opacity:0}36.9742%{opacity:0}37.5219%{opacity:1}38.998%{opacity:1}39.5457%{opacity:0}100%{opacity:0}}
-@keyframes switche1{0%{opacity:0}43.5556%{opacity:0}44.1032%{opacity:1}45.5794%{opacity:1}46.127%{opacity:0}58.8092%{opacity:0}59.3568%{opacity:1}61.3794%{opacity:1}61.927%{opacity:0}70.8964%{opacity:0}71.444%{opacity:1}72.9202%{opacity:1}73.4678%{opacity:0}100%{opacity:0}}
-@keyframes switche2{0%{opacity:0}29.3332%{opacity:0}29.8808%{opacity:1}31.357%{opacity:1}31.9046%{opacity:0}48.6668%{opacity:0}49.2144%{opacity:1}50.6906%{opacity:1}51.2382%{opacity:0}100%{opacity:0}}
-@keyframes rejectMark{0%{opacity:0}28.619%{opacity:0}29.1667%{opacity:1}30.3095%{opacity:1}30.8571%{opacity:0}100%{opacity:0}}
+@keyframes selectedretry{0%{opacity:0}40.1905%{opacity:0}40.7619%{opacity:0.6}70.7619%{opacity:0.6}71.3333%{opacity:0}100%{opacity:0}}
+@keyframes switchActive{0%{opacity:0}9.2984%{opacity:0}9.8698%{opacity:1}17.1473%{opacity:1}17.7187%{opacity:0}27.0539%{opacity:0}27.6253%{opacity:1}32.8372%{opacity:1}33.4086%{opacity:0}37.125%{opacity:0}37.6964%{opacity:1}45.5704%{opacity:1}46.1418%{opacity:0}47.9598%{opacity:0}48.5312%{opacity:1}52.6593%{opacity:1}53.2307%{opacity:0}55.779%{opacity:0}56.3504%{opacity:1}64.8307%{opacity:1}65.4021%{opacity:0}70.7045%{opacity:0}71.2759%{opacity:1}74.6623%{opacity:1}75.2337%{opacity:0}100%{opacity:0}}
+@keyframes client0{0%{opacity:0}1.4762%{opacity:0}2.0476%{opacity:1}3.4762%{opacity:1}4.0476%{opacity:0}39.8571%{opacity:0}40.4286%{opacity:1}41.9048%{opacity:1}42.4762%{opacity:0}44.3333%{opacity:0}44.9048%{opacity:1}46.3333%{opacity:1}46.9048%{opacity:0}85.6667%{opacity:0}86.2381%{opacity:1}87.7143%{opacity:1}88.2857%{opacity:0}100%{opacity:0}}
+@keyframes provider0{0%{opacity:0}19.7619%{opacity:0}20.3333%{opacity:1}23.4286%{opacity:1}24%{opacity:0}27.8571%{opacity:0}28.4286%{opacity:1}31.9048%{opacity:1}32.4762%{opacity:0}100%{opacity:0}}
+@keyframes client1{0%{opacity:0}9.0952%{opacity:0}9.6667%{opacity:1}11.0952%{opacity:1}11.6667%{opacity:0}70.4762%{opacity:0}71.0476%{opacity:1}72.5238%{opacity:1}73.0952%{opacity:0}100%{opacity:0}}
+@keyframes provider1{0%{opacity:0}49.381%{opacity:0}49.9524%{opacity:1}53.1429%{opacity:1}53.7143%{opacity:0}64.2857%{opacity:0}64.8571%{opacity:1}68%{opacity:1}68.5714%{opacity:0}100%{opacity:0}}
+@keyframes client2{0%{opacity:0}18.381%{opacity:0}18.9524%{opacity:1}20.381%{opacity:1}20.9524%{opacity:0}59.619%{opacity:0}60.1905%{opacity:1}61.6667%{opacity:1}62.2381%{opacity:0}100%{opacity:0}}
+@keyframes provider2{0%{opacity:0}38.0952%{opacity:0}38.6667%{opacity:1}41.8571%{opacity:1}42.4286%{opacity:0}100%{opacity:0}}
+@keyframes rejectMark{0%{opacity:0}28.619%{opacity:0}29.1905%{opacity:1}30.2857%{opacity:1}30.8571%{opacity:0}100%{opacity:0}}
 }
-svg#still:target *{animation:none!important;transition:none!important}
+svg#still:target *,#dark-still:target *,#light-still:target *{animation:none!important;transition:none!important}
+.tagline{fill:var(--secondary)}
+.divider{stroke:var(--divider)}
+.legend{fill:var(--secondary)}
+.legend-quiet{fill:var(--muted)}
 </style>
-<rect width="900" height="780" fill="#0b0b0b"/>
-<text class="word" x="39" y="83" font-size="68" letter-spacing="-4.2" fill="#f4f4f4">AzLRoute</text>
-<text class="sans" x="44" y="114" font-size="19" fill="#b9b9b9">One local gateway. Your model providers.</text>
+<g id="dark"><g id="dark-still"><g id="light"><g id="light-still">
+<text class="word" x="39" y="83" font-size="68" letter-spacing="-4.2">AzLRoute</text>
+<text class="sans tagline" x="44" y="114" font-size="19">One local gateway. Your model providers.</text>
 <g class="mono kicker" text-anchor="end">
  <text x="856" y="53">WINDOWS</text>
  <text x="856" y="75">DEVELOPMENT PREVIEW</text>
 </g>
-<path d="M44 139H856" stroke="#333"/>
+<path d="M44 139H856" class="divider"/>
 <text class="section" x="44" y="167">Clients</text>
 <text class="support" x="856" y="167" text-anchor="end">CLI · IDE · coding agents</text>
-
 <g aria-hidden="true">
- <path class="rail" d="M194 288 C194 340 426 329 426 382"/>
- <path class="rail" d="M426 462 C426 518 194 516 194 574"/>
- <path class="rail" d="M450 288 C450 340 450 329 450 382"/>
- <path class="rail" d="M450 462 C450 518 450 516 450 574"/>
- <path class="rail" d="M706 288 C706 340 474 329 474 382"/>
- <path class="rail" d="M474 462 C474 518 706 516 706 574"/>
- <path class="switch-path" d="M426 382 C426 406 426 438 426 462"/>
- <path class="switch-path" d="M426 382 C426 406 450 438 450 462"/>
- <path class="switch-path" d="M450 382 C450 406 426 438 426 462"/>
- <path class="switch-path" d="M450 382 C450 406 450 438 450 462"/>
- <path class="switch-path" d="M474 382 C474 406 474 438 474 462"/>
- <path class="selected route-a" d="M194 288 C194 340 426 329 426 382 C426 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="selected route-b" d="M450 288 C450 340 450 329 450 382 C450 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="selected route-c" d="M706 288 C706 340 474 329 474 382 C474 406 474 438 474 462 C474 518 706 516 706 574"/>
- <path class="selected route-d" d="M194 288 C194 340 426 329 426 382 C426 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="selected route-retry" d="M450 288 C450 340 450 329 450 382 C450 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="pulse tail pulse-aq-tail" pathLength="100" d="M194 288 C194 340 426 329 426 382 C426 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="pulse request pulse-aq-head" pathLength="100" d="M194 288 C194 340 426 329 426 382 C426 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="pulse tail pulse-ar-tail" pathLength="100" d="M194 288 C194 340 426 329 426 382 C426 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="pulse response pulse-ar-head" pathLength="100" d="M194 288 C194 340 426 329 426 382 C426 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="pulse tail pulse-bq-tail" pathLength="100" d="M450 288 C450 340 450 329 450 382 C450 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="pulse request pulse-bq-head" pathLength="100" d="M450 288 C450 340 450 329 450 382 C450 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="pulse tail pulse-cq-tail" pathLength="100" d="M706 288 C706 340 474 329 474 382 C474 406 474 438 474 462 C474 518 706 516 706 574"/>
- <path class="pulse request pulse-cq-head" pathLength="100" d="M706 288 C706 340 474 329 474 382 C474 406 474 438 474 462 C474 518 706 516 706 574"/>
- <path class="pulse tail pulse-cr-tail" pathLength="100" d="M706 288 C706 340 474 329 474 382 C474 406 474 438 474 462 C474 518 706 516 706 574"/>
- <path class="pulse response pulse-cr-head" pathLength="100" d="M706 288 C706 340 474 329 474 382 C474 406 474 438 474 462 C474 518 706 516 706 574"/>
- <path class="pulse tail pulse-dq-tail" pathLength="100" d="M194 288 C194 340 426 329 426 382 C426 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="pulse request pulse-dq-head" pathLength="100" d="M194 288 C194 340 426 329 426 382 C426 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="pulse tail pulse-dr-tail" pathLength="100" d="M194 288 C194 340 426 329 426 382 C426 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="pulse response pulse-dr-head" pathLength="100" d="M194 288 C194 340 426 329 426 382 C426 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="pulse tail pulse-reject-tail" pathLength="100" d="M450 382 C450 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="pulse rejected-pulse pulse-reject-head" pathLength="100" d="M450 382 C450 406 426 438 426 462 C426 518 194 516 194 574"/>
- <path class="pulse tail pulse-retry-tail" pathLength="100" d="M450 382 C450 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="pulse request pulse-retry-head" pathLength="100" d="M450 382 C450 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="pulse tail pulse-retryBack-tail" pathLength="100" d="M450 288 C450 340 450 329 450 382 C450 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="pulse response pulse-retryBack-head" pathLength="100" d="M450 288 C450 340 450 329 450 382 C450 406 450 438 450 462 C450 518 450 516 450 574"/>
- <path class="endpoint-marker active-c0" d="M175 279H213"/>
- <path class="endpoint-marker active-p0" d="M175 700H213"/>
- <path class="endpoint-marker active-c1" d="M431 279H469"/>
- <path class="endpoint-marker active-p1" d="M431 700H469"/>
- <path class="endpoint-marker active-c2" d="M687 279H725"/>
- <path class="endpoint-marker active-p2" d="M687 700H725"/>
- <path class="switch-marker active-i0" d="M426 374V392"/>
- <path class="switch-marker active-i1" d="M450 374V392"/>
- <path class="switch-marker active-i2" d="M474 374V392"/>
- <path class="switch-marker active-e0" d="M426 455V470"/>
- <path class="switch-marker active-e1" d="M450 455V470"/>
- <path class="switch-marker active-e2" d="M474 455V470"/>
+ <path class="rail rail-u0" d="M194 288 C194 337 450 352 450 396"/>
+ <path class="rail rail-u1" d="M450 288 C450 337 450 352 450 396"/>
+ <path class="rail rail-u2" d="M706 288 C706 337 450 352 450 396"/>
+ <path class="rail rail-spine seam" d="M450 396 C450 419.333 450 442.667 450 466"/>
+ <path class="rail rail-d0" d="M450 466 C450 510 194 525 194 574"/>
+ <path class="rail rail-d1" d="M450 466 C450 510 450 525 450 574"/>
+ <path class="rail rail-d2" d="M450 466 C450 510 706 525 706 574"/>
+ <path class="selected route-a" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="selected route-b" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="selected route-c" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
+ <path class="selected route-d" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="selected route-retry" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="pulse tail packet-aq-tail" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="pulse request packet-aq-head" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="pulse tail packet-ar-tail" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="pulse response packet-ar-head" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="pulse tail packet-bq-tail" pathLength="100" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="pulse request packet-bq-head" pathLength="100" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="pulse tail packet-cq-tail" pathLength="100" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
+ <path class="pulse request packet-cq-head" pathLength="100" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
+ <path class="pulse tail packet-cr-tail" pathLength="100" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
+ <path class="pulse response packet-cr-head" pathLength="100" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
+ <path class="pulse tail packet-dq-tail" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="pulse request packet-dq-head" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="pulse tail packet-dr-tail" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="pulse response packet-dr-head" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="pulse tail packet-reject-tail" pathLength="100" d="M450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="pulse reject-packet packet-reject-head" pathLength="100" d="M450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
+ <path class="pulse tail packet-retry-tail" pathLength="100" d="M450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="pulse request packet-retry-head" pathLength="100" d="M450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="pulse tail packet-retryBack-tail" pathLength="100" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="pulse response packet-retryBack-head" pathLength="100" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
+ <path class="switch-lit" d="M450 396 C450 419.333 450 442.667 450 466"/>
+ <path class="marker active-c0" d="M175 279H213"/>
+ <path class="marker active-p0" d="M175 700H213"/>
+ <path class="marker active-c1" d="M431 279H469"/>
+ <path class="marker active-p1" d="M431 700H469"/>
+ <path class="marker active-c2" d="M687 279H725"/>
+ <path class="marker active-p2" d="M687 700H725"/>
  <path class="reject-mark" d="M188 570l12 12m0-12-12 12"/>
 </g>
 <text class="section" x="44" y="413">Local gateway</text>
@@ -170,19 +179,20 @@ svg#still:target *{animation:none!important;transition:none!important}
  <text class="section" x="856" y="413">Route selection</text>
  <text class="support" x="856" y="437">Ordered fallback</text>
 </g>
-<text class="section" x="44" y="609">Model providers</text>
-<text class="support" x="856" y="609" text-anchor="end">Your own provider keys</text>
-<g class="glyph" transform="translate(194 226)" aria-hidden="true"><path d="M-21 -13 -7 0 -21 13M1 13h20"/></g><text class="icon-label" x="194" y="262" text-anchor="middle">Terminal</text>
-<g class="glyph" transform="translate(194 643)" aria-hidden="true"><path d="M-16 13h32a8 8 0 0 0 3-15.3A14 14 0 0 0-7-6.5 10 10 0 0 0-16 13Z"/></g><text class="icon-label" x="194" y="686" text-anchor="middle">Preferred</text>
-<g class="glyph" transform="translate(450 226)" aria-hidden="true"><path d="M-12 -14 -24 0 -12 14M12 -14 24 0 12 14M5 -18 -5 18"/></g><text class="icon-label" x="450" y="262" text-anchor="middle">Editor</text>
-<g class="glyph" transform="translate(450 643)" aria-hidden="true"><path d="M0-19 22-8 0 3-22-8 0-19ZM-22 1 0 12 22 1M-22 10 0 21 22 10"/></g><text class="icon-label" x="450" y="686" text-anchor="middle">Alternate</text>
-<g class="glyph" transform="translate(706 226)" aria-hidden="true"><path d="M-21 0h12c10 0 10-16 20-16h12M-9 0c10 0 10 16 20 16h12M17-22l6 6-6 6M17 10l6 6-6 6"/></g><text class="icon-label" x="706" y="262" text-anchor="middle">Agent</text>
-<g class="glyph" transform="translate(706 643)" aria-hidden="true"><path d="M0-20 19-9 19 12 0 23-19 12-19-9 0-20ZM-19-9 0 2 19-9M0 2v21"/></g><text class="icon-label" x="706" y="686" text-anchor="middle">Standby</text>
-<path d="M44 736H856" stroke="#333"/>
-<g class="mono" font-size="12" fill="#b4b4b4">
+<text class="section" x="44" y="603">Model providers</text>
+<text class="support" x="856" y="603" text-anchor="end">Your own provider keys</text>
+<g class="glyph" transform="translate(194 226)" aria-hidden="true"><path d="M-17 -11 -5 0 -17 11M1 11H18"/></g><text class="icon-label" x="194" y="262" text-anchor="middle">Terminal</text>
+<g class="glyph" transform="translate(194 636)" aria-hidden="true"><path d="M-13 11H13a7 7 0 0 0 3-13.4A12 12 0 0 0-6-6 8.6 8.6 0 0 0-13 11Z"/></g><text class="icon-label" x="194" y="680" text-anchor="middle">Preferred</text>
+<g class="glyph" transform="translate(450 226)" aria-hidden="true"><path d="M-10 -12 -20 0 -10 12M10 -12 20 0 10 12M4 -16 -4 16"/></g><text class="icon-label" x="450" y="262" text-anchor="middle">Editor</text>
+<g class="glyph" transform="translate(450 636)" aria-hidden="true"><path d="M0-15 18-6 0 3-18-6 0-15ZM-18 5 0 14 18 5"/></g><text class="icon-label" x="450" y="680" text-anchor="middle">Alternate</text>
+<g class="glyph" transform="translate(706 226)" aria-hidden="true"><path d="M-19 0H-8C4 0 5-12 19-12M-8 0C4 0 5 12 19 12"/></g><text class="icon-label" x="706" y="262" text-anchor="middle">Agent</text>
+<g class="glyph" transform="translate(706 636)" aria-hidden="true"><path d="M0-16 15-8 15 9 0 17-15 9-15-8 0-16ZM-15-8 0 0 15-8M0 0V17"/></g><text class="icon-label" x="706" y="680" text-anchor="middle">Standby</text>
+<path d="M44 736H856" class="divider"/>
+<g class="mono legend" font-size="12">
  <text x="44" y="760">REQUEST ↓</text>
  <text x="221" y="760">↑ RESPONSE</text>
  <text x="397" y="760">RETRY / FALLBACK</text>
- <text x="856" y="760" text-anchor="end" fill="#909090">ILLUSTRATED · NOT LIVE</text>
+ <text class="legend-quiet" x="856" y="760" text-anchor="end">ILLUSTRATED · NOT LIVE</text>
 </g>
+</g></g></g></g>
 </svg>
