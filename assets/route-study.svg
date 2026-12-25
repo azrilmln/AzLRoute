@@ -1,198 +1,274 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="780" viewBox="0 0 900 780" id="still" role="img" aria-labelledby="title desc">
-<title id="title">AzLRoute — symmetric routing study</title>
-<desc id="desc">A vertical, monochrome illustration of terminal, editor and agent glyphs connecting to one shared linear gateway and then to model provider routes. The left and right rails are precisely mirrored; both pairs smoothly change curvature and neck length together around a fixed central axis. Each illustrated request follows the animated route, returns to its source, or on rejection re-enters the shared switch and follows an alternate. The repeating twenty-one-second sequence is a diagram, not actual traffic or a certified provider list.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="810" viewBox="0 0 960 810" id="still" role="img" aria-labelledby="title desc">
+<title id="title">AzLRoute — connection atlas</title><desc id="desc">Transparent editorial routing map. Three client tool symbols connect along smooth curved paths to a local routing selection corridor, then branch down to ordered provider choices. The curved rails flex smoothly while simultaneous illustrated requests, replies and a retry advance along the same connected geometry. Development preview; the graphic shows planned routing, not actual integrations, traffic, performance or release status.</desc>
 <style>
-svg{--ink:#242424;--secondary:#505050;--muted:#646464;--rail:#767676;--seam:#575757;--selected:#3b3b3b;--tail:#525252;--response:#424242;--reject:#666666;--divider:#c9c9c9}
-@media(prefers-color-scheme:dark){svg{--ink:#f2f2f2;--secondary:#c4c4c4;--muted:#a8a8a8;--rail:#8b8b8b;--seam:#b0b0b0;--selected:#d4d4d4;--tail:#c6c6c6;--response:#e1e1e1;--reject:#a9a9a9;--divider:#454545}}
-#dark:target,#dark-still:target{--ink:#f2f2f2;--secondary:#c4c4c4;--muted:#a8a8a8;--rail:#8b8b8b;--seam:#b0b0b0;--selected:#d4d4d4;--tail:#c6c6c6;--response:#e1e1e1;--reject:#a9a9a9;--divider:#454545}
-#light:target,#light-still:target{--ink:#242424;--secondary:#505050;--muted:#646464;--rail:#767676;--seam:#575757;--selected:#3b3b3b;--tail:#525252;--response:#424242;--reject:#666666;--divider:#c9c9c9}
+svg{--ink:#242424;--secondary:#4e4e4e;--muted:#626262;--rail:#767676;--rail2:#929292;--active:#323232;--tail:#606060;--divider:#c9c9c9;--plate:#242424;--plane-edge:#979797}@media(prefers-color-scheme:dark){svg{--ink:#f2f2f2;--secondary:#c0c0c0;--muted:#a9a9a9;--rail:#858585;--rail2:#686868;--active:#efefef;--tail:#c0c0c0;--divider:#484848;--plate:#f2f2f2;--plane-edge:#828282}}#dark:target,#dark-still:target{--ink:#f2f2f2;--secondary:#c0c0c0;--muted:#a9a9a9;--rail:#858585;--rail2:#686868;--active:#efefef;--tail:#c0c0c0;--divider:#484848;--plate:#f2f2f2;--plane-edge:#828282}#light:target,#light-still:target{--ink:#242424;--secondary:#4e4e4e;--muted:#626262;--rail:#767676;--rail2:#929292;--active:#323232;--tail:#606060;--divider:#c9c9c9;--plate:#242424;--plane-edge:#979797}
 .word{font-family:"Segoe UI",Arial,sans-serif;font-weight:650;fill:var(--ink)}
 .sans{font-family:"Segoe UI",Arial,sans-serif}
 .mono{font-family:Consolas,"Liberation Mono",monospace}
-.kicker{fill:var(--muted);font-size:12px;font-weight:500;letter-spacing:1.8px}
-.section{font-family:"Segoe UI",Arial,sans-serif;fill:var(--ink);font-size:17px;font-weight:600}
-.support{font-family:"Segoe UI",Arial,sans-serif;fill:var(--secondary);font-size:14px;font-weight:400}
-.icon-label{font-family:"Segoe UI",Arial,sans-serif;fill:var(--ink);font-size:17px;font-weight:500}
-.glyph{fill:none;stroke:var(--ink);stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
-.rail,.selected,.pulse,.marker,.switch-lit,.reject-mark{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.rail{stroke:var(--rail);stroke-width:1.7}
-.seam{stroke:var(--seam);stroke-width:1.72}
-.selected{stroke:var(--selected);stroke-width:1.9;opacity:0}
-.pulse{opacity:0}
-.tail{stroke:var(--tail);stroke-width:2.15;stroke-dasharray:12 125;stroke-dashoffset:12}
-.request{stroke:var(--ink);stroke-width:2.75;stroke-dasharray:5 125;stroke-dashoffset:5}
-.response{stroke:var(--response);stroke-width:2.12;stroke-dasharray:2.4 2.1 2.4 2.1 2.4 125;stroke-dashoffset:5}
-.reject-packet{stroke:var(--reject);stroke-width:2.05;stroke-dasharray:5 125;stroke-dashoffset:5}
-.marker{stroke:var(--ink);stroke-width:1.8;opacity:0}
-.switch-lit{stroke:var(--ink);stroke-width:2.35;opacity:0}
-.reject-mark{stroke:var(--reject);stroke-width:1.95;opacity:0}
-@media(prefers-reduced-motion:no-preference){
-.rail-u0{animation:geo_u0 21s cubic-bezier(.46,0,.54,1) infinite}
-.rail-u1{animation:geo_u1 21s cubic-bezier(.46,0,.54,1) infinite}
-.rail-u2{animation:geo_u2 21s cubic-bezier(.46,0,.54,1) infinite}
-.rail-spine{animation:geo_spine 21s cubic-bezier(.46,0,.54,1) infinite}
-.rail-d0{animation:geo_d0 21s cubic-bezier(.46,0,.54,1) infinite}
-.rail-d1{animation:geo_d1 21s cubic-bezier(.46,0,.54,1) infinite}
-.rail-d2{animation:geo_d2 21s cubic-bezier(.46,0,.54,1) infinite}
-.packet-aq-tail{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,aqtail 21s linear infinite}
-.packet-aq-head{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,aqhead 21s linear infinite}
-.packet-ar-tail{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,artail 21s linear infinite}
-.packet-ar-head{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,arhead 21s linear infinite}
-.route-a{animation:geo_u0_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,selecteda 21s linear infinite}
-.packet-bq-tail{animation:geo_u1_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,bqtail 21s linear infinite}
-.packet-bq-head{animation:geo_u1_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,bqhead 21s linear infinite}
-.route-b{animation:geo_u1_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,selectedb 21s linear infinite}
-.packet-cq-tail{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,cqtail 21s linear infinite}
-.packet-cq-head{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,cqhead 21s linear infinite}
-.packet-cr-tail{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,crtail 21s linear infinite}
-.packet-cr-head{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,crhead 21s linear infinite}
-.route-c{animation:geo_u2_spine_d2 21s cubic-bezier(.46,0,.54,1) infinite,selectedc 21s linear infinite}
-.packet-dq-tail{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,dqtail 21s linear infinite}
-.packet-dq-head{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,dqhead 21s linear infinite}
-.packet-dr-tail{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,drtail 21s linear infinite}
-.packet-dr-head{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,drhead 21s linear infinite}
-.route-d{animation:geo_u0_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,selectedd 21s linear infinite}
-.packet-reject-tail{animation:geo_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,rejecttail 21s linear infinite}
-.packet-reject-head{animation:geo_spine_d0 21s cubic-bezier(.46,0,.54,1) infinite,rejecthead 21s linear infinite}
-.packet-retry-tail{animation:geo_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,retrytail 21s linear infinite}
-.packet-retry-head{animation:geo_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,retryhead 21s linear infinite}
-.packet-retryBack-tail{animation:geo_u1_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,retryBacktail 21s linear infinite}
-.packet-retryBack-head{animation:geo_u1_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,retryBackhead 21s linear infinite}
-.route-retry{animation:geo_u1_spine_d1 21s cubic-bezier(.46,0,.54,1) infinite,selectedretry 21s linear infinite}
-.switch-lit{animation:geo_spine 21s cubic-bezier(.46,0,.54,1) infinite,switchActive 21s linear infinite}
-.active-c0{animation:client0 21s linear infinite}
-.active-p0{animation:provider0 21s linear infinite}
-.active-c1{animation:client1 21s linear infinite}
-.active-p1{animation:provider1 21s linear infinite}
-.active-c2{animation:client2 21s linear infinite}
-.active-p2{animation:provider2 21s linear infinite}
-.reject-mark{animation:rejectMark 21s linear infinite}
-@keyframes geo_u0{0%{d:path("M194 288 C194 337 450 352 450 396")}25%{d:path("M194 288 C194 350 450 369 450 411")}50%{d:path("M194 288 C194 318 450 342 450 383")}75%{d:path("M194 288 C194 344 450 363 450 406")}100%{d:path("M194 288 C194 337 450 352 450 396")}}
-@keyframes geo_u1{0%{d:path("M450 288 C450 337 450 352 450 396")}25%{d:path("M450 288 C450 350 450 369 450 411")}50%{d:path("M450 288 C450 318 450 342 450 383")}75%{d:path("M450 288 C450 344 450 363 450 406")}100%{d:path("M450 288 C450 337 450 352 450 396")}}
-@keyframes geo_u2{0%{d:path("M706 288 C706 337 450 352 450 396")}25%{d:path("M706 288 C706 350 450 369 450 411")}50%{d:path("M706 288 C706 318 450 342 450 383")}75%{d:path("M706 288 C706 344 450 363 450 406")}100%{d:path("M706 288 C706 337 450 352 450 396")}}
-@keyframes geo_spine{0%{d:path("M450 396 C450 419.333 450 442.667 450 466")}25%{d:path("M450 411 C450 424.333 450 437.667 450 451")}50%{d:path("M450 383 C450 415 450 447 450 479")}75%{d:path("M450 406 C450 422.667 450 439.333 450 456")}100%{d:path("M450 396 C450 419.333 450 442.667 450 466")}}
-@keyframes geo_d0{0%{d:path("M450 466 C450 510 194 525 194 574")}25%{d:path("M450 451 C450 493 194 512 194 574")}50%{d:path("M450 479 C450 520 194 544 194 574")}75%{d:path("M450 456 C450 499 194 518 194 574")}100%{d:path("M450 466 C450 510 194 525 194 574")}}
-@keyframes geo_d1{0%{d:path("M450 466 C450 510 450 525 450 574")}25%{d:path("M450 451 C450 493 450 512 450 574")}50%{d:path("M450 479 C450 520 450 544 450 574")}75%{d:path("M450 456 C450 499 450 518 450 574")}100%{d:path("M450 466 C450 510 450 525 450 574")}}
-@keyframes geo_d2{0%{d:path("M450 466 C450 510 706 525 706 574")}25%{d:path("M450 451 C450 493 706 512 706 574")}50%{d:path("M450 479 C450 520 706 544 706 574")}75%{d:path("M450 456 C450 499 706 518 706 574")}100%{d:path("M450 466 C450 510 706 525 706 574")}}
-@keyframes geo_u0_spine_d0{0%{d:path("M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}25%{d:path("M194 288 C194 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 194 512 194 574")}50%{d:path("M194 288 C194 318 450 342 450 383 C450 415 450 447 450 479 C450 520 194 544 194 574")}75%{d:path("M194 288 C194 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 194 518 194 574")}100%{d:path("M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}}
-@keyframes aqtail{0%{stroke-dashoffset:12;opacity:0}2.1429%{stroke-dashoffset:12;opacity:0}2.8095%{stroke-dashoffset:9;opacity:0.4}19.8095%{stroke-dashoffset:-97;opacity:0.4}20.4762%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes aqhead{0%{stroke-dashoffset:5;opacity:0}2.1429%{stroke-dashoffset:5;opacity:0}2.8095%{stroke-dashoffset:2;opacity:1}19.8095%{stroke-dashoffset:-97;opacity:1}20.4762%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes artail{0%{stroke-dashoffset:-100;opacity:0}22.2857%{stroke-dashoffset:-100;opacity:0}22.9524%{stroke-dashoffset:-97;opacity:0.4}40.0476%{stroke-dashoffset:9;opacity:0.4}40.7143%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
-@keyframes arhead{0%{stroke-dashoffset:-100;opacity:0}22.2857%{stroke-dashoffset:-100;opacity:0}22.9524%{stroke-dashoffset:-97;opacity:1}40.0476%{stroke-dashoffset:2;opacity:1}40.7143%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes selecteda{0%{opacity:0}2.1429%{opacity:0}2.7143%{opacity:0.6}40.1429%{opacity:0.6}40.7143%{opacity:0}100%{opacity:0}}
-@keyframes geo_u1_spine_d0{0%{d:path("M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}25%{d:path("M450 288 C450 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 194 512 194 574")}50%{d:path("M450 288 C450 318 450 342 450 383 C450 415 450 447 450 479 C450 520 194 544 194 574")}75%{d:path("M450 288 C450 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 194 518 194 574")}100%{d:path("M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}}
-@keyframes bqtail{0%{stroke-dashoffset:12;opacity:0}9.7619%{stroke-dashoffset:12;opacity:0}10.4286%{stroke-dashoffset:9;opacity:0.4}27.9048%{stroke-dashoffset:-97;opacity:0.4}28.5714%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes bqhead{0%{stroke-dashoffset:5;opacity:0}9.7619%{stroke-dashoffset:5;opacity:0}10.4286%{stroke-dashoffset:2;opacity:1}27.9048%{stroke-dashoffset:-97;opacity:1}28.5714%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes selectedb{0%{opacity:0}9.7619%{opacity:0}10.3333%{opacity:0.6}29.8095%{opacity:0.6}30.381%{opacity:0}100%{opacity:0}}
-@keyframes geo_u2_spine_d2{0%{d:path("M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574")}25%{d:path("M706 288 C706 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 706 512 706 574")}50%{d:path("M706 288 C706 318 450 342 450 383 C450 415 450 447 450 479 C450 520 706 544 706 574")}75%{d:path("M706 288 C706 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 706 518 706 574")}100%{d:path("M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574")}}
-@keyframes cqtail{0%{stroke-dashoffset:12;opacity:0}19.0476%{stroke-dashoffset:12;opacity:0}19.7143%{stroke-dashoffset:9;opacity:0.4}38.1429%{stroke-dashoffset:-97;opacity:0.4}38.8095%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes cqhead{0%{stroke-dashoffset:5;opacity:0}19.0476%{stroke-dashoffset:5;opacity:0}19.7143%{stroke-dashoffset:2;opacity:1}38.1429%{stroke-dashoffset:-97;opacity:1}38.8095%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes crtail{0%{stroke-dashoffset:-100;opacity:0}40.7143%{stroke-dashoffset:-100;opacity:0}41.381%{stroke-dashoffset:-97;opacity:0.4}59.8095%{stroke-dashoffset:9;opacity:0.4}60.4762%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
-@keyframes crhead{0%{stroke-dashoffset:-100;opacity:0}40.7143%{stroke-dashoffset:-100;opacity:0}41.381%{stroke-dashoffset:-97;opacity:1}59.8095%{stroke-dashoffset:2;opacity:1}60.4762%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes selectedc{0%{opacity:0}19.0476%{opacity:0}19.619%{opacity:0.6}59.9048%{opacity:0.6}60.4762%{opacity:0}100%{opacity:0}}
-@keyframes geo_u0_spine_d1{0%{d:path("M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}25%{d:path("M194 288 C194 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 450 512 450 574")}50%{d:path("M194 288 C194 318 450 342 450 383 C450 415 450 447 450 479 C450 520 450 544 450 574")}75%{d:path("M194 288 C194 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 450 518 450 574")}100%{d:path("M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}}
-@keyframes dqtail{0%{stroke-dashoffset:12;opacity:0}45%{stroke-dashoffset:12;opacity:0}45.6667%{stroke-dashoffset:9;opacity:0.4}64.3333%{stroke-dashoffset:-97;opacity:0.4}65%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes dqhead{0%{stroke-dashoffset:5;opacity:0}45%{stroke-dashoffset:5;opacity:0}45.6667%{stroke-dashoffset:2;opacity:1}64.3333%{stroke-dashoffset:-97;opacity:1}65%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes drtail{0%{stroke-dashoffset:-100;opacity:0}66.8571%{stroke-dashoffset:-100;opacity:0}67.5238%{stroke-dashoffset:-97;opacity:0.4}85.8571%{stroke-dashoffset:9;opacity:0.4}86.5238%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
-@keyframes drhead{0%{stroke-dashoffset:-100;opacity:0}66.8571%{stroke-dashoffset:-100;opacity:0}67.5238%{stroke-dashoffset:-97;opacity:1}85.8571%{stroke-dashoffset:2;opacity:1}86.5238%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes selectedd{0%{opacity:0}45%{opacity:0}45.5714%{opacity:0.6}85.9524%{opacity:0.6}86.5238%{opacity:0}100%{opacity:0}}
-@keyframes geo_spine_d0{0%{d:path("M450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}25%{d:path("M450 411 C450 424.333 450 437.667 450 451 C450 493 194 512 194 574")}50%{d:path("M450 383 C450 415 450 447 450 479 C450 520 194 544 194 574")}75%{d:path("M450 406 C450 422.667 450 439.333 450 456 C450 499 194 518 194 574")}100%{d:path("M450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574")}}
-@keyframes rejecttail{0%{stroke-dashoffset:-100;opacity:0}30.7619%{stroke-dashoffset:-100;opacity:0}31.4286%{stroke-dashoffset:-97;opacity:0.24}39.2381%{stroke-dashoffset:9;opacity:0.24}39.9048%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
-@keyframes rejecthead{0%{stroke-dashoffset:-100;opacity:0}30.7619%{stroke-dashoffset:-100;opacity:0}31.4286%{stroke-dashoffset:-97;opacity:1}39.2381%{stroke-dashoffset:2;opacity:1}39.9048%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes geo_spine_d1{0%{d:path("M450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}25%{d:path("M450 411 C450 424.333 450 437.667 450 451 C450 493 450 512 450 574")}50%{d:path("M450 383 C450 415 450 447 450 479 C450 520 450 544 450 574")}75%{d:path("M450 406 C450 422.667 450 439.333 450 456 C450 499 450 518 450 574")}100%{d:path("M450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}}
-@keyframes retrytail{0%{stroke-dashoffset:12;opacity:0}40.1905%{stroke-dashoffset:12;opacity:0}40.8571%{stroke-dashoffset:9;opacity:0.4}49.4286%{stroke-dashoffset:-97;opacity:0.4}50.0952%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes retryhead{0%{stroke-dashoffset:5;opacity:0}40.1905%{stroke-dashoffset:5;opacity:0}40.8571%{stroke-dashoffset:2;opacity:1}49.4286%{stroke-dashoffset:-97;opacity:1}50.0952%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes geo_u1_spine_d1{0%{d:path("M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}25%{d:path("M450 288 C450 350 450 369 450 411 C450 424.333 450 437.667 450 451 C450 493 450 512 450 574")}50%{d:path("M450 288 C450 318 450 342 450 383 C450 415 450 447 450 479 C450 520 450 544 450 574")}75%{d:path("M450 288 C450 344 450 363 450 406 C450 422.667 450 439.333 450 456 C450 499 450 518 450 574")}100%{d:path("M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574")}}
-@keyframes retryBacktail{0%{stroke-dashoffset:-100;opacity:0}52%{stroke-dashoffset:-100;opacity:0}52.6667%{stroke-dashoffset:-97;opacity:0.4}70.6667%{stroke-dashoffset:9;opacity:0.4}71.3333%{stroke-dashoffset:12;opacity:0}100%{stroke-dashoffset:12;opacity:0}}
-@keyframes retryBackhead{0%{stroke-dashoffset:-100;opacity:0}52%{stroke-dashoffset:-100;opacity:0}52.6667%{stroke-dashoffset:-97;opacity:1}70.6667%{stroke-dashoffset:2;opacity:1}71.3333%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
-@keyframes selectedretry{0%{opacity:0}40.1905%{opacity:0}40.7619%{opacity:0.6}70.7619%{opacity:0.6}71.3333%{opacity:0}100%{opacity:0}}
-@keyframes switchActive{0%{opacity:0}9.2984%{opacity:0}9.8698%{opacity:1}17.1473%{opacity:1}17.7187%{opacity:0}27.0539%{opacity:0}27.6253%{opacity:1}32.8372%{opacity:1}33.4086%{opacity:0}37.125%{opacity:0}37.6964%{opacity:1}45.5704%{opacity:1}46.1418%{opacity:0}47.9598%{opacity:0}48.5312%{opacity:1}52.6593%{opacity:1}53.2307%{opacity:0}55.779%{opacity:0}56.3504%{opacity:1}64.8307%{opacity:1}65.4021%{opacity:0}70.7045%{opacity:0}71.2759%{opacity:1}74.6623%{opacity:1}75.2337%{opacity:0}100%{opacity:0}}
-@keyframes client0{0%{opacity:0}1.4762%{opacity:0}2.0476%{opacity:1}3.4762%{opacity:1}4.0476%{opacity:0}39.8571%{opacity:0}40.4286%{opacity:1}41.9048%{opacity:1}42.4762%{opacity:0}44.3333%{opacity:0}44.9048%{opacity:1}46.3333%{opacity:1}46.9048%{opacity:0}85.6667%{opacity:0}86.2381%{opacity:1}87.7143%{opacity:1}88.2857%{opacity:0}100%{opacity:0}}
-@keyframes provider0{0%{opacity:0}19.7619%{opacity:0}20.3333%{opacity:1}23.4286%{opacity:1}24%{opacity:0}27.8571%{opacity:0}28.4286%{opacity:1}31.9048%{opacity:1}32.4762%{opacity:0}100%{opacity:0}}
-@keyframes client1{0%{opacity:0}9.0952%{opacity:0}9.6667%{opacity:1}11.0952%{opacity:1}11.6667%{opacity:0}70.4762%{opacity:0}71.0476%{opacity:1}72.5238%{opacity:1}73.0952%{opacity:0}100%{opacity:0}}
-@keyframes provider1{0%{opacity:0}49.381%{opacity:0}49.9524%{opacity:1}53.1429%{opacity:1}53.7143%{opacity:0}64.2857%{opacity:0}64.8571%{opacity:1}68%{opacity:1}68.5714%{opacity:0}100%{opacity:0}}
-@keyframes client2{0%{opacity:0}18.381%{opacity:0}18.9524%{opacity:1}20.381%{opacity:1}20.9524%{opacity:0}59.619%{opacity:0}60.1905%{opacity:1}61.6667%{opacity:1}62.2381%{opacity:0}100%{opacity:0}}
-@keyframes provider2{0%{opacity:0}38.0952%{opacity:0}38.6667%{opacity:1}41.8571%{opacity:1}42.4286%{opacity:0}100%{opacity:0}}
-@keyframes rejectMark{0%{opacity:0}28.619%{opacity:0}29.1905%{opacity:1}30.2857%{opacity:1}30.8571%{opacity:0}100%{opacity:0}}
-}
+.over{font-family:Consolas,"Liberation Mono",monospace;fill:var(--muted);font-size:12.5px;letter-spacing:1.55px}
+.title{font-family:"Segoe UI",Arial,sans-serif;font-weight:600;fill:var(--ink)}
+.body{font-family:"Segoe UI",Arial,sans-serif;font-weight:400;fill:var(--secondary)}
+.sub{font-family:"Segoe UI",Arial,sans-serif;font-weight:400;fill:var(--muted)}
+.rule{stroke:var(--divider);stroke-width:1;fill:none}
+.icon{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.icon-solid{fill:var(--ink);stroke:none}
+.wire,.soft-wire,.route-band,.route-edge,.packet,.port-line{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wire{stroke:var(--rail);stroke-width:1.5}
+.soft-wire{stroke:var(--rail2);stroke-width:1.25}
+.route-band{stroke:var(--active);stroke-width:5.5;opacity:0}
+.route-edge{stroke:var(--active);stroke-width:1.9;opacity:0}
+.packet{opacity:0}
+.packet-tail{stroke:var(--tail);stroke-width:3.4;stroke-dasharray:13 125;stroke-dashoffset:13}
+.packet-request{stroke:var(--ink);stroke-width:3.05;stroke-dasharray:5 125;stroke-dashoffset:5}
+.packet-response{stroke:var(--ink);stroke-width:2.4;stroke-dasharray:2.4 2.4 2.4 2.4 2.4 125;stroke-dashoffset:5}
+.packet-reject{stroke:var(--muted);stroke-width:2.4;stroke-dasharray:4 125;stroke-dashoffset:4}
+.port-line{stroke:var(--rail);stroke-width:2}
+.port-live{stroke:var(--ink);stroke-width:3.1;stroke-linecap:round;fill:none;opacity:0}
+.reject{stroke:var(--ink);stroke-width:1.85;stroke-linecap:round;fill:none;opacity:0}
+.plane{fill:var(--plate);fill-opacity:.025;stroke:var(--plane-edge);stroke-width:1.25;stroke-linejoin:round}
+.plane-detail{fill:none;stroke:var(--divider);stroke-width:1.1;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){.pkt-aq-tail{animation:aqtail 22s linear infinite}
+.pkt-aq-head{animation:aqhead 22s linear infinite}
+.pkt-ar-tail{animation:artail 22s linear infinite}
+.pkt-ar-head{animation:arhead 22s linear infinite}
+.band-a{animation:ba 22s linear infinite}
+.edge-a{animation:ea 22s linear infinite}
+.pkt-bq-tail{animation:bqtail 22s linear infinite}
+.pkt-bq-head{animation:bqhead 22s linear infinite}
+.band-b{animation:bb 22s linear infinite}
+.edge-b{animation:eb 22s linear infinite}
+.pkt-cq-tail{animation:cqtail 22s linear infinite}
+.pkt-cq-head{animation:cqhead 22s linear infinite}
+.pkt-cr-tail{animation:crtail 22s linear infinite}
+.pkt-cr-head{animation:crhead 22s linear infinite}
+.band-c{animation:bc 22s linear infinite}
+.edge-c{animation:ec 22s linear infinite}
+.pkt-dq-tail{animation:dqtail 22s linear infinite}
+.pkt-dq-head{animation:dqhead 22s linear infinite}
+.pkt-dr-tail{animation:drtail 22s linear infinite}
+.pkt-dr-head{animation:drhead 22s linear infinite}
+.band-d{animation:bd 22s linear infinite}
+.edge-d{animation:ed 22s linear infinite}
+.pkt-reject-tail{animation:rejecttail 22s linear infinite}
+.pkt-reject-head{animation:rejecthead 22s linear infinite}
+.pkt-retry-tail{animation:retrytail 22s linear infinite}
+.pkt-retry-head{animation:retryhead 22s linear infinite}
+.pkt-retryback-tail{animation:retrybacktail 22s linear infinite}
+.pkt-retryback-head{animation:retrybackhead 22s linear infinite}
+.band-retry{animation:bretry 22s linear infinite}
+.edge-retry{animation:eretry 22s linear infinite}
+.live-c0{animation:nc0 22s linear infinite}
+.live-p0{animation:np0 22s linear infinite}
+.live-i0{animation:ni0 22s linear infinite}
+.live-o0{animation:no0 22s linear infinite}
+.live-c1{animation:nc1 22s linear infinite}
+.live-p1{animation:np1 22s linear infinite}
+.live-i1{animation:ni1 22s linear infinite}
+.live-o1{animation:no1 22s linear infinite}
+.live-c2{animation:nc2 22s linear infinite}
+.live-p2{animation:np2 22s linear infinite}
+.live-i2{animation:ni2 22s linear infinite}
+.live-o2{animation:no2 22s linear infinite}
+.reject{animation:rejectMark 22s linear infinite}
+@keyframes aqtail{0%{stroke-dashoffset:13;opacity:0}2.0455%{stroke-dashoffset:13;opacity:0}2.6364%{stroke-dashoffset:10;opacity:0.41}19.6364%{stroke-dashoffset:-97;opacity:0.41}20.2273%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes aqhead{0%{stroke-dashoffset:5;opacity:0}2.0455%{stroke-dashoffset:5;opacity:0}2.6364%{stroke-dashoffset:2;opacity:1}19.6364%{stroke-dashoffset:-97;opacity:1}20.2273%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes artail{0%{stroke-dashoffset:-100;opacity:0}22.0455%{stroke-dashoffset:-100;opacity:0}22.6364%{stroke-dashoffset:-97;opacity:0.41}39.6364%{stroke-dashoffset:10;opacity:0.41}40.2273%{stroke-dashoffset:13;opacity:0}100%{stroke-dashoffset:13;opacity:0}}
+@keyframes arhead{0%{stroke-dashoffset:-100;opacity:0}22.0455%{stroke-dashoffset:-100;opacity:0}22.6364%{stroke-dashoffset:-97;opacity:1}39.6364%{stroke-dashoffset:2;opacity:1}40.2273%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
+@keyframes ba{0%{opacity:0}2.0455%{opacity:0}2.6364%{opacity:0.115}39.6364%{opacity:0.115}40.2273%{opacity:0}100%{opacity:0}}
+@keyframes ea{0%{opacity:0}2.0455%{opacity:0}2.6364%{opacity:0.38}39.6364%{opacity:0.38}40.2273%{opacity:0}100%{opacity:0}}
+@keyframes bqtail{0%{stroke-dashoffset:13;opacity:0}9.5455%{stroke-dashoffset:13;opacity:0}10.1364%{stroke-dashoffset:10;opacity:0.41}27.8182%{stroke-dashoffset:-97;opacity:0.41}28.4091%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes bqhead{0%{stroke-dashoffset:5;opacity:0}9.5455%{stroke-dashoffset:5;opacity:0}10.1364%{stroke-dashoffset:2;opacity:1}27.8182%{stroke-dashoffset:-97;opacity:1}28.4091%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes bb{0%{opacity:0}9.5455%{opacity:0}10.1364%{opacity:0.115}29.8636%{opacity:0.115}30.4545%{opacity:0}100%{opacity:0}}
+@keyframes eb{0%{opacity:0}9.5455%{opacity:0}10.1364%{opacity:0.38}29.8636%{opacity:0.38}30.4545%{opacity:0}100%{opacity:0}}
+@keyframes cqtail{0%{stroke-dashoffset:13;opacity:0}18.6364%{stroke-dashoffset:13;opacity:0}19.2273%{stroke-dashoffset:10;opacity:0.41}37.5909%{stroke-dashoffset:-97;opacity:0.41}38.1818%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes cqhead{0%{stroke-dashoffset:5;opacity:0}18.6364%{stroke-dashoffset:5;opacity:0}19.2273%{stroke-dashoffset:2;opacity:1}37.5909%{stroke-dashoffset:-97;opacity:1}38.1818%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes crtail{0%{stroke-dashoffset:-100;opacity:0}40%{stroke-dashoffset:-100;opacity:0}40.5909%{stroke-dashoffset:-97;opacity:0.41}58.7273%{stroke-dashoffset:10;opacity:0.41}59.3182%{stroke-dashoffset:13;opacity:0}100%{stroke-dashoffset:13;opacity:0}}
+@keyframes crhead{0%{stroke-dashoffset:-100;opacity:0}40%{stroke-dashoffset:-100;opacity:0}40.5909%{stroke-dashoffset:-97;opacity:1}58.7273%{stroke-dashoffset:2;opacity:1}59.3182%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
+@keyframes bc{0%{opacity:0}18.6364%{opacity:0}19.2273%{opacity:0.115}58.7273%{opacity:0.115}59.3182%{opacity:0}100%{opacity:0}}
+@keyframes ec{0%{opacity:0}18.6364%{opacity:0}19.2273%{opacity:0.38}58.7273%{opacity:0.38}59.3182%{opacity:0}100%{opacity:0}}
+@keyframes dqtail{0%{stroke-dashoffset:13;opacity:0}45.9091%{stroke-dashoffset:13;opacity:0}46.5%{stroke-dashoffset:10;opacity:0.41}64.8636%{stroke-dashoffset:-97;opacity:0.41}65.4545%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes dqhead{0%{stroke-dashoffset:5;opacity:0}45.9091%{stroke-dashoffset:5;opacity:0}46.5%{stroke-dashoffset:2;opacity:1}64.8636%{stroke-dashoffset:-97;opacity:1}65.4545%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes drtail{0%{stroke-dashoffset:-100;opacity:0}67.5%{stroke-dashoffset:-100;opacity:0}68.0909%{stroke-dashoffset:-97;opacity:0.41}86.2273%{stroke-dashoffset:10;opacity:0.41}86.8182%{stroke-dashoffset:13;opacity:0}100%{stroke-dashoffset:13;opacity:0}}
+@keyframes drhead{0%{stroke-dashoffset:-100;opacity:0}67.5%{stroke-dashoffset:-100;opacity:0}68.0909%{stroke-dashoffset:-97;opacity:1}86.2273%{stroke-dashoffset:2;opacity:1}86.8182%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
+@keyframes bd{0%{opacity:0}45.9091%{opacity:0}46.5%{opacity:0.115}86.2273%{opacity:0.115}86.8182%{opacity:0}100%{opacity:0}}
+@keyframes ed{0%{opacity:0}45.9091%{opacity:0}46.5%{opacity:0.38}86.2273%{opacity:0.38}86.8182%{opacity:0}100%{opacity:0}}
+@keyframes rejecttail{0%{stroke-dashoffset:-100;opacity:0}30.5909%{stroke-dashoffset:-100;opacity:0}31.1818%{stroke-dashoffset:-97;opacity:0.25}39.3182%{stroke-dashoffset:10;opacity:0.25}39.9091%{stroke-dashoffset:13;opacity:0}100%{stroke-dashoffset:13;opacity:0}}
+@keyframes rejecthead{0%{stroke-dashoffset:-100;opacity:0}30.5909%{stroke-dashoffset:-100;opacity:0}31.1818%{stroke-dashoffset:-97;opacity:1}39.3182%{stroke-dashoffset:2;opacity:1}39.9091%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
+@keyframes retrytail{0%{stroke-dashoffset:13;opacity:0}40.1818%{stroke-dashoffset:13;opacity:0}40.7727%{stroke-dashoffset:10;opacity:0.41}49.6364%{stroke-dashoffset:-97;opacity:0.41}50.2273%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes retryhead{0%{stroke-dashoffset:5;opacity:0}40.1818%{stroke-dashoffset:5;opacity:0}40.7727%{stroke-dashoffset:2;opacity:1}49.6364%{stroke-dashoffset:-97;opacity:1}50.2273%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes retrybacktail{0%{stroke-dashoffset:-100;opacity:0}51.9545%{stroke-dashoffset:-100;opacity:0}52.5455%{stroke-dashoffset:-97;opacity:0.41}70.8636%{stroke-dashoffset:10;opacity:0.41}71.4545%{stroke-dashoffset:13;opacity:0}100%{stroke-dashoffset:13;opacity:0}}
+@keyframes retrybackhead{0%{stroke-dashoffset:-100;opacity:0}51.9545%{stroke-dashoffset:-100;opacity:0}52.5455%{stroke-dashoffset:-97;opacity:1}70.8636%{stroke-dashoffset:2;opacity:1}71.4545%{stroke-dashoffset:5;opacity:0}100%{stroke-dashoffset:5;opacity:0}}
+@keyframes bretry{0%{opacity:0}40.1818%{opacity:0}40.7727%{opacity:0.115}70.8636%{opacity:0.115}71.4545%{opacity:0}100%{opacity:0}}
+@keyframes eretry{0%{opacity:0}40.1818%{opacity:0}40.7727%{opacity:0.38}70.8636%{opacity:0.38}71.4545%{opacity:0}100%{opacity:0}}
+@keyframes nc0{0%{opacity:0}1.3182%{opacity:0}1.9091%{opacity:1}3.3636%{opacity:1}3.9545%{opacity:0}39.5%{opacity:0}40.0909%{opacity:1}41.5455%{opacity:1}42.1364%{opacity:0}45.1818%{opacity:0}45.7727%{opacity:1}47.2273%{opacity:1}47.8182%{opacity:0}86.0909%{opacity:0}86.6818%{opacity:1}88.1364%{opacity:1}88.7273%{opacity:0}100%{opacity:0}}
+@keyframes np0{0%{opacity:0}19.5%{opacity:0}20.0909%{opacity:1}23.3636%{opacity:1}23.9545%{opacity:0}27.6818%{opacity:0}28.2727%{opacity:1}31.9091%{opacity:1}32.5%{opacity:0}100%{opacity:0}}
+@keyframes ni0{0%{opacity:0}5.8302%{opacity:0}6.4212%{opacity:1}7.8757%{opacity:1}8.4666%{opacity:0}34.9879%{opacity:0}35.5788%{opacity:1}37.0334%{opacity:1}37.6243%{opacity:0}49.697%{opacity:0}50.2879%{opacity:1}51.7424%{opacity:1}52.3333%{opacity:0}81.6283%{opacity:0}82.2192%{opacity:1}83.6737%{opacity:1}84.2646%{opacity:0}100%{opacity:0}}
+@keyframes no0{0%{opacity:0}13.1857%{opacity:0}13.7766%{opacity:1}15.2311%{opacity:1}15.822%{opacity:0}20.7681%{opacity:0}21.359%{opacity:1}22.8135%{opacity:1}23.4045%{opacity:0}27.6325%{opacity:0}28.2234%{opacity:1}29.678%{opacity:1}30.2689%{opacity:0}34.4679%{opacity:0}35.0588%{opacity:1}36.5134%{opacity:1}37.1043%{opacity:0}100%{opacity:0}}
+@keyframes nc1{0%{opacity:0}8.8182%{opacity:0}9.4091%{opacity:1}10.8636%{opacity:1}11.4545%{opacity:0}70.7273%{opacity:0}71.3182%{opacity:1}72.7727%{opacity:1}73.3636%{opacity:0}100%{opacity:0}}
+@keyframes np1{0%{opacity:0}49.5%{opacity:0}50.0909%{opacity:1}53.2727%{opacity:1}53.8636%{opacity:0}64.7273%{opacity:0}65.3182%{opacity:1}68.8182%{opacity:1}69.4091%{opacity:0}100%{opacity:0}}
+@keyframes ni1{0%{opacity:0}13.6898%{opacity:0}14.2807%{opacity:1}15.7353%{opacity:1}16.3262%{opacity:0}39.1818%{opacity:0}39.7727%{opacity:1}41.5%{opacity:1}42.0909%{opacity:0}65.9163%{opacity:0}66.5072%{opacity:1}67.9617%{opacity:1}68.5527%{opacity:0}100%{opacity:0}}
+@keyframes no1{0%{opacity:0}44.943%{opacity:0}45.5339%{opacity:1}46.9885%{opacity:1}47.5794%{opacity:0}57.8908%{opacity:0}58.4817%{opacity:1}60.606%{opacity:1}61.1969%{opacity:0}72.8678%{opacity:0}73.4587%{opacity:1}74.9132%{opacity:1}75.5041%{opacity:0}100%{opacity:0}}
+@keyframes nc2{0%{opacity:0}17.9091%{opacity:0}18.5%{opacity:1}19.9545%{opacity:1}20.5455%{opacity:0}58.5909%{opacity:0}59.1818%{opacity:1}60.6364%{opacity:1}61.2273%{opacity:0}100%{opacity:0}}
+@keyframes np2{0%{opacity:0}37.4545%{opacity:0}38.0455%{opacity:1}41.3182%{opacity:1}41.9091%{opacity:0}100%{opacity:0}}
+@keyframes ni2{0%{opacity:0}22.6531%{opacity:0}23.244%{opacity:1}24.6986%{opacity:1}25.2895%{opacity:0}53.902%{opacity:0}54.4929%{opacity:1}55.9475%{opacity:1}56.5384%{opacity:0}100%{opacity:0}}
+@keyframes no2{0%{opacity:0}30.1254%{opacity:0}30.7163%{opacity:1}32.1708%{opacity:1}32.7618%{opacity:0}46.5167%{opacity:0}47.1076%{opacity:1}48.5621%{opacity:1}49.153%{opacity:0}100%{opacity:0}}
+@keyframes rejectMark{0%{opacity:0}28.5%{opacity:0}29.0909%{opacity:1}30.0909%{opacity:1}30.6818%{opacity:0}100%{opacity:0}}}
+@media(prefers-reduced-motion:no-preference){.atlas-morph-0{animation:flexAtlas0 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-1{animation:flexAtlas1 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-2{animation:flexAtlas2 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-3{animation:flexAtlas3 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-4{animation:flexAtlas4 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-5{animation:flexAtlas5 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-6{animation:flexAtlas6 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-7{animation:flexAtlas7 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-8{animation:flexAtlas8 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-9{animation:flexAtlas9 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-10{animation:flexAtlas10 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-11{animation:flexAtlas11 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-12{animation:flexAtlas12 22s cubic-bezier(.46,0,.54,1) infinite}
+.atlas-morph-13{animation:flexAtlas13 22s cubic-bezier(.46,0,.54,1) infinite,ba 22s linear infinite}
+.atlas-morph-14{animation:flexAtlas13 22s cubic-bezier(.46,0,.54,1) infinite,ea 22s linear infinite}
+.atlas-morph-15{animation:flexAtlas14 22s cubic-bezier(.46,0,.54,1) infinite,bb 22s linear infinite}
+.atlas-morph-16{animation:flexAtlas14 22s cubic-bezier(.46,0,.54,1) infinite,eb 22s linear infinite}
+.atlas-morph-17{animation:flexAtlas15 22s cubic-bezier(.46,0,.54,1) infinite,bc 22s linear infinite}
+.atlas-morph-18{animation:flexAtlas15 22s cubic-bezier(.46,0,.54,1) infinite,ec 22s linear infinite}
+.atlas-morph-19{animation:flexAtlas16 22s cubic-bezier(.46,0,.54,1) infinite,bd 22s linear infinite}
+.atlas-morph-20{animation:flexAtlas16 22s cubic-bezier(.46,0,.54,1) infinite,ed 22s linear infinite}
+.atlas-morph-21{animation:flexAtlas17 22s cubic-bezier(.46,0,.54,1) infinite,bretry 22s linear infinite}
+.atlas-morph-22{animation:flexAtlas17 22s cubic-bezier(.46,0,.54,1) infinite,eretry 22s linear infinite}
+.atlas-morph-23{animation:flexAtlas13 22s cubic-bezier(.46,0,.54,1) infinite,aqtail 22s linear infinite}
+.atlas-morph-24{animation:flexAtlas13 22s cubic-bezier(.46,0,.54,1) infinite,aqhead 22s linear infinite}
+.atlas-morph-25{animation:flexAtlas13 22s cubic-bezier(.46,0,.54,1) infinite,artail 22s linear infinite}
+.atlas-morph-26{animation:flexAtlas13 22s cubic-bezier(.46,0,.54,1) infinite,arhead 22s linear infinite}
+.atlas-morph-27{animation:flexAtlas14 22s cubic-bezier(.46,0,.54,1) infinite,bqtail 22s linear infinite}
+.atlas-morph-28{animation:flexAtlas14 22s cubic-bezier(.46,0,.54,1) infinite,bqhead 22s linear infinite}
+.atlas-morph-29{animation:flexAtlas15 22s cubic-bezier(.46,0,.54,1) infinite,cqtail 22s linear infinite}
+.atlas-morph-30{animation:flexAtlas15 22s cubic-bezier(.46,0,.54,1) infinite,cqhead 22s linear infinite}
+.atlas-morph-31{animation:flexAtlas15 22s cubic-bezier(.46,0,.54,1) infinite,crtail 22s linear infinite}
+.atlas-morph-32{animation:flexAtlas15 22s cubic-bezier(.46,0,.54,1) infinite,crhead 22s linear infinite}
+.atlas-morph-33{animation:flexAtlas16 22s cubic-bezier(.46,0,.54,1) infinite,dqtail 22s linear infinite}
+.atlas-morph-34{animation:flexAtlas16 22s cubic-bezier(.46,0,.54,1) infinite,dqhead 22s linear infinite}
+.atlas-morph-35{animation:flexAtlas16 22s cubic-bezier(.46,0,.54,1) infinite,drtail 22s linear infinite}
+.atlas-morph-36{animation:flexAtlas16 22s cubic-bezier(.46,0,.54,1) infinite,drhead 22s linear infinite}
+.atlas-morph-37{animation:flexAtlas18 22s cubic-bezier(.46,0,.54,1) infinite,rejecttail 22s linear infinite}
+.atlas-morph-38{animation:flexAtlas18 22s cubic-bezier(.46,0,.54,1) infinite,rejecthead 22s linear infinite}
+.atlas-morph-39{animation:flexAtlas19 22s cubic-bezier(.46,0,.54,1) infinite,retrytail 22s linear infinite}
+.atlas-morph-40{animation:flexAtlas19 22s cubic-bezier(.46,0,.54,1) infinite,retryhead 22s linear infinite}
+.atlas-morph-41{animation:flexAtlas17 22s cubic-bezier(.46,0,.54,1) infinite,retrybacktail 22s linear infinite}
+.atlas-morph-42{animation:flexAtlas17 22s cubic-bezier(.46,0,.54,1) infinite,retrybackhead 22s linear infinite}
+@keyframes flexAtlas0{0%{d:path("M225 298 C267.48 298 300.52 350 343 350")}25%{d:path("M225 298 C281.64 298 286.36 350 343 350")}50%{d:path("M225 298 C255.68 298 312.32 350 343 350")}75%{d:path("M225 298 C276.92 298 291.08 350 343 350")}100%{d:path("M225 298 C267.48 298 300.52 350 343 350")}}
+@keyframes flexAtlas1{0%{d:path("M556 400 C624.04 400 676.96 420 745 420")}25%{d:path("M556 400 C646.72 400 654.28 420 745 420")}50%{d:path("M556 400 C605.14 400 695.86 420 745 420")}75%{d:path("M556 400 C639.16 400 661.84 420 745 420")}100%{d:path("M556 400 C624.04 400 676.96 420 745 420")}}
+@keyframes flexAtlas2{0%{d:path("M225 414 C273.6 414 311.4 407 360 407")}25%{d:path("M225 414 C289.8 414 295.2 407 360 407")}50%{d:path("M225 414 C260.1 414 324.9 407 360 407")}75%{d:path("M225 414 C284.4 414 300.6 407 360 407")}100%{d:path("M225 414 C273.6 414 311.4 407 360 407")}}
+@keyframes flexAtlas3{0%{d:path("M573 472 C634.92 472 683.08 540 745 540")}25%{d:path("M573 472 C655.56 472 662.44 540 745 540")}50%{d:path("M573 472 C617.72 472 700.28 540 745 540")}75%{d:path("M573 472 C648.68 472 669.32 540 745 540")}100%{d:path("M573 472 C634.92 472 683.08 540 745 540")}}
+@keyframes flexAtlas4{0%{d:path("M225 530 C267.48 530 300.52 464 343 464")}25%{d:path("M225 530 C281.64 530 286.36 464 343 464")}50%{d:path("M225 530 C255.68 530 312.32 464 343 464")}75%{d:path("M225 530 C276.92 530 291.08 464 343 464")}100%{d:path("M225 530 C267.48 530 300.52 464 343 464")}}
+@keyframes flexAtlas5{0%{d:path("M556 544 C624.04 544 676.96 660 745 660")}25%{d:path("M556 544 C646.72 544 654.28 660 745 660")}50%{d:path("M556 544 C605.14 544 695.86 660 745 660")}75%{d:path("M556 544 C639.16 544 661.84 660 745 660")}100%{d:path("M556 544 C624.04 544 676.96 660 745 660")}}
+@keyframes flexAtlas6{0%{d:path("M343 350 C419.68 350 479.32 400 556 400")}25%{d:path("M343 350 C445.24 350 453.76 400 556 400")}50%{d:path("M343 350 C398.38 350 500.62 400 556 400")}75%{d:path("M343 350 C436.72 350 462.28 400 556 400")}100%{d:path("M343 350 C419.68 350 479.32 400 556 400")}}
+@keyframes flexAtlas7{0%{d:path("M343 350 C425.8 350 490.2 472 573 472")}25%{d:path("M343 350 C453.4 350 462.6 472 573 472")}50%{d:path("M343 350 C402.8 350 513.2 472 573 472")}75%{d:path("M343 350 C444.2 350 471.8 472 573 472")}100%{d:path("M343 350 C425.8 350 490.2 472 573 472")}}
+@keyframes flexAtlas8{0%{d:path("M360 407 C430.56 407 485.44 400 556 400")}25%{d:path("M360 407 C454.08 407 461.92 400 556 400")}50%{d:path("M360 407 C410.96 407 505.04 400 556 400")}75%{d:path("M360 407 C446.24 407 469.76 400 556 400")}100%{d:path("M360 407 C430.56 407 485.44 400 556 400")}}
+@keyframes flexAtlas9{0%{d:path("M360 407 C436.68 407 496.32 472 573 472")}25%{d:path("M360 407 C462.24 407 470.76 472 573 472")}50%{d:path("M360 407 C415.38 407 517.62 472 573 472")}75%{d:path("M360 407 C453.72 407 479.28 472 573 472")}100%{d:path("M360 407 C436.68 407 496.32 472 573 472")}}
+@keyframes flexAtlas10{0%{d:path("M360 407 C430.56 407 485.44 544 556 544")}25%{d:path("M360 407 C454.08 407 461.92 544 556 544")}50%{d:path("M360 407 C410.96 407 505.04 544 556 544")}75%{d:path("M360 407 C446.24 407 469.76 544 556 544")}100%{d:path("M360 407 C430.56 407 485.44 544 556 544")}}
+@keyframes flexAtlas11{0%{d:path("M343 464 C425.8 464 490.2 472 573 472")}25%{d:path("M343 464 C453.4 464 462.6 472 573 472")}50%{d:path("M343 464 C402.8 464 513.2 472 573 472")}75%{d:path("M343 464 C444.2 464 471.8 472 573 472")}100%{d:path("M343 464 C425.8 464 490.2 472 573 472")}}
+@keyframes flexAtlas12{0%{d:path("M343 464 C419.68 464 479.32 544 556 544")}25%{d:path("M343 464 C445.24 464 453.76 544 556 544")}50%{d:path("M343 464 C398.38 464 500.62 544 556 544")}75%{d:path("M343 464 C436.72 464 462.28 544 556 544")}100%{d:path("M343 464 C419.68 464 479.32 544 556 544")}}
+@keyframes flexAtlas13{0%{d:path("M225 298 C267.48 298 300.52 350 343 350 C419.68 350 479.32 400 556 400 C624.04 400 676.96 420 745 420")}25%{d:path("M225 298 C281.64 298 286.36 350 343 350 C445.24 350 453.76 400 556 400 C646.72 400 654.28 420 745 420")}50%{d:path("M225 298 C255.68 298 312.32 350 343 350 C398.38 350 500.62 400 556 400 C605.14 400 695.86 420 745 420")}75%{d:path("M225 298 C276.92 298 291.08 350 343 350 C436.72 350 462.28 400 556 400 C639.16 400 661.84 420 745 420")}100%{d:path("M225 298 C267.48 298 300.52 350 343 350 C419.68 350 479.32 400 556 400 C624.04 400 676.96 420 745 420")}}
+@keyframes flexAtlas14{0%{d:path("M225 414 C273.6 414 311.4 407 360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420")}25%{d:path("M225 414 C289.8 414 295.2 407 360 407 C454.08 407 461.92 400 556 400 C646.72 400 654.28 420 745 420")}50%{d:path("M225 414 C260.1 414 324.9 407 360 407 C410.96 407 505.04 400 556 400 C605.14 400 695.86 420 745 420")}75%{d:path("M225 414 C284.4 414 300.6 407 360 407 C446.24 407 469.76 400 556 400 C639.16 400 661.84 420 745 420")}100%{d:path("M225 414 C273.6 414 311.4 407 360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420")}}
+@keyframes flexAtlas15{0%{d:path("M225 530 C267.48 530 300.52 464 343 464 C419.68 464 479.32 544 556 544 C624.04 544 676.96 660 745 660")}25%{d:path("M225 530 C281.64 530 286.36 464 343 464 C445.24 464 453.76 544 556 544 C646.72 544 654.28 660 745 660")}50%{d:path("M225 530 C255.68 530 312.32 464 343 464 C398.38 464 500.62 544 556 544 C605.14 544 695.86 660 745 660")}75%{d:path("M225 530 C276.92 530 291.08 464 343 464 C436.72 464 462.28 544 556 544 C639.16 544 661.84 660 745 660")}100%{d:path("M225 530 C267.48 530 300.52 464 343 464 C419.68 464 479.32 544 556 544 C624.04 544 676.96 660 745 660")}}
+@keyframes flexAtlas16{0%{d:path("M225 298 C267.48 298 300.52 350 343 350 C425.8 350 490.2 472 573 472 C634.92 472 683.08 540 745 540")}25%{d:path("M225 298 C281.64 298 286.36 350 343 350 C453.4 350 462.6 472 573 472 C655.56 472 662.44 540 745 540")}50%{d:path("M225 298 C255.68 298 312.32 350 343 350 C402.8 350 513.2 472 573 472 C617.72 472 700.28 540 745 540")}75%{d:path("M225 298 C276.92 298 291.08 350 343 350 C444.2 350 471.8 472 573 472 C648.68 472 669.32 540 745 540")}100%{d:path("M225 298 C267.48 298 300.52 350 343 350 C425.8 350 490.2 472 573 472 C634.92 472 683.08 540 745 540")}}
+@keyframes flexAtlas17{0%{d:path("M225 414 C273.6 414 311.4 407 360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540")}25%{d:path("M225 414 C289.8 414 295.2 407 360 407 C462.24 407 470.76 472 573 472 C655.56 472 662.44 540 745 540")}50%{d:path("M225 414 C260.1 414 324.9 407 360 407 C415.38 407 517.62 472 573 472 C617.72 472 700.28 540 745 540")}75%{d:path("M225 414 C284.4 414 300.6 407 360 407 C453.72 407 479.28 472 573 472 C648.68 472 669.32 540 745 540")}100%{d:path("M225 414 C273.6 414 311.4 407 360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540")}}
+@keyframes flexAtlas18{0%{d:path("M360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420")}25%{d:path("M360 407 C454.08 407 461.92 400 556 400 C646.72 400 654.28 420 745 420")}50%{d:path("M360 407 C410.96 407 505.04 400 556 400 C605.14 400 695.86 420 745 420")}75%{d:path("M360 407 C446.24 407 469.76 400 556 400 C639.16 400 661.84 420 745 420")}100%{d:path("M360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420")}}
+@keyframes flexAtlas19{0%{d:path("M360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540")}25%{d:path("M360 407 C462.24 407 470.76 472 573 472 C655.56 472 662.44 540 745 540")}50%{d:path("M360 407 C415.38 407 517.62 472 573 472 C617.72 472 700.28 540 745 540")}75%{d:path("M360 407 C453.72 407 479.28 472 573 472 C648.68 472 669.32 540 745 540")}100%{d:path("M360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540")}}}
 svg#still:target *,#dark-still:target *,#light-still:target *{animation:none!important;transition:none!important}
-.tagline{fill:var(--secondary)}
-.divider{stroke:var(--divider)}
-.legend{fill:var(--secondary)}
-.legend-quiet{fill:var(--muted)}
 </style>
 <g id="dark"><g id="dark-still"><g id="light"><g id="light-still">
-<text class="word" x="39" y="83" font-size="68" letter-spacing="-4.2">AzLRoute</text>
-<text class="sans tagline" x="44" y="114" font-size="19">One local gateway. Your model providers.</text>
-<g class="mono kicker" text-anchor="end">
- <text x="856" y="53">WINDOWS</text>
- <text x="856" y="75">DEVELOPMENT PREVIEW</text>
+<text class="word" x="43" y="77" font-size="69" letter-spacing="-4.1">AzLRoute</text><text class="body" x="47" y="112" font-size="23">Your models, one local endpoint.</text><g class="over" text-anchor="end"><text x="914" y="53">WINDOWS</text><text x="914" y="76">DEVELOPMENT PREVIEW</text></g><path class="rule" d="M46 143H914"/>
+<g>
+ <text class="over" x="46" y="173">01 / LOCAL ENDPOINT</text><text class="title" x="46" y="196" font-size="17">OpenAI-compatible API</text>
+ <text class="over" x="346" y="173">02 / ROUTE ORDER</text><text class="title" x="346" y="196" font-size="17">Preferred → fallback</text>
+ <text class="over" x="645" y="173">03 / YOUR PROVIDERS</text><text class="title" x="645" y="196" font-size="17">Use your own keys</text>
 </g>
-<path d="M44 139H856" class="divider"/>
-<text class="section" x="44" y="167">Clients</text>
-<text class="support" x="856" y="167" text-anchor="end">CLI · IDE · coding agents</text>
-<g aria-hidden="true">
- <path class="rail rail-u0" d="M194 288 C194 337 450 352 450 396"/>
- <path class="rail rail-u1" d="M450 288 C450 337 450 352 450 396"/>
- <path class="rail rail-u2" d="M706 288 C706 337 450 352 450 396"/>
- <path class="rail rail-spine seam" d="M450 396 C450 419.333 450 442.667 450 466"/>
- <path class="rail rail-d0" d="M450 466 C450 510 194 525 194 574"/>
- <path class="rail rail-d1" d="M450 466 C450 510 450 525 450 574"/>
- <path class="rail rail-d2" d="M450 466 C450 510 706 525 706 574"/>
- <path class="selected route-a" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="selected route-b" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="selected route-c" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
- <path class="selected route-d" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="selected route-retry" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="pulse tail packet-aq-tail" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="pulse request packet-aq-head" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="pulse tail packet-ar-tail" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="pulse response packet-ar-head" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="pulse tail packet-bq-tail" pathLength="100" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="pulse request packet-bq-head" pathLength="100" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="pulse tail packet-cq-tail" pathLength="100" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
- <path class="pulse request packet-cq-head" pathLength="100" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
- <path class="pulse tail packet-cr-tail" pathLength="100" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
- <path class="pulse response packet-cr-head" pathLength="100" d="M706 288 C706 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 706 525 706 574"/>
- <path class="pulse tail packet-dq-tail" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="pulse request packet-dq-head" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="pulse tail packet-dr-tail" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="pulse response packet-dr-head" pathLength="100" d="M194 288 C194 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="pulse tail packet-reject-tail" pathLength="100" d="M450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="pulse reject-packet packet-reject-head" pathLength="100" d="M450 396 C450 419.333 450 442.667 450 466 C450 510 194 525 194 574"/>
- <path class="pulse tail packet-retry-tail" pathLength="100" d="M450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="pulse request packet-retry-head" pathLength="100" d="M450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="pulse tail packet-retryBack-tail" pathLength="100" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="pulse response packet-retryBack-head" pathLength="100" d="M450 288 C450 337 450 352 450 396 C450 419.333 450 442.667 450 466 C450 510 450 525 450 574"/>
- <path class="switch-lit" d="M450 396 C450 419.333 450 442.667 450 466"/>
- <path class="marker active-c0" d="M175 279H213"/>
- <path class="marker active-p0" d="M175 700H213"/>
- <path class="marker active-c1" d="M431 279H469"/>
- <path class="marker active-p1" d="M431 700H469"/>
- <path class="marker active-c2" d="M687 279H725"/>
- <path class="marker active-p2" d="M687 700H725"/>
- <path class="reject-mark" d="M188 570l12 12m0-12-12 12"/>
+<path class="rule" d="M46 219H914"/>
+<g class="over"><text x="63" y="253">CLIENT TOOLS</text><text x="896" y="253" text-anchor="end">MODEL PROVIDER ROUTES</text></g>
+<g text-anchor="middle">
+ <text class="title" x="473" y="288" font-size="24">Local gateway</text>
+ <text class="sub" x="473" y="309" font-size="14">Planned launcher: azlway</text>
+ <path d="M413 321H533" class="rule"/>
 </g>
-<text class="section" x="44" y="413">Local gateway</text>
-<text class="support" x="44" y="437">OpenAI-compatible API</text>
-<g text-anchor="end">
- <text class="section" x="856" y="413">Route selection</text>
- <text class="support" x="856" y="437">Ordered fallback</text>
+<g aria-hidden="true"><path class="wire atlas-morph-0" d="M225 298 C267.48 298 300.52 350 343 350"/>
+<path class="wire atlas-morph-1" d="M556 400 C624.04 400 676.96 420 745 420"/>
+<path class="wire atlas-morph-2" d="M225 414 C273.6 414 311.4 407 360 407"/>
+<path class="wire atlas-morph-3" d="M573 472 C634.92 472 683.08 540 745 540"/>
+<path class="wire atlas-morph-4" d="M225 530 C267.48 530 300.52 464 343 464"/>
+<path class="wire atlas-morph-5" d="M556 544 C624.04 544 676.96 660 745 660"/>
+<path class="wire atlas-morph-6" d="M343 350 C419.68 350 479.32 400 556 400"/>
+<path class="soft-wire atlas-morph-7" d="M343 350 C425.8 350 490.2 472 573 472"/>
+<path class="soft-wire atlas-morph-8" d="M360 407 C430.56 407 485.44 400 556 400"/>
+<path class="wire atlas-morph-9" d="M360 407 C436.68 407 496.32 472 573 472"/>
+<path class="soft-wire atlas-morph-10" d="M360 407 C430.56 407 485.44 544 556 544"/>
+<path class="soft-wire atlas-morph-11" d="M343 464 C425.8 464 490.2 472 573 472"/>
+<path class="wire atlas-morph-12" d="M343 464 C419.68 464 479.32 544 556 544"/>
+<path class="route-band band-a atlas-morph-13" d="M225 298 C267.48 298 300.52 350 343 350 C419.68 350 479.32 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="route-edge edge-a atlas-morph-14" d="M225 298 C267.48 298 300.52 350 343 350 C419.68 350 479.32 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="route-band band-b atlas-morph-15" d="M225 414 C273.6 414 311.4 407 360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="route-edge edge-b atlas-morph-16" d="M225 414 C273.6 414 311.4 407 360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="route-band band-c atlas-morph-17" d="M225 530 C267.48 530 300.52 464 343 464 C419.68 464 479.32 544 556 544 C624.04 544 676.96 660 745 660"/>
+<path class="route-edge edge-c atlas-morph-18" d="M225 530 C267.48 530 300.52 464 343 464 C419.68 464 479.32 544 556 544 C624.04 544 676.96 660 745 660"/>
+<path class="route-band band-d atlas-morph-19" d="M225 298 C267.48 298 300.52 350 343 350 C425.8 350 490.2 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="route-edge edge-d atlas-morph-20" d="M225 298 C267.48 298 300.52 350 343 350 C425.8 350 490.2 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="route-band band-retry atlas-morph-21" d="M225 414 C273.6 414 311.4 407 360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="route-edge edge-retry atlas-morph-22" d="M225 414 C273.6 414 311.4 407 360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="packet packet-tail pkt-aq-tail atlas-morph-23" pathLength="100" d="M225 298 C267.48 298 300.52 350 343 350 C419.68 350 479.32 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="packet packet-request pkt-aq-head atlas-morph-24" pathLength="100" d="M225 298 C267.48 298 300.52 350 343 350 C419.68 350 479.32 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="packet packet-tail pkt-ar-tail atlas-morph-25" pathLength="100" d="M225 298 C267.48 298 300.52 350 343 350 C419.68 350 479.32 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="packet packet-response pkt-ar-head atlas-morph-26" pathLength="100" d="M225 298 C267.48 298 300.52 350 343 350 C419.68 350 479.32 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="packet packet-tail pkt-bq-tail atlas-morph-27" pathLength="100" d="M225 414 C273.6 414 311.4 407 360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="packet packet-request pkt-bq-head atlas-morph-28" pathLength="100" d="M225 414 C273.6 414 311.4 407 360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="packet packet-tail pkt-cq-tail atlas-morph-29" pathLength="100" d="M225 530 C267.48 530 300.52 464 343 464 C419.68 464 479.32 544 556 544 C624.04 544 676.96 660 745 660"/>
+<path class="packet packet-request pkt-cq-head atlas-morph-30" pathLength="100" d="M225 530 C267.48 530 300.52 464 343 464 C419.68 464 479.32 544 556 544 C624.04 544 676.96 660 745 660"/>
+<path class="packet packet-tail pkt-cr-tail atlas-morph-31" pathLength="100" d="M225 530 C267.48 530 300.52 464 343 464 C419.68 464 479.32 544 556 544 C624.04 544 676.96 660 745 660"/>
+<path class="packet packet-response pkt-cr-head atlas-morph-32" pathLength="100" d="M225 530 C267.48 530 300.52 464 343 464 C419.68 464 479.32 544 556 544 C624.04 544 676.96 660 745 660"/>
+<path class="packet packet-tail pkt-dq-tail atlas-morph-33" pathLength="100" d="M225 298 C267.48 298 300.52 350 343 350 C425.8 350 490.2 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="packet packet-request pkt-dq-head atlas-morph-34" pathLength="100" d="M225 298 C267.48 298 300.52 350 343 350 C425.8 350 490.2 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="packet packet-tail pkt-dr-tail atlas-morph-35" pathLength="100" d="M225 298 C267.48 298 300.52 350 343 350 C425.8 350 490.2 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="packet packet-response pkt-dr-head atlas-morph-36" pathLength="100" d="M225 298 C267.48 298 300.52 350 343 350 C425.8 350 490.2 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="packet packet-tail pkt-reject-tail atlas-morph-37" pathLength="100" d="M360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="packet packet-reject pkt-reject-head atlas-morph-38" pathLength="100" d="M360 407 C430.56 407 485.44 400 556 400 C624.04 400 676.96 420 745 420"/>
+<path class="packet packet-tail pkt-retry-tail atlas-morph-39" pathLength="100" d="M360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="packet packet-request pkt-retry-head atlas-morph-40" pathLength="100" d="M360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="packet packet-tail pkt-retryback-tail atlas-morph-41" pathLength="100" d="M225 414 C273.6 414 311.4 407 360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="packet packet-response pkt-retryback-head atlas-morph-42" pathLength="100" d="M225 414 C273.6 414 311.4 407 360 407 C436.68 407 496.32 472 573 472 C634.92 472 683.08 540 745 540"/>
+<path class="port-line" d="M225 290v16"/>
+<path class="port-live live-c0" d="M225 290v16"/>
+<path class="port-line" d="M745 412v16"/>
+<path class="port-live live-p0" d="M745 412v16"/>
+<path class="port-live live-i0" d="M340 345l6 10"/>
+<path class="port-live live-o0" d="M553 395l6 10"/>
+<path class="port-line" d="M225 406v16"/>
+<path class="port-live live-c1" d="M225 406v16"/>
+<path class="port-line" d="M745 532v16"/>
+<path class="port-live live-p1" d="M745 532v16"/>
+<path class="port-live live-i1" d="M357 402l6 10"/>
+<path class="port-live live-o1" d="M570 467l6 10"/>
+<path class="port-line" d="M225 522v16"/>
+<path class="port-live live-c2" d="M225 522v16"/>
+<path class="port-line" d="M745 652v16"/>
+<path class="port-live live-p2" d="M745 652v16"/>
+<path class="port-live live-i2" d="M340 459l6 10"/>
+<path class="port-live live-o2" d="M553 539l6 10"/>
+<path class="reject" d="M740 415l10 10m0-10-10 10"/></g>
+<g class="visual-symbol" transform="translate(63 276) scale(1.72)" aria-hidden="true"><path class="icon-solid" fill-rule="evenodd" d="M2 3h20a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h20V5z"/><path class="icon" d="m5 8 4 4-4 4m7 0h6" stroke-width="2.1"/></g>
+<text class="title" x="117" y="302" font-size="18">Terminal</text>
+<g class="visual-symbol" transform="translate(855 398) scale(1.72)" aria-hidden="true"><path class="icon-solid" d="M5.3 20A5.5 5.5 0 0 1 4 9.2 7.8 7.8 0 0 1 19 8a6 6 0 0 1-.1 12H5.3Z"/></g>
+<text class="title" x="837" y="424" font-size="17" text-anchor="end">Preferred</text>
+<g class="visual-symbol" transform="translate(63 392) scale(1.72)" aria-hidden="true"><path class="icon-solid" d="m7.5 3.5 2 2-6 6.5 6 6.5-2 2L0 12Zm9 0L24 12l-7.5 8.5-2-2L20.5 12l-6-6.5Z"/><path class="icon" d="m14.3 3-4.6 18" stroke-width="2.2"/></g>
+<text class="title" x="117" y="418" font-size="18">Editor</text>
+<g class="visual-symbol" transform="translate(855 518) scale(1.72)" aria-hidden="true"><path class="icon-solid" d="M12 1 24 7.2 12 13.4 0 7.2 12 1Zm-10.7 8.5 10.7 5.6L22.7 9.5 24 12 12 18.2 0 12Zm0 6 10.7 5.6 10.7-5.6L24 18 12 24 0 18Z"/></g>
+<text class="title" x="837" y="544" font-size="17" text-anchor="end">Alternate</text>
+<g class="visual-symbol" transform="translate(63 508) scale(1.72)" aria-hidden="true"><path class="icon-solid" d="M1 10.5h7c4.8 0 5-6 9.2-6H19V2l5 4.5-5 4.5V8.5h-1.8c-2.4 0-3.5 2.6-5.8 3.5 2.3.9 3.4 3.5 5.8 3.5H19V13l5 4.5-5 4.5v-2.5h-1.8c-4.2 0-4.4-6-9.2-6H1Z"/></g>
+<text class="title" x="117" y="534" font-size="18">Agent</text>
+<g class="visual-symbol" transform="translate(855 638) scale(1.72)" aria-hidden="true"><path class="icon-solid" fill-rule="evenodd" d="m12 0 11 6.3v11.4L12 24 1 17.7V6.3Zm0 2.7L4 7.3l8 4.6 8-4.6Zm-9 6.3v7.5l7.8 4.5v-7.5Zm10.2 4.5V21l7.8-4.5V9Z"/></g>
+<text class="title" x="837" y="664" font-size="17" text-anchor="end">Standby</text>
+<g>
+ <text class="title" x="47" y="703" font-size="18">Keep the client configuration. Change the route.</text>
+ <text class="sub" x="47" y="728" font-size="15">The gateway decides the provider order; the client uses one local address.</text>
 </g>
-<text class="section" x="44" y="603">Model providers</text>
-<text class="support" x="856" y="603" text-anchor="end">Your own provider keys</text>
-<g class="glyph" transform="translate(194 226)" aria-hidden="true"><path d="M-17 -11 -5 0 -17 11M1 11H18"/></g><text class="icon-label" x="194" y="262" text-anchor="middle">Terminal</text>
-<g class="glyph" transform="translate(194 636)" aria-hidden="true"><path d="M-13 11H13a7 7 0 0 0 3-13.4A12 12 0 0 0-6-6 8.6 8.6 0 0 0-13 11Z"/></g><text class="icon-label" x="194" y="680" text-anchor="middle">Preferred</text>
-<g class="glyph" transform="translate(450 226)" aria-hidden="true"><path d="M-10 -12 -20 0 -10 12M10 -12 20 0 10 12M4 -16 -4 16"/></g><text class="icon-label" x="450" y="262" text-anchor="middle">Editor</text>
-<g class="glyph" transform="translate(450 636)" aria-hidden="true"><path d="M0-15 18-6 0 3-18-6 0-15ZM-18 5 0 14 18 5"/></g><text class="icon-label" x="450" y="680" text-anchor="middle">Alternate</text>
-<g class="glyph" transform="translate(706 226)" aria-hidden="true"><path d="M-19 0H-8C4 0 5-12 19-12M-8 0C4 0 5 12 19 12"/></g><text class="icon-label" x="706" y="262" text-anchor="middle">Agent</text>
-<g class="glyph" transform="translate(706 636)" aria-hidden="true"><path d="M0-16 15-8 15 9 0 17-15 9-15-8 0-16ZM-15-8 0 0 15-8M0 0V17"/></g><text class="icon-label" x="706" y="680" text-anchor="middle">Standby</text>
-<path d="M44 736H856" class="divider"/>
-<g class="mono legend" font-size="12">
- <text x="44" y="760">REQUEST ↓</text>
- <text x="221" y="760">↑ RESPONSE</text>
- <text x="397" y="760">RETRY / FALLBACK</text>
- <text class="legend-quiet" x="856" y="760" text-anchor="end">ILLUSTRATED · NOT LIVE</text>
-</g>
-</g></g></g></g>
-</svg>
+<path class="rule" d="M46 756H914"/><g class="mono" font-size="12.5" fill="var(--muted)"><path d="M46 779h27" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><text x="83" y="783">REQUEST</text><path d="M199 779h27" stroke="var(--rail)" stroke-width="2" stroke-dasharray="4 4"/><text x="236" y="783">RESPONSE</text><path d="m355 775 8 8m0-8-8 8" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round"/><text x="376" y="783">FALLBACK</text><text x="914" y="783" text-anchor="end">ILLUSTRATED · NOT LIVE</text></g>
+</g></g></g></g></svg>

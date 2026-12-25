@@ -1,10 +1,8 @@
-# AzLRoute
-
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/route-study.svg#dark-still">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/route-study.svg#light-still">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/route-study.svg#dark">
-  <img src="./assets/route-study.svg#light" alt="Symmetric vertical AzLRoute routing illustration: simple client glyphs connect through mirrored curves that smoothly flex around one local gateway, then fan out to ordered provider routes. Request, retry and response paths stay connected.">
+  <img src="./assets/route-study.svg#light" alt="AzLRoute connection atlas: client tool symbols route through an illustrated local gateway to ordered provider choices, with synchronized request, retry and response paths.">
 </picture>
 
 AzLRoute is a Windows gateway for apps that speak the OpenAI API. The idea is simple: point your client at one local address, then change models or providers in the browser dashboard instead of reconfiguring every app.
