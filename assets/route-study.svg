@@ -1,68 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" id="still" role="img" aria-labelledby="title desc">
-  <title id="title">AzLRoute</title>
-  <desc id="desc">A monochrome wordmark and five fine lines. The lines gather into one narrow passage, spread apart, and carry small moving strokes in both directions. The 22-second motion is an abstract routing motif, not a live dashboard. The complete design remains visible without animation.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="444" viewBox="0 0 1200 444" id="still" role="img" aria-labelledby="title desc">
+  <title id="title">AzLRoute — a local gateway for your models</title>
+  <desc id="desc">The custom angular A emblem stands beside the AzLRoute wordmark. Five fine monochrome lines connect Windows CLI clients, a local OpenAI-compatible gateway and model providers with ordered routing and fallback. Their geometry smoothly gathers and opens while white signals travel both ways in a 22-second motion study. This is an illustration of the planned architecture, not a live status display; no installer is implied.</desc>
   <style>
     .word{font-family:"Segoe UI",Arial,sans-serif;font-weight:650}
     .copy{font-family:"Segoe UI",Arial,sans-serif;font-weight:400}
+    .label{font-family:"Segoe UI",Arial,sans-serif;font-weight:600;fill:#f1f1f1;font-size:21px}
+    .detail{font-family:"Segoe UI",Arial,sans-serif;font-weight:400;fill:#afafaf;font-size:16px}
+    .micro{font-family:"Segoe UI",Arial,sans-serif;font-weight:500;fill:#a2a2a2;font-size:12.5px;letter-spacing:2.05px}
     .rail,.signal{fill:none;stroke-linecap:round;stroke-linejoin:round}
-    .rail{stroke:#666666;stroke-width:1.5}
-    .rail.axis{stroke:#939393;stroke-width:1.6}
+    .rail{stroke:#626262;stroke-width:1.5}
+    .axis{stroke:#969696;stroke-width:1.65}
     .signal{opacity:0}
-    .tail{stroke:#bfbfbf;stroke-width:2;stroke-dasharray:24 140;stroke-dashoffset:24}
-    .lead{stroke:#f5f5f5;stroke-width:2.65;stroke-dasharray:8 140;stroke-dashoffset:8}
+    .tail{stroke:#bbb;stroke-width:1.9;stroke-dasharray:18 125;stroke-dashoffset:18}
+    .lead{stroke:#f6f6f6;stroke-width:2.6;stroke-dasharray:6 125;stroke-dashoffset:6}
+    .emblem-outer{fill:none;stroke:#f2f2f2;stroke-width:5.8;stroke-linecap:square;stroke-linejoin:miter}
+    .emblem-inner{fill:none;stroke:#888;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}
+    .emblem-signal{fill:none;stroke:#fff;stroke-width:4.5;stroke-dasharray:20 125;stroke-dashoffset:20;stroke-linecap:round;opacity:0}
+    .emblem-bar-signal{stroke:#fff;stroke-width:5;stroke-linecap:square;opacity:0}
     @media(prefers-reduced-motion:no-preference){
-      .lane-0{animation:fold0 22s cubic-bezier(.48,0,.52,1) infinite}
-      .tail.lane-0{animation:fold0 22s cubic-bezier(.48,0,.52,1) infinite,signal0tail 22s linear infinite}
-      .lead.lane-0{animation:fold0 22s cubic-bezier(.48,0,.52,1) infinite,signal0lead 22s linear infinite}
-      .lane-1{animation:fold1 22s cubic-bezier(.48,0,.52,1) infinite}
-      .tail.lane-1{animation:fold1 22s cubic-bezier(.48,0,.52,1) infinite,signal1tail 22s linear infinite}
-      .lead.lane-1{animation:fold1 22s cubic-bezier(.48,0,.52,1) infinite,signal1lead 22s linear infinite}
-      .lane-2{animation:fold2 22s cubic-bezier(.48,0,.52,1) infinite}
-      .tail.lane-2{animation:fold2 22s cubic-bezier(.48,0,.52,1) infinite,signal2tail 22s linear infinite}
-      .lead.lane-2{animation:fold2 22s cubic-bezier(.48,0,.52,1) infinite,signal2lead 22s linear infinite}
-      .lane-3{animation:fold3 22s cubic-bezier(.48,0,.52,1) infinite}
-      .tail.lane-3{animation:fold3 22s cubic-bezier(.48,0,.52,1) infinite,signal3tail 22s linear infinite}
-      .lead.lane-3{animation:fold3 22s cubic-bezier(.48,0,.52,1) infinite,signal3lead 22s linear infinite}
-      .lane-4{animation:fold4 22s cubic-bezier(.48,0,.52,1) infinite}
-      .tail.lane-4{animation:fold4 22s cubic-bezier(.48,0,.52,1) infinite,signal4tail 22s linear infinite}
-      .lead.lane-4{animation:fold4 22s cubic-bezier(.48,0,.52,1) infinite,signal4lead 22s linear infinite}
-      @keyframes fold0{0%{d:path("M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94")}32.273%{d:path("M625 126 C670 126 764 126 801 126 C842 126 839 162 888 162 H911 C955 162 973 94 1017 94 C1039 94 1101 94 1142 94")}65.455%{d:path("M625 126 C670 126 692 126 729 126 C770 126 767 194 816 194 H839 C883 194 901 94 945 94 C967 94 1101 94 1142 94")}100%{d:path("M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94")}}
-      @keyframes signal0tail{0%{stroke-dashoffset:24;opacity:0}9.091%{stroke-dashoffset:24;opacity:0}10.182%{stroke-dashoffset:19;opacity:0.35}38.909%{stroke-dashoffset:-80;opacity:0.35}40%{stroke-dashoffset:-87;opacity:0}50.455%{stroke-dashoffset:-87;opacity:0}51.545%{stroke-dashoffset:-80;opacity:0.35}80.273%{stroke-dashoffset:19;opacity:0.35}81.364%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
-      @keyframes signal0lead{0%{stroke-dashoffset:8;opacity:0}9.091%{stroke-dashoffset:8;opacity:0}10.182%{stroke-dashoffset:3;opacity:1}38.909%{stroke-dashoffset:-96;opacity:1}40%{stroke-dashoffset:-103;opacity:0}50.455%{stroke-dashoffset:-103;opacity:0}51.545%{stroke-dashoffset:-96;opacity:1}80.273%{stroke-dashoffset:3;opacity:1}81.364%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
-      @keyframes fold1{0%{d:path("M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142")}32.273%{d:path("M625 158 C670 158 764 158 801 158 C842 158 839 169.5 888 169.5 H911 C955 169.5 973 142 1017 142 C1039 142 1101 142 1142 142")}65.455%{d:path("M625 158 C670 158 692 158 729 158 C770 158 767 199 816 199 H839 C883 199 901 142 945 142 C967 142 1101 142 1142 142")}100%{d:path("M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142")}}
-      @keyframes signal1tail{0%{stroke-dashoffset:24;opacity:0}5.227%{stroke-dashoffset:24;opacity:0}6.318%{stroke-dashoffset:19;opacity:0.35}35.045%{stroke-dashoffset:-80;opacity:0.35}36.136%{stroke-dashoffset:-87;opacity:0}54.318%{stroke-dashoffset:-87;opacity:0}55.409%{stroke-dashoffset:-80;opacity:0.35}84.136%{stroke-dashoffset:19;opacity:0.35}85.227%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
-      @keyframes signal1lead{0%{stroke-dashoffset:8;opacity:0}5.227%{stroke-dashoffset:8;opacity:0}6.318%{stroke-dashoffset:3;opacity:1}35.045%{stroke-dashoffset:-96;opacity:1}36.136%{stroke-dashoffset:-103;opacity:0}54.318%{stroke-dashoffset:-103;opacity:0}55.409%{stroke-dashoffset:-96;opacity:1}84.136%{stroke-dashoffset:3;opacity:1}85.227%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
-      @keyframes fold2{0%{d:path("M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190")}32.273%{d:path("M625 190 C670 190 764 190 801 190 C842 190 839 177 888 177 H911 C955 177 973 190 1017 190 C1039 190 1101 190 1142 190")}65.455%{d:path("M625 190 C670 190 692 190 729 190 C770 190 767 204 816 204 H839 C883 204 901 190 945 190 C967 190 1101 190 1142 190")}100%{d:path("M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190")}}
-      @keyframes signal2tail{0%{stroke-dashoffset:24;opacity:0}1.364%{stroke-dashoffset:24;opacity:0}2.455%{stroke-dashoffset:19;opacity:0.35}31.182%{stroke-dashoffset:-80;opacity:0.35}32.273%{stroke-dashoffset:-87;opacity:0}58.182%{stroke-dashoffset:-87;opacity:0}59.273%{stroke-dashoffset:-80;opacity:0.35}88%{stroke-dashoffset:19;opacity:0.35}89.091%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
-      @keyframes signal2lead{0%{stroke-dashoffset:8;opacity:0}1.364%{stroke-dashoffset:8;opacity:0}2.455%{stroke-dashoffset:3;opacity:1}31.182%{stroke-dashoffset:-96;opacity:1}32.273%{stroke-dashoffset:-103;opacity:0}58.182%{stroke-dashoffset:-103;opacity:0}59.273%{stroke-dashoffset:-96;opacity:1}88%{stroke-dashoffset:3;opacity:1}89.091%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
-      @keyframes fold3{0%{d:path("M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238")}32.273%{d:path("M625 222 C670 222 764 222 801 222 C842 222 839 184.5 888 184.5 H911 C955 184.5 973 238 1017 238 C1039 238 1101 238 1142 238")}65.455%{d:path("M625 222 C670 222 692 222 729 222 C770 222 767 209 816 209 H839 C883 209 901 238 945 238 C967 238 1101 238 1142 238")}100%{d:path("M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238")}}
-      @keyframes signal3tail{0%{stroke-dashoffset:24;opacity:0}5.591%{stroke-dashoffset:24;opacity:0}6.682%{stroke-dashoffset:19;opacity:0.35}35.409%{stroke-dashoffset:-80;opacity:0.35}36.5%{stroke-dashoffset:-87;opacity:0}54.773%{stroke-dashoffset:-87;opacity:0}55.864%{stroke-dashoffset:-80;opacity:0.35}84.591%{stroke-dashoffset:19;opacity:0.35}85.682%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
-      @keyframes signal3lead{0%{stroke-dashoffset:8;opacity:0}5.591%{stroke-dashoffset:8;opacity:0}6.682%{stroke-dashoffset:3;opacity:1}35.409%{stroke-dashoffset:-96;opacity:1}36.5%{stroke-dashoffset:-103;opacity:0}54.773%{stroke-dashoffset:-103;opacity:0}55.864%{stroke-dashoffset:-96;opacity:1}84.591%{stroke-dashoffset:3;opacity:1}85.682%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
-      @keyframes fold4{0%{d:path("M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286")}32.273%{d:path("M625 254 C670 254 764 254 801 254 C842 254 839 192 888 192 H911 C955 192 973 286 1017 286 C1039 286 1101 286 1142 286")}65.455%{d:path("M625 254 C670 254 692 254 729 254 C770 254 767 214 816 214 H839 C883 214 901 286 945 286 C967 286 1101 286 1142 286")}100%{d:path("M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286")}}
-      @keyframes signal4tail{0%{stroke-dashoffset:24;opacity:0}9.455%{stroke-dashoffset:24;opacity:0}10.545%{stroke-dashoffset:19;opacity:0.35}39.273%{stroke-dashoffset:-80;opacity:0.35}40.364%{stroke-dashoffset:-87;opacity:0}50.909%{stroke-dashoffset:-87;opacity:0}52%{stroke-dashoffset:-80;opacity:0.35}80.727%{stroke-dashoffset:19;opacity:0.35}81.818%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
-      @keyframes signal4lead{0%{stroke-dashoffset:8;opacity:0}9.455%{stroke-dashoffset:8;opacity:0}10.545%{stroke-dashoffset:3;opacity:1}39.273%{stroke-dashoffset:-96;opacity:1}40.364%{stroke-dashoffset:-103;opacity:0}50.909%{stroke-dashoffset:-103;opacity:0}52%{stroke-dashoffset:-96;opacity:1}80.727%{stroke-dashoffset:3;opacity:1}81.818%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
+      .lane-0{animation:morph0 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-0{animation:morph0 22s cubic-bezier(.48,0,.52,1) infinite,flow0tail 22s linear infinite}
+      .lead.lane-0{animation:morph0 22s cubic-bezier(.48,0,.52,1) infinite,flow0lead 22s linear infinite}
+      .lane-1{animation:morph1 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-1{animation:morph1 22s cubic-bezier(.48,0,.52,1) infinite,flow1tail 22s linear infinite}
+      .lead.lane-1{animation:morph1 22s cubic-bezier(.48,0,.52,1) infinite,flow1lead 22s linear infinite}
+      .lane-2{animation:morph2 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-2{animation:morph2 22s cubic-bezier(.48,0,.52,1) infinite,flow2tail 22s linear infinite}
+      .lead.lane-2{animation:morph2 22s cubic-bezier(.48,0,.52,1) infinite,flow2lead 22s linear infinite}
+      .lane-3{animation:morph3 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-3{animation:morph3 22s cubic-bezier(.48,0,.52,1) infinite,flow3tail 22s linear infinite}
+      .lead.lane-3{animation:morph3 22s cubic-bezier(.48,0,.52,1) infinite,flow3lead 22s linear infinite}
+      .lane-4{animation:morph4 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-4{animation:morph4 22s cubic-bezier(.48,0,.52,1) infinite,flow4tail 22s linear infinite}
+      .lead.lane-4{animation:morph4 22s cubic-bezier(.48,0,.52,1) infinite,flow4lead 22s linear infinite}
+      .emblem-signal{animation:emblemSweep 22s linear infinite}
+      .emblem-bar-signal{animation:emblemBar 22s ease-in-out infinite}
+      @keyframes morph0{0%{d:path("M60 268 C150 268 220 268 442 268 C519 268 520 297 600 297 H630 C710 297 709 258 790 258 C835 258 1050 258 1140 258")}33.636%{d:path("M60 268 C150 268 220 268 494 268 C571 268 572 282 652 282 H682 C762 282 761 258 842 258 C887 258 1050 258 1140 258")}65.909%{d:path("M60 268 C150 268 220 268 390 268 C467 268 468 311 548 311 H578 C658 311 657 258 738 258 C783 258 1050 258 1140 258")}100%{d:path("M60 268 C150 268 220 268 442 268 C519 268 520 297 600 297 H630 C710 297 709 258 790 258 C835 258 1050 258 1140 258")}}
+      @keyframes flow0tail{0%{stroke-dashoffset:18;opacity:0}9.636%{stroke-dashoffset:18;opacity:0}10.545%{stroke-dashoffset:14;opacity:0.36}40.091%{stroke-dashoffset:-86;opacity:0.36}41%{stroke-dashoffset:-93;opacity:0}51.136%{stroke-dashoffset:-93;opacity:0}52.045%{stroke-dashoffset:-86;opacity:0.36}81.591%{stroke-dashoffset:14;opacity:0.36}82.5%{stroke-dashoffset:18;opacity:0}100%{stroke-dashoffset:18;opacity:0}}
+      @keyframes flow0lead{0%{stroke-dashoffset:6;opacity:0}9.636%{stroke-dashoffset:6;opacity:0}10.545%{stroke-dashoffset:2;opacity:1}40.091%{stroke-dashoffset:-98;opacity:1}41%{stroke-dashoffset:-105;opacity:0}51.136%{stroke-dashoffset:-105;opacity:0}52.045%{stroke-dashoffset:-98;opacity:1}81.591%{stroke-dashoffset:2;opacity:1}82.5%{stroke-dashoffset:6;opacity:0}100%{stroke-dashoffset:6;opacity:0}}
+      @keyframes morph1{0%{d:path("M60 288 C150 288 220 288 442 288 C519 288 520 302.5 600 302.5 H630 C710 302.5 709 283 790 283 C835 283 1050 283 1140 283")}33.636%{d:path("M60 288 C150 288 220 288 494 288 C571 288 572 289 652 289 H682 C762 289 761 283 842 283 C887 283 1050 283 1140 283")}65.909%{d:path("M60 288 C150 288 220 288 390 288 C467 288 468 315.5 548 315.5 H578 C658 315.5 657 283 738 283 C783 283 1050 283 1140 283")}100%{d:path("M60 288 C150 288 220 288 442 288 C519 288 520 302.5 600 302.5 H630 C710 302.5 709 283 790 283 C835 283 1050 283 1140 283")}}
+      @keyframes flow1tail{0%{stroke-dashoffset:18;opacity:0}5.773%{stroke-dashoffset:18;opacity:0}6.682%{stroke-dashoffset:14;opacity:0.36}36.227%{stroke-dashoffset:-86;opacity:0.36}37.136%{stroke-dashoffset:-93;opacity:0}55%{stroke-dashoffset:-93;opacity:0}55.909%{stroke-dashoffset:-86;opacity:0.36}85.455%{stroke-dashoffset:14;opacity:0.36}86.364%{stroke-dashoffset:18;opacity:0}100%{stroke-dashoffset:18;opacity:0}}
+      @keyframes flow1lead{0%{stroke-dashoffset:6;opacity:0}5.773%{stroke-dashoffset:6;opacity:0}6.682%{stroke-dashoffset:2;opacity:1}36.227%{stroke-dashoffset:-98;opacity:1}37.136%{stroke-dashoffset:-105;opacity:0}55%{stroke-dashoffset:-105;opacity:0}55.909%{stroke-dashoffset:-98;opacity:1}85.455%{stroke-dashoffset:2;opacity:1}86.364%{stroke-dashoffset:6;opacity:0}100%{stroke-dashoffset:6;opacity:0}}
+      @keyframes morph2{0%{d:path("M60 308 C150 308 220 308 442 308 C519 308 520 308 600 308 H630 C710 308 709 308 790 308 C835 308 1050 308 1140 308")}33.636%{d:path("M60 308 C150 308 220 308 494 308 C571 308 572 296 652 296 H682 C762 296 761 308 842 308 C887 308 1050 308 1140 308")}65.909%{d:path("M60 308 C150 308 220 308 390 308 C467 308 468 320 548 320 H578 C658 320 657 308 738 308 C783 308 1050 308 1140 308")}100%{d:path("M60 308 C150 308 220 308 442 308 C519 308 520 308 600 308 H630 C710 308 709 308 790 308 C835 308 1050 308 1140 308")}}
+      @keyframes flow2tail{0%{stroke-dashoffset:18;opacity:0}1.909%{stroke-dashoffset:18;opacity:0}2.818%{stroke-dashoffset:14;opacity:0.36}32.364%{stroke-dashoffset:-86;opacity:0.36}33.273%{stroke-dashoffset:-93;opacity:0}58.864%{stroke-dashoffset:-93;opacity:0}59.773%{stroke-dashoffset:-86;opacity:0.36}89.318%{stroke-dashoffset:14;opacity:0.36}90.227%{stroke-dashoffset:18;opacity:0}100%{stroke-dashoffset:18;opacity:0}}
+      @keyframes flow2lead{0%{stroke-dashoffset:6;opacity:0}1.909%{stroke-dashoffset:6;opacity:0}2.818%{stroke-dashoffset:2;opacity:1}32.364%{stroke-dashoffset:-98;opacity:1}33.273%{stroke-dashoffset:-105;opacity:0}58.864%{stroke-dashoffset:-105;opacity:0}59.773%{stroke-dashoffset:-98;opacity:1}89.318%{stroke-dashoffset:2;opacity:1}90.227%{stroke-dashoffset:6;opacity:0}100%{stroke-dashoffset:6;opacity:0}}
+      @keyframes morph3{0%{d:path("M60 328 C150 328 220 328 442 328 C519 328 520 313.5 600 313.5 H630 C710 313.5 709 333 790 333 C835 333 1050 333 1140 333")}33.636%{d:path("M60 328 C150 328 220 328 494 328 C571 328 572 303 652 303 H682 C762 303 761 333 842 333 C887 333 1050 333 1140 333")}65.909%{d:path("M60 328 C150 328 220 328 390 328 C467 328 468 324.5 548 324.5 H578 C658 324.5 657 333 738 333 C783 333 1050 333 1140 333")}100%{d:path("M60 328 C150 328 220 328 442 328 C519 328 520 313.5 600 313.5 H630 C710 313.5 709 333 790 333 C835 333 1050 333 1140 333")}}
+      @keyframes flow3tail{0%{stroke-dashoffset:18;opacity:0}6.227%{stroke-dashoffset:18;opacity:0}7.136%{stroke-dashoffset:14;opacity:0.36}36.682%{stroke-dashoffset:-86;opacity:0.36}37.591%{stroke-dashoffset:-93;opacity:0}55.455%{stroke-dashoffset:-93;opacity:0}56.364%{stroke-dashoffset:-86;opacity:0.36}85.909%{stroke-dashoffset:14;opacity:0.36}86.818%{stroke-dashoffset:18;opacity:0}100%{stroke-dashoffset:18;opacity:0}}
+      @keyframes flow3lead{0%{stroke-dashoffset:6;opacity:0}6.227%{stroke-dashoffset:6;opacity:0}7.136%{stroke-dashoffset:2;opacity:1}36.682%{stroke-dashoffset:-98;opacity:1}37.591%{stroke-dashoffset:-105;opacity:0}55.455%{stroke-dashoffset:-105;opacity:0}56.364%{stroke-dashoffset:-98;opacity:1}85.909%{stroke-dashoffset:2;opacity:1}86.818%{stroke-dashoffset:6;opacity:0}100%{stroke-dashoffset:6;opacity:0}}
+      @keyframes morph4{0%{d:path("M60 348 C150 348 220 348 442 348 C519 348 520 319 600 319 H630 C710 319 709 358 790 358 C835 358 1050 358 1140 358")}33.636%{d:path("M60 348 C150 348 220 348 494 348 C571 348 572 310 652 310 H682 C762 310 761 358 842 358 C887 358 1050 358 1140 358")}65.909%{d:path("M60 348 C150 348 220 348 390 348 C467 348 468 329 548 329 H578 C658 329 657 358 738 358 C783 358 1050 358 1140 358")}100%{d:path("M60 348 C150 348 220 348 442 348 C519 348 520 319 600 319 H630 C710 319 709 358 790 358 C835 358 1050 358 1140 358")}}
+      @keyframes flow4tail{0%{stroke-dashoffset:18;opacity:0}10.091%{stroke-dashoffset:18;opacity:0}11%{stroke-dashoffset:14;opacity:0.36}40.545%{stroke-dashoffset:-86;opacity:0.36}41.455%{stroke-dashoffset:-93;opacity:0}51.591%{stroke-dashoffset:-93;opacity:0}52.5%{stroke-dashoffset:-86;opacity:0.36}82.045%{stroke-dashoffset:14;opacity:0.36}82.955%{stroke-dashoffset:18;opacity:0}100%{stroke-dashoffset:18;opacity:0}}
+      @keyframes flow4lead{0%{stroke-dashoffset:6;opacity:0}10.091%{stroke-dashoffset:6;opacity:0}11%{stroke-dashoffset:2;opacity:1}40.545%{stroke-dashoffset:-98;opacity:1}41.455%{stroke-dashoffset:-105;opacity:0}51.591%{stroke-dashoffset:-105;opacity:0}52.5%{stroke-dashoffset:-98;opacity:1}82.045%{stroke-dashoffset:2;opacity:1}82.955%{stroke-dashoffset:6;opacity:0}100%{stroke-dashoffset:6;opacity:0}}
+      @keyframes emblemSweep{0%{opacity:0;stroke-dashoffset:20}0.818%{opacity:1;stroke-dashoffset:20}7.364%{opacity:1;stroke-dashoffset:-100}8.409%{opacity:0;stroke-dashoffset:-100}49.545%{opacity:0;stroke-dashoffset:-100}50.682%{opacity:1;stroke-dashoffset:-100}57.5%{opacity:1;stroke-dashoffset:20}58.636%{opacity:0;stroke-dashoffset:20}100%{opacity:0;stroke-dashoffset:20}}
+      @keyframes emblemBar{0%{opacity:0}2.727%{opacity:0}4.545%{opacity:1}7.273%{opacity:0}50%{opacity:0}51.818%{opacity:1}55.455%{opacity:0}100%{opacity:0}}
     }
     svg#still:target *{animation:none!important;transition:none!important}
   </style>
-  <rect width="1200" height="380" fill="#0b0b0b"/>
-  <text class="copy" x="59" y="119" fill="#aaa" font-size="14" letter-spacing="2.65">LOCAL GATEWAY / WINDOWS</text>
-  <text class="word" x="50" y="216" fill="#f3f3f3" font-size="110" letter-spacing="-6.2">AzLRoute</text>
-  <text class="copy" x="60" y="263" fill="#b8b8b8" font-size="24" letter-spacing=".1">One local address for your models.</text>
-  <g aria-hidden="true">
-    <path class="rail lane-0" d="M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94"/>
-    <path class="rail lane-1" d="M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142"/>
-    <path class="rail lane-2 axis" d="M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190"/>
-    <path class="rail lane-3" d="M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238"/>
-    <path class="rail lane-4" d="M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286"/>
-    <path class="signal tail lane-0" pathLength="100" d="M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94"/>
-    <path class="signal tail lane-1" pathLength="100" d="M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142"/>
-    <path class="signal tail lane-2" pathLength="100" d="M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190"/>
-    <path class="signal tail lane-3" pathLength="100" d="M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238"/>
-    <path class="signal tail lane-4" pathLength="100" d="M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286"/>
-    <path class="signal lead lane-0" pathLength="100" d="M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94"/>
-    <path class="signal lead lane-1" pathLength="100" d="M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142"/>
-    <path class="signal lead lane-2" pathLength="100" d="M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190"/>
-    <path class="signal lead lane-3" pathLength="100" d="M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238"/>
-    <path class="signal lead lane-4" pathLength="100" d="M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286"/>
+  <rect width="1200" height="444" fill="#0b0b0b"/>
+  <g transform="translate(62 45)" aria-hidden="true">
+    <path class="emblem-outer" d="M2 71 36 5 70 71"/>
+    <path class="emblem-inner" d="M17 71 36 34 55 71"/>
+    <path class="emblem-outer" stroke-width="4.4" d="M15 47H57"/>
+    <path class="emblem-signal" pathLength="100" d="M17 71 36 34 55 71"/>
+    <path class="emblem-bar-signal" d="M15 47H57"/>
   </g>
+  <text class="word" x="153" y="115" fill="#f3f3f3" font-size="85" letter-spacing="-4.75">AzLRoute</text>
+  <text class="copy" x="158" y="150" fill="#bcbcbc" font-size="23">A local gateway for your models.</text>
+
+  <text class="micro" text-anchor="end" x="1140" y="78">DESIGNED FOR WINDOWS</text>
+  <text class="micro" text-anchor="end" x="1140" y="104" fill="#d3d3d3">DEVELOPMENT PREVIEW</text>
+
+  <path d="M60 182H1140" stroke="#303030" stroke-width="1"/>
+  <g>
+    <text class="label" x="60" y="215">Windows CLI</text>
+    <text class="detail" x="60" y="240">CMD · editor · agent</text>
+    <text class="label" x="600" y="215" text-anchor="middle">Local gateway</text>
+    <text class="detail" x="600" y="240" text-anchor="middle">OpenAI-compatible API</text>
+    <text class="label" x="1140" y="215" text-anchor="end">Model providers</text>
+    <text class="detail" x="1140" y="240" text-anchor="end">Ordered routes · fallback</text>
+  </g>
+  <g aria-hidden="true">
+    <path class="rail lane-0" d="M60 268 C150 268 220 268 442 268 C519 268 520 297 600 297 H630 C710 297 709 258 790 258 C835 258 1050 258 1140 258"/>
+    <path class="rail lane-1" d="M60 288 C150 288 220 288 442 288 C519 288 520 302.5 600 302.5 H630 C710 302.5 709 283 790 283 C835 283 1050 283 1140 283"/>
+    <path class="rail lane-2 axis" d="M60 308 C150 308 220 308 442 308 C519 308 520 308 600 308 H630 C710 308 709 308 790 308 C835 308 1050 308 1140 308"/>
+    <path class="rail lane-3" d="M60 328 C150 328 220 328 442 328 C519 328 520 313.5 600 313.5 H630 C710 313.5 709 333 790 333 C835 333 1050 333 1140 333"/>
+    <path class="rail lane-4" d="M60 348 C150 348 220 348 442 348 C519 348 520 319 600 319 H630 C710 319 709 358 790 358 C835 358 1050 358 1140 358"/>
+    <path class="signal tail lane-0" pathLength="100" d="M60 268 C150 268 220 268 442 268 C519 268 520 297 600 297 H630 C710 297 709 258 790 258 C835 258 1050 258 1140 258"/>
+    <path class="signal tail lane-1" pathLength="100" d="M60 288 C150 288 220 288 442 288 C519 288 520 302.5 600 302.5 H630 C710 302.5 709 283 790 283 C835 283 1050 283 1140 283"/>
+    <path class="signal tail lane-2" pathLength="100" d="M60 308 C150 308 220 308 442 308 C519 308 520 308 600 308 H630 C710 308 709 308 790 308 C835 308 1050 308 1140 308"/>
+    <path class="signal tail lane-3" pathLength="100" d="M60 328 C150 328 220 328 442 328 C519 328 520 313.5 600 313.5 H630 C710 313.5 709 333 790 333 C835 333 1050 333 1140 333"/>
+    <path class="signal tail lane-4" pathLength="100" d="M60 348 C150 348 220 348 442 348 C519 348 520 319 600 319 H630 C710 319 709 358 790 358 C835 358 1050 358 1140 358"/>
+    <path class="signal lead lane-0" pathLength="100" d="M60 268 C150 268 220 268 442 268 C519 268 520 297 600 297 H630 C710 297 709 258 790 258 C835 258 1050 258 1140 258"/>
+    <path class="signal lead lane-1" pathLength="100" d="M60 288 C150 288 220 288 442 288 C519 288 520 302.5 600 302.5 H630 C710 302.5 709 283 790 283 C835 283 1050 283 1140 283"/>
+    <path class="signal lead lane-2" pathLength="100" d="M60 308 C150 308 220 308 442 308 C519 308 520 308 600 308 H630 C710 308 709 308 790 308 C835 308 1050 308 1140 308"/>
+    <path class="signal lead lane-3" pathLength="100" d="M60 328 C150 328 220 328 442 328 C519 328 520 313.5 600 313.5 H630 C710 313.5 709 333 790 333 C835 333 1050 333 1140 333"/>
+    <path class="signal lead lane-4" pathLength="100" d="M60 348 C150 348 220 348 442 348 C519 348 520 319 600 319 H630 C710 319 709 358 790 358 C835 358 1050 358 1140 358"/>
+  </g>
+  <path d="M60 387H1140" stroke="#303030" stroke-width="1"/>
+  <g class="micro">
+    <text x="60" y="417">REQUEST →</text>
+    <text x="1140" y="417" text-anchor="end">← RESPONSE</text>
+  </g>
+  <text class="copy" x="600" y="417" text-anchor="middle" font-size="16" fill="#c5c5c5">Your own provider keys. One local address.</text>
 </svg>
