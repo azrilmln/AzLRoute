@@ -1,309 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" id="still" role="img" aria-labelledby="title description">
-<title id="title">AzLRoute — signal routing study</title>
-<desc id="description">An illustrated, non-live 18-second routing loop shows requests from a Windows command prompt, editor and coding agent entering the local gateway, passing its routing stages, reaching three ordered provider routes and returning to clients. The example demonstrates the planned launcher, preferred routing and fallback; it does not depict measurements or a released installer. The caption and diagram remain visible with reduced motion.</desc>
-<style>
-  .sans{font-family:"Segoe UI",Arial,sans-serif}
-  .mono{font-family:Consolas,"Liberation Mono",monospace}
-  .over{fill:#a6b1ac;font-size:15px;letter-spacing:1.55px}
-  .small{fill:#a6b1ac;font-size:14px}
-  .row-label{fill:#d9e0da;font-size:15px;font-weight:600}
-  .node-title{fill:#eff1e9;font-size:18px;font-weight:600}
-  .icon{fill:none;stroke:#c3d0c8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .card{fill:#181e1b;stroke:#46514a}
-  .thin{stroke:#3a453f;fill:none;stroke-width:1.3}
-  .wire{fill:none;stroke:#56675d;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
-  .flow{fill:none;stroke-dasharray:9 120;stroke-dashoffset:9;stroke-linecap:round;opacity:0}
-  .send{stroke:#bbdccc;stroke-width:3.4}
-  .reply{stroke:#eef0e8;stroke-width:2.4}
-  .active{fill:none;stroke:#9dbdac;stroke-width:1.6;opacity:0}
-  .active-fill{fill:#c0dfcd;opacity:0}
-  .port{fill:#101512;stroke:#87978e;stroke-width:1.7}
-  .step-highlight{fill:none;stroke:#b9d6c7;stroke-width:1.7;opacity:0}
-  .route-indicator{opacity:0;fill:#d2e6da}
-  .route-pip{fill:#373f3a}
-  .trace-point{fill:#657169}
-  .trace-progress{stroke:#9fbcac;fill:none;stroke-width:2;stroke-dasharray:100 100;stroke-dashoffset:100;stroke-linecap:round}
-  .done{opacity:0;fill:#c0dfcd}
-  .blink,.marker{opacity:0}
-  .wave-line{stroke:#bed5c8;fill:none;stroke-width:1.8;stroke-dasharray:100 100;stroke-dashoffset:100;stroke-linecap:round}
-  .return-gateway,.reroute1,.reroute2{opacity:0}
-  .command-clip{width:86px}
-  .brand-flow{stroke:#f1f3ed;stroke-width:4.6}
-  @media(prefers-reduced-motion:no-preference){
-    .flow-in-01{animation:in01 18s linear infinite}
-    .flow-out-01{animation:out01 18s linear infinite}
-    .flow-re-01{animation:reply01 18s linear infinite}
-    .flow-return-01{animation:return01 18s linear infinite}
-    .provider-01{animation:route01 18s linear infinite}
-    .client-01{animation:client01 18s linear infinite}
-    .trace-01{animation:trace01 18s linear infinite}
-    .done-01{animation:done01 18s linear infinite}
-    .flow-in-02{animation:in02 18s linear infinite}
-    .flow-out-02{animation:out02 18s linear infinite}
-    .flow-re-02{animation:reply02 18s linear infinite}
-    .flow-return-02{animation:return02 18s linear infinite}
-    .provider-02{animation:route02 18s linear infinite}
-    .client-02{animation:client02 18s linear infinite}
-    .trace-02{animation:trace02 18s linear infinite}
-    .done-02{animation:done02 18s linear infinite}
-    .flow-in-03{animation:in03 18s linear infinite}
-    .flow-out-03{animation:out03 18s linear infinite}
-    .flow-re-03{animation:reply03 18s linear infinite}
-    .flow-return-03{animation:return03 18s linear infinite}
-    .provider-03{animation:route03 18s linear infinite}
-    .client-03{animation:client03 18s linear infinite}
-    .trace-03{animation:trace03 18s linear infinite}
-    .done-03{animation:done03 18s linear infinite}
-    .step-1{animation:step1 18s linear infinite}
-    .step-2{animation:step2 18s linear infinite}
-    .step-3{animation:step3 18s linear infinite}
-    .return-gateway{animation:gatewayReturn 18s linear infinite}
-    .check-preferred{animation:choosePreferred 18s linear infinite}
-    .check-fallback1{animation:chooseFallback1 18s linear infinite}
-    .check-fallback2{animation:chooseFallback2 18s linear infinite}
-    .reroute1{animation:reroute1 18s linear infinite}
-    .reroute2{animation:reroute2 18s linear infinite}
-    .brand-flow{animation:brandMotion 18s linear infinite}
-    .command-clip{animation:reveal 18s steps(7,end) infinite}
-    .blink{animation:blink 18s steps(1,end) infinite}
-    .marker{animation:marker 18s linear infinite}
-    .wave-line{animation:waveSweep 18s linear infinite}
-    @keyframes in01{0%{opacity:0;stroke-dashoffset:9}3.333%{opacity:0;stroke-dashoffset:9}4.333%{opacity:1;stroke-dashoffset:9}15.667%{opacity:1;stroke-dashoffset:-100}16.667%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
-    @keyframes out01{0%{opacity:0;stroke-dashoffset:9}22.778%{opacity:0;stroke-dashoffset:9}23.778%{opacity:1;stroke-dashoffset:9}35.667%{opacity:1;stroke-dashoffset:-100}36.667%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
-    @keyframes reply01{0%{opacity:0;stroke-dashoffset:-100}37.222%{opacity:0;stroke-dashoffset:-100}38.222%{opacity:1;stroke-dashoffset:-100}49.556%{opacity:1;stroke-dashoffset:9}50.556%{opacity:0;stroke-dashoffset:9}100%{opacity:0;stroke-dashoffset:9}}
-    @keyframes return01{0%{opacity:0;stroke-dashoffset:-100}51.111%{opacity:0;stroke-dashoffset:-100}52.111%{opacity:1;stroke-dashoffset:-100}62.889%{opacity:1;stroke-dashoffset:9}63.889%{opacity:0;stroke-dashoffset:9}100%{opacity:0;stroke-dashoffset:9}}
-    @keyframes route01{0%{opacity:0}35.278%{opacity:0}36.167%{opacity:1}51.056%{opacity:1}51.944%{opacity:0}100%{opacity:0}}
-    @keyframes client01{0%{opacity:0}3.333%{opacity:0}4.222%{opacity:1}6.056%{opacity:1}6.944%{opacity:0}61.389%{opacity:0}62.278%{opacity:1}65.5%{opacity:1}66.389%{opacity:0}100%{opacity:0}}
-    @keyframes trace01{0%{stroke-dashoffset:100}3.333%{stroke-dashoffset:100}63.889%{stroke-dashoffset:0}97.222%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
-    @keyframes done01{0%{opacity:0}63.889%{opacity:0}64.778%{opacity:1}97.444%{opacity:1}98.333%{opacity:0}100%{opacity:0}}
-    @keyframes in02{0%{opacity:0;stroke-dashoffset:9}13.333%{opacity:0;stroke-dashoffset:9}14.333%{opacity:1;stroke-dashoffset:9}25.667%{opacity:1;stroke-dashoffset:-100}26.667%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
-    @keyframes out02{0%{opacity:0;stroke-dashoffset:9}34.167%{opacity:0;stroke-dashoffset:9}35.167%{opacity:1;stroke-dashoffset:9}47.611%{opacity:1;stroke-dashoffset:-100}48.611%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
-    @keyframes reply02{0%{opacity:0;stroke-dashoffset:-100}49.444%{opacity:0;stroke-dashoffset:-100}50.444%{opacity:1;stroke-dashoffset:-100}62.056%{opacity:1;stroke-dashoffset:9}63.056%{opacity:0;stroke-dashoffset:9}100%{opacity:0;stroke-dashoffset:9}}
-    @keyframes return02{0%{opacity:0;stroke-dashoffset:-100}63.611%{opacity:0;stroke-dashoffset:-100}64.611%{opacity:1;stroke-dashoffset:-100}75.944%{opacity:1;stroke-dashoffset:9}76.944%{opacity:0;stroke-dashoffset:9}100%{opacity:0;stroke-dashoffset:9}}
-    @keyframes route02{0%{opacity:0}47.222%{opacity:0}48.111%{opacity:1}63.556%{opacity:1}64.444%{opacity:0}100%{opacity:0}}
-    @keyframes client02{0%{opacity:0}13.333%{opacity:0}14.222%{opacity:1}16.056%{opacity:1}16.944%{opacity:0}74.444%{opacity:0}75.333%{opacity:1}78.556%{opacity:1}79.444%{opacity:0}100%{opacity:0}}
-    @keyframes trace02{0%{stroke-dashoffset:100}13.333%{stroke-dashoffset:100}76.944%{stroke-dashoffset:0}97.222%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
-    @keyframes done02{0%{opacity:0}76.944%{opacity:0}77.833%{opacity:1}97.444%{opacity:1}98.333%{opacity:0}100%{opacity:0}}
-    @keyframes in03{0%{opacity:0;stroke-dashoffset:9}22.778%{opacity:0;stroke-dashoffset:9}23.778%{opacity:1;stroke-dashoffset:9}35.111%{opacity:1;stroke-dashoffset:-100}36.111%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
-    @keyframes out03{0%{opacity:0;stroke-dashoffset:9}45%{opacity:0;stroke-dashoffset:9}46%{opacity:1;stroke-dashoffset:9}58.444%{opacity:1;stroke-dashoffset:-100}59.444%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
-    @keyframes reply03{0%{opacity:0;stroke-dashoffset:-100}60.278%{opacity:0;stroke-dashoffset:-100}61.278%{opacity:1;stroke-dashoffset:-100}72.889%{opacity:1;stroke-dashoffset:9}73.889%{opacity:0;stroke-dashoffset:9}100%{opacity:0;stroke-dashoffset:9}}
-    @keyframes return03{0%{opacity:0;stroke-dashoffset:-100}75.278%{opacity:0;stroke-dashoffset:-100}76.278%{opacity:1;stroke-dashoffset:-100}87.889%{opacity:1;stroke-dashoffset:9}88.889%{opacity:0;stroke-dashoffset:9}100%{opacity:0;stroke-dashoffset:9}}
-    @keyframes route03{0%{opacity:0}58.056%{opacity:0}58.944%{opacity:1}74.389%{opacity:1}75.278%{opacity:0}100%{opacity:0}}
-    @keyframes client03{0%{opacity:0}22.778%{opacity:0}23.667%{opacity:1}25.5%{opacity:1}26.389%{opacity:0}86.389%{opacity:0}87.278%{opacity:1}90.5%{opacity:1}91.389%{opacity:0}100%{opacity:0}}
-    @keyframes trace03{0%{stroke-dashoffset:100}22.778%{stroke-dashoffset:100}88.889%{stroke-dashoffset:0}97.222%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
-    @keyframes done03{0%{opacity:0}88.889%{opacity:0}89.778%{opacity:1}97.444%{opacity:1}98.333%{opacity:0}100%{opacity:0}}
-    @keyframes step1{0%{opacity:0}15%{opacity:0}15.889%{opacity:1}16.889%{opacity:1}17.778%{opacity:0}25.278%{opacity:0}26.167%{opacity:1}27.167%{opacity:1}28.056%{opacity:0}34.722%{opacity:0}35.611%{opacity:1}36.611%{opacity:1}37.5%{opacity:0}100%{opacity:0}}
-    @keyframes step2{0%{opacity:0}17.611%{opacity:0}18.5%{opacity:1}20.333%{opacity:1}21.222%{opacity:0}27.889%{opacity:0}28.778%{opacity:1}31.167%{opacity:1}32.056%{opacity:0}37.389%{opacity:0}38.278%{opacity:1}41.333%{opacity:1}42.222%{opacity:0}100%{opacity:0}}
-    @keyframes step3{0%{opacity:0}21%{opacity:0}21.889%{opacity:1}23.278%{opacity:1}24.167%{opacity:0}31.833%{opacity:0}32.722%{opacity:1}34.556%{opacity:1}35.444%{opacity:0}41.889%{opacity:0}42.778%{opacity:1}45.222%{opacity:1}46.111%{opacity:0}100%{opacity:0}}
-    @keyframes gatewayReturn{0%{opacity:0}49.722%{opacity:0}50.611%{opacity:1}52.167%{opacity:1}53.056%{opacity:0}61.944%{opacity:0}62.833%{opacity:1}64.667%{opacity:1}65.556%{opacity:0}72.778%{opacity:0}73.667%{opacity:1}75.778%{opacity:1}76.667%{opacity:0}100%{opacity:0}}
-    @keyframes choosePreferred{0%{opacity:0}20.278%{opacity:0}21.167%{opacity:1}36.333%{opacity:1}37.222%{opacity:0}100%{opacity:0}}
-    @keyframes chooseFallback1{0%{opacity:0}31.389%{opacity:0}32.278%{opacity:1}48.278%{opacity:1}49.167%{opacity:0}100%{opacity:0}}
-    @keyframes chooseFallback2{0%{opacity:0}41.944%{opacity:0}42.833%{opacity:1}58.833%{opacity:1}59.722%{opacity:0}100%{opacity:0}}
-    @keyframes reroute1{0%{opacity:0}28.889%{opacity:0}29.778%{opacity:1}34.389%{opacity:1}35.278%{opacity:0}100%{opacity:0}}
-    @keyframes reroute2{0%{opacity:0}38.889%{opacity:0}39.778%{opacity:1}44.944%{opacity:1}45.833%{opacity:0}100%{opacity:0}}
-    @keyframes brandMotion{0%{opacity:0;stroke-dashoffset:9}0.833%{opacity:0;stroke-dashoffset:9}1.833%{opacity:1;stroke-dashoffset:9}13.444%{opacity:1;stroke-dashoffset:-100}14.444%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
-    @keyframes reveal{0%{width:0px}1.944%{width:0px}7.778%{width:86px}100%{width:86px}}
-    @keyframes blink{0%{opacity:1}1.389%{opacity:0}2.778%{opacity:1}4.167%{opacity:0}5.556%{opacity:1}11.111%{opacity:0}13.889%{opacity:1}16.667%{opacity:0}100%{opacity:0}}
-    @keyframes marker{0%{transform:translateX(0px);opacity:0}1.111%{opacity:1}91.667%{transform:translateX(292px);opacity:1}97.222%{transform:translateX(292px);opacity:0}100%{transform:translateX(292px);opacity:0}}
-    @keyframes waveSweep{0%{stroke-dashoffset:100}3.333%{stroke-dashoffset:100}88.889%{stroke-dashoffset:0}97.222%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
-  }
-  svg#still:target *{animation:none!important;transition:none!important}
-</style>
-<defs>
- <clipPath id="command-reveal"><rect class="command-clip" x="112" y="315" width="86" height="22"/></clipPath>
-</defs>
-<rect width="1200" height="700" rx="19" fill="#101512"/>
-<rect x="1" y="1" width="1198" height="698" rx="18" stroke="#36413b" fill="none"/>
-<g class="mono over">
- <text x="42" y="42">AZL / SIGNAL ROUTING STUDY</text>
- <text x="1158" y="42" text-anchor="end">WINDOWS · LOCAL GATEWAY</text>
-</g>
-<path class="thin" d="M42 61H1158"/>
-<text class="sans" x="35" y="159" fill="#f0f0e8" font-size="105" font-weight="650" letter-spacing="-7">AzLRoute</text>
-<text class="sans" x="42" y="206" font-size="26" fill="#cbd3cc">Route models. Keep one local endpoint.</text>
-<g transform="translate(1014 92)" fill="none" stroke-linejoin="miter" stroke-linecap="square">
- <path d="M0 88 43 45H79L126 0M0 65 39 26H75L103 0" stroke="#91af9f" stroke-width="6"/>
- <path d="M22 89 49 62H85L126 23" stroke="#e7ebe5" stroke-width="6"/>
- <path class="flow brand-flow" pathLength="100" d="M0 88 43 45H79L126 0"/>
-</g>
-<path class="thin" d="M42 236H1158"/>
-<g class="mono over">
- <text x="42" y="265">01 / CLIENTS</text>
- <text x="374" y="265">02 / LOCAL GATEWAY</text>
- <text x="936" y="265">03 / PROVIDERS</text>
-</g>
-<g>
- <path class="wire" d="M264 318H288Q307 318 307 337V381Q307 400 326 400H374"/><path class="wire" d="M824 400H868Q887 400 887 381V337Q887 318 906 318H936"/>
-  <path class="flow send flow-in-01" pathLength="100" d="M264 318H288Q307 318 307 337V381Q307 400 326 400H374"/>
-  <path class="flow send flow-out-01" pathLength="100" d="M824 400H868Q887 400 887 381V337Q887 318 906 318H936"/>
-  <path class="flow reply flow-re-01" pathLength="100" d="M824 400H868Q887 400 887 381V337Q887 318 906 318H936"/>
-  <path class="flow reply flow-return-01" pathLength="100" d="M264 318H288Q307 318 307 337V381Q307 400 326 400H374"/><path class="wire" d="M264 400H374"/><path class="wire" d="M824 400H936"/>
-  <path class="flow send flow-in-02" pathLength="100" d="M264 400H374"/>
-  <path class="flow send flow-out-02" pathLength="100" d="M824 400H936"/>
-  <path class="flow reply flow-re-02" pathLength="100" d="M824 400H936"/>
-  <path class="flow reply flow-return-02" pathLength="100" d="M264 400H374"/><path class="wire" d="M264 482H288Q307 482 307 463V419Q307 400 326 400H374"/><path class="wire" d="M824 400H868Q887 400 887 419V463Q887 482 906 482H936"/>
-  <path class="flow send flow-in-03" pathLength="100" d="M264 482H288Q307 482 307 463V419Q307 400 326 400H374"/>
-  <path class="flow send flow-out-03" pathLength="100" d="M824 400H868Q887 400 887 419V463Q887 482 906 482H936"/>
-  <path class="flow reply flow-re-03" pathLength="100" d="M824 400H868Q887 400 887 419V463Q887 482 906 482H936"/>
-  <path class="flow reply flow-return-03" pathLength="100" d="M264 482H288Q307 482 307 463V419Q307 400 326 400H374"/>
- <rect class="card" x="42" y="288" width="222" height="60" rx="7"/>
-  <rect class="active client-01" x="42" y="288" width="222" height="60" rx="7"/>
-  <path d="m58 312 7 6-7 6m11-1h8" class="icon"/>
-  <text class="sans node-title" x="97" y="313">Windows CMD</text>
-  <text class="mono small" x="97" y="332">$ <tspan clip-path="url(#command-reveal)">azlway</tspan></text><rect class="blink" x="166" y="320" width="2" height="15" fill="#d2dfd7"/>
-  <circle class="port" cx="264" cy="318" r="4.5"/>
-  <circle class="active-fill client-01" cx="264" cy="318" r="4.5"/><rect class="card" x="42" y="370" width="222" height="60" rx="7"/>
-  <rect class="active client-02" x="42" y="370" width="222" height="60" rx="7"/>
-  <rect x="56" y="391" width="24" height="18" rx="2" class="icon"/><path class="icon" d="M56 396h24m-16 6 3 3-3 3"/>
-  <text class="sans node-title" x="97" y="395">Editor / IDE</text>
-  <text class="mono small" x="97" y="414">Request 02</text>
-  <circle class="port" cx="264" cy="400" r="4.5"/>
-  <circle class="active-fill client-02" cx="264" cy="400" r="4.5"/><rect class="card" x="42" y="452" width="222" height="60" rx="7"/>
-  <rect class="active client-03" x="42" y="452" width="222" height="60" rx="7"/>
-  <circle cx="68" cy="482" r="9" class="icon"/><path d="M68 466v5m0 22v5m-16-16h5m22 0h5" class="icon"/>
-  <text class="sans node-title" x="97" y="477">Coding agent</text>
-  <text class="mono small" x="97" y="496">Request 03</text>
-  <circle class="port" cx="264" cy="482" r="4.5"/>
-  <circle class="active-fill client-03" cx="264" cy="482" r="4.5"/>
- <rect class="card" x="936" y="288" width="222" height="60" rx="7"/>
-  <rect class="active provider-01" x="936" y="288" width="222" height="60" rx="7"/>
-  <circle class="port" cx="936" cy="318" r="4.5"/>
-  <circle class="active-fill provider-01" cx="936" cy="318" r="4.5"/>
-  <text class="mono small" x="954" y="313">P1</text>
-  <text class="sans node-title" x="986" y="313">Preferred</text>
-  <text class="mono small" x="986" y="332">Priority 01</text>
-  <circle cx="1140" cy="318" r="4" fill="#5c6963"/>
-  <circle class="active-fill provider-01" cx="1140" cy="318" r="4"/><rect class="card" x="936" y="370" width="222" height="60" rx="7"/>
-  <rect class="active provider-02" x="936" y="370" width="222" height="60" rx="7"/>
-  <circle class="port" cx="936" cy="400" r="4.5"/>
-  <circle class="active-fill provider-02" cx="936" cy="400" r="4.5"/>
-  <text class="mono small" x="954" y="395">P2</text>
-  <text class="sans node-title" x="986" y="395">Fallback 1</text>
-  <text class="mono small" x="986" y="414">Priority 02</text>
-  <circle cx="1140" cy="400" r="4" fill="#5c6963"/>
-  <circle class="active-fill provider-02" cx="1140" cy="400" r="4"/><rect class="card" x="936" y="452" width="222" height="60" rx="7"/>
-  <rect class="active provider-03" x="936" y="452" width="222" height="60" rx="7"/>
-  <circle class="port" cx="936" cy="482" r="4.5"/>
-  <circle class="active-fill provider-03" cx="936" cy="482" r="4.5"/>
-  <text class="mono small" x="954" y="477">P3</text>
-  <text class="sans node-title" x="986" y="477">Fallback 2</text>
-  <text class="mono small" x="986" y="496">Priority 03</text>
-  <circle cx="1140" cy="482" r="4" fill="#5c6963"/>
-  <circle class="active-fill provider-03" cx="1140" cy="482" r="4"/>
-</g>
-<!-- Local gateway; readonly illustration only. -->
-<rect x="374" y="288" width="450" height="224" rx="9" fill="#151b18" stroke="#5a6b60" stroke-width="1.3"/>
-<circle class="port" cx="374" cy="400" r="5.3"/>
-<circle class="port" cx="824" cy="400" r="5.3"/>
-<circle class="active-fill return-gateway" cx="374" cy="400" r="5.3"/>
-<circle class="active-fill return-gateway" cx="824" cy="400" r="5.3"/>
-<text class="mono" x="395" y="327" fill="#eff2e9" font-size="29" font-weight="700">azlway</text>
-<text class="mono small" x="803" y="325" text-anchor="end">ROUTING PROCESS</text>
-<path class="thin" d="M395 341H803"/>
-<g>
- <rect x="395" y="355" width="126" height="74" rx="5" fill="#202823" stroke="#46534b"/>
- <rect x="536" y="355" width="126" height="74" rx="5" fill="#202823" stroke="#46534b"/>
- <rect x="677" y="355" width="126" height="74" rx="5" fill="#202823" stroke="#46534b"/>
- <rect class="step-highlight step-1" x="395" y="355" width="126" height="74" rx="5"/>
- <rect class="step-highlight step-2" x="536" y="355" width="126" height="74" rx="5"/>
- <rect class="step-highlight step-3" x="677" y="355" width="126" height="74" rx="5"/>
- <g class="icon">
-  <path d="M408 371l6 6 10-10M549 370h12m-12 5h18m-18 5h8M690 375h7l7-7m-7 7 7 7"/>
- </g>
- <g class="mono" font-size="16" font-weight="600" fill="#e8ece4">
-  <text x="408" y="400">ACCEPT</text>
-  <text x="549" y="400">ORDER</text>
-  <text x="690" y="400">DISPATCH</text>
- </g>
- <g class="sans" font-size="13" fill="#bac5bd">
-  <text x="408" y="416">Client request</text>
-  <text x="549" y="416">Provider order</text>
-  <text x="690" y="416">Selected route</text>
- </g>
- <path d="M523 391h10m-4-4 4 4-4 4M664 391h10m-4-4 4 4-4 4" class="icon"/>
-</g>
-<path class="thin" d="M395 444H803"/>
-<g class="mono">
- <text x="395" y="465" class="small">ORDERED ROUTES</text>
- <rect x="395" y="477" width="56" height="21" rx="3" class="route-pip"/>
- <rect x="458" y="477" width="56" height="21" rx="3" class="route-pip"/>
- <rect x="521" y="477" width="56" height="21" rx="3" class="route-pip"/>
- <rect class="route-indicator check-preferred" x="395" y="477" width="56" height="2" rx="1"/>
- <rect class="route-indicator check-fallback1" x="458" y="477" width="56" height="2" rx="1"/>
- <rect class="route-indicator check-fallback2" x="521" y="477" width="56" height="2" rx="1"/>
- <path class="reroute1" d="M399 494l48-13" stroke="#c7cfc7" stroke-width="1.3"/>
- <path class="reroute2" d="M399 494l48-13m15 13 48-13" stroke="#c7cfc7" stroke-width="1.3"/>
- <g font-size="12.5" fill="#eceee8">
-  <text x="423" y="492" text-anchor="middle">P1</text>
-  <text x="486" y="492" text-anchor="middle">P2</text>
-  <text x="549" y="492" text-anchor="middle">P3</text>
- </g>
- <path d="M686 484H798" stroke="#69776d" stroke-width="1.3" stroke-dasharray="2 5"/>
- <path d="m694 480-5 4 5 4" stroke="#a4b1a7" stroke-width="1.3" fill="none"/>
- <path class="return-gateway" d="M798 484H686" stroke="#e5eee6" stroke-width="2" stroke-dasharray="8 4"/>
- <text x="803" y="465" text-anchor="end" class="small">RETURN STREAM</text>
-</g>
-<!-- Animated activity trace, schematic rather than measured data. -->
-<path class="thin" d="M42 530H1158"/>
-<g class="mono">
- <text class="over" x="42" y="554">ILLUSTRATIVE TRACE</text>
- <text class="small" x="1158" y="554" text-anchor="end">NON-LIVE · 18 SECOND LOOP</text>
- <text x="203" y="571" class="small">INPUT</text>
- <text x="330" y="571" text-anchor="middle" class="small">ROUTE</text>
- <text x="452" y="571" text-anchor="middle" class="small">PROVIDER</text>
- <text x="579" y="571" text-anchor="end" class="small">RETURN</text>
-</g>
-<g class="mono">
-    <text x="42" y="594" class="small">01</text>
-    <text x="83" y="594" class="row-label">CMD</text>
-    <path d="M203 589H580" class="thin" stroke-dasharray="2 5"/>
-    <path d="M204 589H579" class="trace-progress trace-01" pathLength="100"/>
-    <circle cx="203" cy="589" r="3" class="trace-point"/>
-    <circle cx="330" cy="589" r="3" class="trace-point"/>
-    <circle cx="452" cy="589" r="3" class="trace-point"/>
-    <circle cx="579" cy="589" r="3" class="trace-point"/>
-    <circle class="done done-01" cx="579" cy="589" r="5"/>
-    <text x="597" y="594" class="row-label">P1</text>
-    <text x="646" y="594" class="small">preferred</text>
-  </g><g class="mono">
-    <text x="42" y="627" class="small">02</text>
-    <text x="83" y="627" class="row-label">EDITOR</text>
-    <path d="M203 622H580" class="thin" stroke-dasharray="2 5"/>
-    <path d="M204 622H579" class="trace-progress trace-02" pathLength="100"/>
-    <circle cx="203" cy="622" r="3" class="trace-point"/>
-    <circle cx="330" cy="622" r="3" class="trace-point"/>
-    <circle cx="452" cy="622" r="3" class="trace-point"/>
-    <circle cx="579" cy="622" r="3" class="trace-point"/>
-    <circle class="done done-02" cx="579" cy="622" r="5"/>
-    <text x="597" y="627" class="row-label">P2</text>
-    <text x="646" y="627" class="small">fallback</text>
-  </g><g class="mono">
-    <text x="42" y="660" class="small">03</text>
-    <text x="83" y="660" class="row-label">AGENT</text>
-    <path d="M203 655H580" class="thin" stroke-dasharray="2 5"/>
-    <path d="M204 655H579" class="trace-progress trace-03" pathLength="100"/>
-    <circle cx="203" cy="655" r="3" class="trace-point"/>
-    <circle cx="330" cy="655" r="3" class="trace-point"/>
-    <circle cx="452" cy="655" r="3" class="trace-point"/>
-    <circle cx="579" cy="655" r="3" class="trace-point"/>
-    <circle class="done done-03" cx="579" cy="655" r="5"/>
-    <text x="597" y="660" class="row-label">P3</text>
-    <text x="646" y="660" class="small">fallback</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" id="still" role="img" aria-labelledby="title desc">
+  <title id="title">AzLRoute</title>
+  <desc id="desc">A monochrome wordmark and five fine lines. The lines gather into one narrow passage, spread apart, and carry small moving strokes in both directions. The 22-second motion is an abstract routing motif, not a live dashboard. The complete design remains visible without animation.</desc>
+  <style>
+    .word{font-family:"Segoe UI",Arial,sans-serif;font-weight:650}
+    .copy{font-family:"Segoe UI",Arial,sans-serif;font-weight:400}
+    .rail,.signal{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .rail{stroke:#666666;stroke-width:1.5}
+    .rail.axis{stroke:#939393;stroke-width:1.6}
+    .signal{opacity:0}
+    .tail{stroke:#bfbfbf;stroke-width:2;stroke-dasharray:24 140;stroke-dashoffset:24}
+    .lead{stroke:#f5f5f5;stroke-width:2.65;stroke-dasharray:8 140;stroke-dashoffset:8}
+    @media(prefers-reduced-motion:no-preference){
+      .lane-0{animation:fold0 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-0{animation:fold0 22s cubic-bezier(.48,0,.52,1) infinite,signal0tail 22s linear infinite}
+      .lead.lane-0{animation:fold0 22s cubic-bezier(.48,0,.52,1) infinite,signal0lead 22s linear infinite}
+      .lane-1{animation:fold1 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-1{animation:fold1 22s cubic-bezier(.48,0,.52,1) infinite,signal1tail 22s linear infinite}
+      .lead.lane-1{animation:fold1 22s cubic-bezier(.48,0,.52,1) infinite,signal1lead 22s linear infinite}
+      .lane-2{animation:fold2 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-2{animation:fold2 22s cubic-bezier(.48,0,.52,1) infinite,signal2tail 22s linear infinite}
+      .lead.lane-2{animation:fold2 22s cubic-bezier(.48,0,.52,1) infinite,signal2lead 22s linear infinite}
+      .lane-3{animation:fold3 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-3{animation:fold3 22s cubic-bezier(.48,0,.52,1) infinite,signal3tail 22s linear infinite}
+      .lead.lane-3{animation:fold3 22s cubic-bezier(.48,0,.52,1) infinite,signal3lead 22s linear infinite}
+      .lane-4{animation:fold4 22s cubic-bezier(.48,0,.52,1) infinite}
+      .tail.lane-4{animation:fold4 22s cubic-bezier(.48,0,.52,1) infinite,signal4tail 22s linear infinite}
+      .lead.lane-4{animation:fold4 22s cubic-bezier(.48,0,.52,1) infinite,signal4lead 22s linear infinite}
+      @keyframes fold0{0%{d:path("M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94")}32.273%{d:path("M625 126 C670 126 764 126 801 126 C842 126 839 162 888 162 H911 C955 162 973 94 1017 94 C1039 94 1101 94 1142 94")}65.455%{d:path("M625 126 C670 126 692 126 729 126 C770 126 767 194 816 194 H839 C883 194 901 94 945 94 C967 94 1101 94 1142 94")}100%{d:path("M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94")}}
+      @keyframes signal0tail{0%{stroke-dashoffset:24;opacity:0}9.091%{stroke-dashoffset:24;opacity:0}10.182%{stroke-dashoffset:19;opacity:0.35}38.909%{stroke-dashoffset:-80;opacity:0.35}40%{stroke-dashoffset:-87;opacity:0}50.455%{stroke-dashoffset:-87;opacity:0}51.545%{stroke-dashoffset:-80;opacity:0.35}80.273%{stroke-dashoffset:19;opacity:0.35}81.364%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
+      @keyframes signal0lead{0%{stroke-dashoffset:8;opacity:0}9.091%{stroke-dashoffset:8;opacity:0}10.182%{stroke-dashoffset:3;opacity:1}38.909%{stroke-dashoffset:-96;opacity:1}40%{stroke-dashoffset:-103;opacity:0}50.455%{stroke-dashoffset:-103;opacity:0}51.545%{stroke-dashoffset:-96;opacity:1}80.273%{stroke-dashoffset:3;opacity:1}81.364%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
+      @keyframes fold1{0%{d:path("M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142")}32.273%{d:path("M625 158 C670 158 764 158 801 158 C842 158 839 169.5 888 169.5 H911 C955 169.5 973 142 1017 142 C1039 142 1101 142 1142 142")}65.455%{d:path("M625 158 C670 158 692 158 729 158 C770 158 767 199 816 199 H839 C883 199 901 142 945 142 C967 142 1101 142 1142 142")}100%{d:path("M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142")}}
+      @keyframes signal1tail{0%{stroke-dashoffset:24;opacity:0}5.227%{stroke-dashoffset:24;opacity:0}6.318%{stroke-dashoffset:19;opacity:0.35}35.045%{stroke-dashoffset:-80;opacity:0.35}36.136%{stroke-dashoffset:-87;opacity:0}54.318%{stroke-dashoffset:-87;opacity:0}55.409%{stroke-dashoffset:-80;opacity:0.35}84.136%{stroke-dashoffset:19;opacity:0.35}85.227%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
+      @keyframes signal1lead{0%{stroke-dashoffset:8;opacity:0}5.227%{stroke-dashoffset:8;opacity:0}6.318%{stroke-dashoffset:3;opacity:1}35.045%{stroke-dashoffset:-96;opacity:1}36.136%{stroke-dashoffset:-103;opacity:0}54.318%{stroke-dashoffset:-103;opacity:0}55.409%{stroke-dashoffset:-96;opacity:1}84.136%{stroke-dashoffset:3;opacity:1}85.227%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
+      @keyframes fold2{0%{d:path("M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190")}32.273%{d:path("M625 190 C670 190 764 190 801 190 C842 190 839 177 888 177 H911 C955 177 973 190 1017 190 C1039 190 1101 190 1142 190")}65.455%{d:path("M625 190 C670 190 692 190 729 190 C770 190 767 204 816 204 H839 C883 204 901 190 945 190 C967 190 1101 190 1142 190")}100%{d:path("M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190")}}
+      @keyframes signal2tail{0%{stroke-dashoffset:24;opacity:0}1.364%{stroke-dashoffset:24;opacity:0}2.455%{stroke-dashoffset:19;opacity:0.35}31.182%{stroke-dashoffset:-80;opacity:0.35}32.273%{stroke-dashoffset:-87;opacity:0}58.182%{stroke-dashoffset:-87;opacity:0}59.273%{stroke-dashoffset:-80;opacity:0.35}88%{stroke-dashoffset:19;opacity:0.35}89.091%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
+      @keyframes signal2lead{0%{stroke-dashoffset:8;opacity:0}1.364%{stroke-dashoffset:8;opacity:0}2.455%{stroke-dashoffset:3;opacity:1}31.182%{stroke-dashoffset:-96;opacity:1}32.273%{stroke-dashoffset:-103;opacity:0}58.182%{stroke-dashoffset:-103;opacity:0}59.273%{stroke-dashoffset:-96;opacity:1}88%{stroke-dashoffset:3;opacity:1}89.091%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
+      @keyframes fold3{0%{d:path("M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238")}32.273%{d:path("M625 222 C670 222 764 222 801 222 C842 222 839 184.5 888 184.5 H911 C955 184.5 973 238 1017 238 C1039 238 1101 238 1142 238")}65.455%{d:path("M625 222 C670 222 692 222 729 222 C770 222 767 209 816 209 H839 C883 209 901 238 945 238 C967 238 1101 238 1142 238")}100%{d:path("M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238")}}
+      @keyframes signal3tail{0%{stroke-dashoffset:24;opacity:0}5.591%{stroke-dashoffset:24;opacity:0}6.682%{stroke-dashoffset:19;opacity:0.35}35.409%{stroke-dashoffset:-80;opacity:0.35}36.5%{stroke-dashoffset:-87;opacity:0}54.773%{stroke-dashoffset:-87;opacity:0}55.864%{stroke-dashoffset:-80;opacity:0.35}84.591%{stroke-dashoffset:19;opacity:0.35}85.682%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
+      @keyframes signal3lead{0%{stroke-dashoffset:8;opacity:0}5.591%{stroke-dashoffset:8;opacity:0}6.682%{stroke-dashoffset:3;opacity:1}35.409%{stroke-dashoffset:-96;opacity:1}36.5%{stroke-dashoffset:-103;opacity:0}54.773%{stroke-dashoffset:-103;opacity:0}55.864%{stroke-dashoffset:-96;opacity:1}84.591%{stroke-dashoffset:3;opacity:1}85.682%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
+      @keyframes fold4{0%{d:path("M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286")}32.273%{d:path("M625 254 C670 254 764 254 801 254 C842 254 839 192 888 192 H911 C955 192 973 286 1017 286 C1039 286 1101 286 1142 286")}65.455%{d:path("M625 254 C670 254 692 254 729 254 C770 254 767 214 816 214 H839 C883 214 901 286 945 286 C967 286 1101 286 1142 286")}100%{d:path("M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286")}}
+      @keyframes signal4tail{0%{stroke-dashoffset:24;opacity:0}9.455%{stroke-dashoffset:24;opacity:0}10.545%{stroke-dashoffset:19;opacity:0.35}39.273%{stroke-dashoffset:-80;opacity:0.35}40.364%{stroke-dashoffset:-87;opacity:0}50.909%{stroke-dashoffset:-87;opacity:0}52%{stroke-dashoffset:-80;opacity:0.35}80.727%{stroke-dashoffset:19;opacity:0.35}81.818%{stroke-dashoffset:24;opacity:0}100%{stroke-dashoffset:24;opacity:0}}
+      @keyframes signal4lead{0%{stroke-dashoffset:8;opacity:0}9.455%{stroke-dashoffset:8;opacity:0}10.545%{stroke-dashoffset:3;opacity:1}39.273%{stroke-dashoffset:-96;opacity:1}40.364%{stroke-dashoffset:-103;opacity:0}50.909%{stroke-dashoffset:-103;opacity:0}52%{stroke-dashoffset:-96;opacity:1}80.727%{stroke-dashoffset:3;opacity:1}81.818%{stroke-dashoffset:8;opacity:0}100%{stroke-dashoffset:8;opacity:0}}
+    }
+    svg#still:target *{animation:none!important;transition:none!important}
+  </style>
+  <rect width="1200" height="380" fill="#0b0b0b"/>
+  <text class="copy" x="59" y="119" fill="#aaa" font-size="14" letter-spacing="2.65">LOCAL GATEWAY / WINDOWS</text>
+  <text class="word" x="50" y="216" fill="#f3f3f3" font-size="110" letter-spacing="-6.2">AzLRoute</text>
+  <text class="copy" x="60" y="263" fill="#b8b8b8" font-size="24" letter-spacing=".1">One local address for your models.</text>
+  <g aria-hidden="true">
+    <path class="rail lane-0" d="M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94"/>
+    <path class="rail lane-1" d="M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142"/>
+    <path class="rail lane-2 axis" d="M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190"/>
+    <path class="rail lane-3" d="M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238"/>
+    <path class="rail lane-4" d="M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286"/>
+    <path class="signal tail lane-0" pathLength="100" d="M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94"/>
+    <path class="signal tail lane-1" pathLength="100" d="M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142"/>
+    <path class="signal tail lane-2" pathLength="100" d="M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190"/>
+    <path class="signal tail lane-3" pathLength="100" d="M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238"/>
+    <path class="signal tail lane-4" pathLength="100" d="M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286"/>
+    <path class="signal lead lane-0" pathLength="100" d="M625 126 C670 126 726 126 763 126 C804 126 801 178 850 178 H873 C917 178 935 94 979 94 C1001 94 1101 94 1142 94"/>
+    <path class="signal lead lane-1" pathLength="100" d="M625 158 C670 158 726 158 763 158 C804 158 801 184 850 184 H873 C917 184 935 142 979 142 C1001 142 1101 142 1142 142"/>
+    <path class="signal lead lane-2" pathLength="100" d="M625 190 C670 190 726 190 763 190 C804 190 801 190 850 190 H873 C917 190 935 190 979 190 C1001 190 1101 190 1142 190"/>
+    <path class="signal lead lane-3" pathLength="100" d="M625 222 C670 222 726 222 763 222 C804 222 801 196 850 196 H873 C917 196 935 238 979 238 C1001 238 1101 238 1142 238"/>
+    <path class="signal lead lane-4" pathLength="100" d="M625 254 C670 254 726 254 763 254 C804 254 801 202 850 202 H873 C917 202 935 286 979 286 C1001 286 1101 286 1142 286"/>
   </g>
-<path class="thin" d="M797 570V674"/>
-<g class="mono small">
- <text x="818" y="578">SIGNAL STUDY</text>
- <text x="1158" y="578" text-anchor="end">FLOW / SEQUENCE</text>
-</g>
-<g class="thin">
- <path d="M818 602H1158m-340 22H1158m-340 22H1158" stroke-dasharray="2 5"/>
- <path d="M818 595V653m85-58v58m85-58v58m85-58v58m85-58v58" stroke-dasharray="2 5"/>
-</g>
-<path fill="none" stroke="#59685e" stroke-width="1.5" d="M818 646h17l7-11 9 11h9l7-20 6 20h12l10-32 14 15 10-20 12 13 10-8 9 18 11-8 10 9 9-34 11 14 9-10 12 23 11-20 12 28 10-15 7 20 9-10 9 16 12-7 9 11h16l8-12 8 12h22"/>
-<path class="wave-line" pathLength="100" d="M818 646h17l7-11 9 11h9l7-20 6 20h12l10-32 14 15 10-20 12 13 10-8 9 18 11-8 10 9 9-34 11 14 9-10 12 23 11-20 12 28 10-15 7 20 9-10 9 16 12-7 9 11h16l8-12 8 12h22"/>
-<g class="marker"><path d="M818 594V653" stroke="#9fb8a8" stroke-width="1"/><circle cx="818" cy="594" r="2.5" fill="#c4d8ca"/></g>
-<g class="mono small">
- <text x="818" y="674">REQUESTS</text>
- <text x="1158" y="674" text-anchor="end">RESPONSES</text>
-</g>
 </svg>
