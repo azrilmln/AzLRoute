@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="448" viewBox="0 0 1024 448" role="img" aria-labelledby="name description">
+  <title id="name">AzLRoute / Route study 01</title>
+  <desc id="description">An illustrated request travels from a Windows client through its local gateway, first along a preferred provider route and then, in a second example, along a fallback. The illustration is not a live status display.</desc>
+  <style>
+    .type{font-family:"Segoe UI",Arial,sans-serif}
+    .mono{font-family:Consolas,"Liberation Mono",monospace}
+    .over{fill:#a6b0ac;font-size:14px;letter-spacing:1.8px}
+    .label{fill:#e3e7e2;font-size:20px;font-weight:600}
+    .wire{fill:none;stroke:#63716d;stroke-width:2}
+    .pulse{fill:none;stroke:#c0e1d2;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 112;stroke-dashoffset:10;opacity:0}
+    .lamp{opacity:0}
+    @media (prefers-reduced-motion:no-preference){
+      .input-pulse{animation:input 9s linear infinite}
+      .primary-pulse{animation:primary 9s linear infinite}
+      .fallback-pulse{animation:fallback 9s linear infinite}
+      .main-lamp{animation:main-on 9s linear infinite}
+      .alt-lamp{animation:alt-on 9s linear infinite}
+      @keyframes input{0%,3%,48%,53%,100%{stroke-dashoffset:10;opacity:0}4%,54%{stroke-dashoffset:9;opacity:1}22%,72%{stroke-dashoffset:-100;opacity:1}23%,73%{stroke-dashoffset:-101;opacity:0}}
+      @keyframes primary{0%,22%,100%{stroke-dashoffset:10;opacity:0}23%{stroke-dashoffset:9;opacity:1}40%{stroke-dashoffset:-100;opacity:1}41%{stroke-dashoffset:-101;opacity:0}}
+      @keyframes fallback{0%,72%,100%{stroke-dashoffset:10;opacity:0}73%{stroke-dashoffset:9;opacity:1}90%{stroke-dashoffset:-100;opacity:1}91%{stroke-dashoffset:-101;opacity:0}}
+      @keyframes main-on{0%,38%,51%,100%{opacity:0}40%,46%{opacity:1}}
+      @keyframes alt-on{0%,88%,100%{opacity:0}90%,96%{opacity:1}}
+    }
+  </style>
+
+  <rect width="1024" height="448" rx="18" fill="#101413"/>
+  <rect x="1" y="1" width="1022" height="446" rx="17" fill="none" stroke="#333c38"/>
+  <g class="mono over">
+    <text x="40" y="43">FIG. 01 / REQUEST ROUTING</text>
+    <text x="984" y="43" text-anchor="end">WINDOWS · LOCAL GATEWAY</text>
+  </g>
+  <path d="M40 61H984" stroke="#343d39"/>
+  <text class="type" x="34" y="167" font-size="97" font-weight="650" letter-spacing="-6" fill="#f4f4ec">AzLRoute</text>
+  <text class="type" x="41" y="209" font-size="24" fill="#c9d1cb">One local address for your model providers.</text>
+
+  <g transform="translate(866 81)" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M0 88 43 45H79L117 7M0 65 39 26H75L94 7" stroke="#9ab8a9" stroke-width="6"/>
+    <path d="M22 89 49 62H85L117 30" stroke="#e9eee6" stroke-width="6"/>
+  </g>
+
+  <path d="M40 246H984" stroke="#343d39"/>
+  <g class="mono over">
+    <text x="40" y="282">01 / CLIENT</text>
+    <text x="366" y="282">02 / ROUTER</text>
+    <text x="789" y="282">03 / PROVIDERS</text>
+  </g>
+
+  <g class="wire">
+    <path d="M87 346H366"/>
+    <path d="M536 346H602Q617 346 628 335L637 326Q649 314 665 314H770"/>
+    <path d="M536 346H602Q617 346 628 357L637 366Q649 378 665 378H770"/>
+  </g>
+  <path class="pulse input-pulse" pathLength="100" d="M87 346H366"/>
+  <path class="pulse primary-pulse" pathLength="100" d="M536 346H602Q617 346 628 335L637 326Q649 314 665 314H770"/>
+  <path class="pulse fallback-pulse" pathLength="100" d="M536 346H602Q617 346 628 357L637 366Q649 378 665 378H770"/>
+
+  <rect x="40" y="326" width="48" height="40" rx="6" fill="#202823" stroke="#68766e"/>
+  <path d="m52 339 7 7-7 7m12-1h10" stroke="#e4eae1" stroke-width="2" fill="none"/>
+  <rect x="366" y="322" width="170" height="48" rx="6" fill="#e9eee5"/>
+  <text class="mono" x="451" y="353" text-anchor="middle" font-size="23" font-weight="700" fill="#19201b">azlway</text>
+  <g fill="#101413" stroke="#84948b" stroke-width="2">
+    <circle cx="770" cy="314" r="6"/>
+    <circle cx="770" cy="378" r="6"/>
+  </g>
+  <g fill="#c0e1d2">
+    <circle class="lamp main-lamp" cx="770" cy="314" r="6"/>
+    <circle class="lamp alt-lamp" cx="770" cy="378" r="6"/>
+  </g>
+  <g class="type label">
+    <text x="40" y="406">Terminal / IDE</text>
+    <text x="366" y="406">Local gateway</text>
+    <text x="789" y="321">Primary route</text>
+    <text x="789" y="385">Fallback route</text>
+  </g>
+</svg>
