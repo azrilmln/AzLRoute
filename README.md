@@ -1,6 +1,9 @@
 # AzLRoute
 
-![AzLRoute routing diagram: a terminal sends a request to the local gateway, which routes it to the preferred provider or a configured fallback.](./assets/route-study.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/route-study.svg#still">
+  <img src="./assets/route-study.svg" alt="An illustrated request-routing loop: terminal, editor and agent connect to the local gateway, follow the preferred or fallback provider route, and receive responses.">
+</picture>
 
 AzLRoute is a Windows gateway for apps that speak the OpenAI API. The idea is simple: point your client at one local address, then change models or providers in the browser dashboard instead of reconfiguring every app.
 
