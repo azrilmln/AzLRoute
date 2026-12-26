@@ -33,5 +33,4 @@ This edition supports `GET /v1/models` and `POST /v1/chat/completions`. The full
 Buka **CMD** dan jalankan perintah di atas. Buka tautan privat yang muncul, isi URL API, ID model dan kunci provider milikmu, lalu pilih **Save routes** dan **Send test message**. Gunakan **Copy gateway key** untuk aplikasi klien dengan model `azl-auto`. Untuk menjalankan kembali, ketik `azlway` di CMD baru. Hentikan dengan Ctrl+C.
 
 ## Credits
-
-AzLRoute builds on [OmniRoute](https://github.com/cheaper-inference/OmniRoute), distributed under the MIT License. Upstream code and third-party components retain their respective licenses. Copyright © 2026 [azrilmln](https://github.com/azrilmln) for original AzLRoute work.
+Copyright © 2026 [azrilmln](https://github.com/azrilmln) for original AzLRoute work.
