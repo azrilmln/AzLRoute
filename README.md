@@ -5,28 +5,32 @@
   <img src="./assets/route-study.svg#light" alt="AzLRoute connection atlas: client tool symbols route through an illustrated local gateway to ordered provider choices, with synchronized request, retry and response paths.">
 </picture>
 
-AzLRoute is a Windows gateway for apps that speak the OpenAI API. The idea is simple: point your client at one local address, then change models or providers in the browser dashboard instead of reconfiguring every app.
+# AzLRoute Local for Windows x64
 
-**Windows release status: development preview.** There is no public installer or verified one-line CMD install command yet. When the first installer is ready, its exact command and version will appear in [Releases](https://github.com/azrilmln/AzLRoute/releases). To get notified on GitHub, choose **Watch → Custom → Releases**.
+Run an OpenAI-compatible chat gateway on your PC. Connect a provider you trust, then use one local address in your apps. This standalone edition includes a browser dashboard, chat completions, streaming and one optional fallback. It ships without models, accounts or API credits.
 
-## How a request is meant to travel
+## Install and start from CMD
 
-1. **Start locally.** After installation, `azlway` is the planned CMD command for starting the gateway. It is a launcher, not an install command.
-2. **Set the route.** In the local dashboard, connect your own providers and put them in your preferred order. A fallback gives a request another route when the first provider is unavailable.
-3. **Connect your client.** Give your compatible CLI, editor, or app the gateway’s local base URL and a gateway API key. That key is separate from both your dashboard sign-in and the credentials for each provider.
+Open **Command Prompt** as your usual Windows user. Paste this line and press Enter.
 
-“Local” describes the gateway, not necessarily the model. Choosing a remote provider means requests routed to it leave your computer.
+```bat
+curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.0.0-local.1/install.cmd -o "%TEMP%\azl-install.cmd" && call "%TEMP%\azl-install.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
+```
 
-## What belongs here
+The [installer](./scripts/cli/install.cmd) uses Windows PowerShell to download the [release](https://github.com/azrilmln/AzLRoute/releases/tag/v1.0.0-local.1), verify the ZIP SHA-256, extract into `%LOCALAPPDATA%\AzLRoute\bin` and add it to your user PATH. No administrator rights or Node.js needed. The executable is unsigned. For a portable install, extract the release ZIP yourself and run `azlway.exe`.
 
-This is the public release page, not a source checkout. You will not need to clone the engine to use the planned Windows installer. A fresh installation is designed to start with your own settings, not a bundled account, provider key, or sample database.
+1. Open the **private dashboard link** printed in CMD. Keep the window open and the link private.
+2. Enter a trusted provider's API base URL including its prefix, model ID and provider API key. For a running local Ollama server, try `http://127.0.0.1:11434/v1` and a model you already installed. Leave the key empty for unauthenticated local servers.
+3. Click **Save routes**, then **Send test message**. Remote providers receive your prompts and may charge you. A configured fallback can receive the same prompt on connection errors, timeouts, HTTP 408, 429 or 5xx before streaming starts.
+4. In your client select **Chat Completions**, use `http://127.0.0.1:20130/v1`, model `azl-auto` and **Copy gateway key** from the dashboard. Anyone with that key and local access can use your routes.
 
-<details>
-<summary><strong>Bahasa Indonesia · Apa sudah bisa dipasang?</strong></summary>
+Press Ctrl+C to stop. Next time run `azlway` in a new CMD. If the port is busy, use `azlway --port 20132` and change your client URL accordingly. Settings are encrypted for your Windows account in `%LOCALAPPDATA%\AzLRoute\Local\profile.dat`. To uninstall, stop the app, remove the bin folder and its user PATH entry. Delete the profile only if you want to erase settings and keys.
 
-Belum. Perintah instalasi untuk CMD akan dicantumkan di [Releases](https://github.com/azrilmln/AzLRoute/releases) ketika installer Windows pertama siap. Sesudah terpasang, `azlway` akan menjalankan gateway lokal. Kamu menghubungkan provider milikmu sendiri lewat dasbor di browser.
+This edition supports `GET /v1/models` and `POST /v1/chat/completions`. The full OmniRoute engine, OAuth and Responses API are outside this release.
 
-</details>
+## Bahasa Indonesia
+
+Buka **CMD** dan jalankan perintah di atas. Buka tautan privat yang muncul, isi URL API, ID model dan kunci provider milikmu, lalu pilih **Save routes** dan **Send test message**. Gunakan **Copy gateway key** untuk aplikasi klien dengan model `azl-auto`. Untuk menjalankan kembali, ketik `azlway` di CMD baru. Hentikan dengan Ctrl+C.
 
 ## Credits
 
