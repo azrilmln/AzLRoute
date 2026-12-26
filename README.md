@@ -14,7 +14,7 @@ Run an OpenAI-compatible chat gateway on your PC. Connect a provider you trust, 
 Open **Command Prompt** as your usual Windows user. Paste this line and press Enter.
 
 ```bat
-curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.0.0-local.1/install.cmd -o "%TEMP%\azl-install.cmd" && call "%TEMP%\azl-install.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
+curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.0.0-local.1/install.cmd?v=2 -o "%TEMP%\azl-install.cmd" && call "%TEMP%\azl-install.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
 ```
 
 The [installer](./scripts/cli/install.cmd) uses Windows PowerShell to download the [release](https://github.com/azrilmln/AzLRoute/releases/tag/v1.0.0-local.1), verify the ZIP SHA-256, extract into `%LOCALAPPDATA%\AzLRoute\bin` and add it to your user PATH. No administrator rights or Node.js needed. The executable is unsigned. For a portable install, extract the release ZIP yourself and run `azlway.exe`.
