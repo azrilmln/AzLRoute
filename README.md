@@ -17,7 +17,7 @@ Close any running AzLRoute window. Open Command Prompt as your normal Windows us
 curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.1.0/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
 ```
 
-Allow at least 5 GB of free disk space. The [installer](https://github.com/azrilmln/AzLRoute/blob/main/scripts/cli/install.cmd) uses Windows curl and PowerShell, checks the launcher and engine SHA-256, and adds the bin directory to your user PATH. The download is about 810 MB. Extraction and first startup can take several minutes. The launcher is unsigned. See [release files and checksums](https://github.com/azrilmln/AzLRoute/releases/tag/v1.1.0).
+Allow at least 5 GB of free disk space. The [installer](https://github.com/azrilmln/AzLRoute/blob/main/scripts/cli/install.cmd) uses Windows curl and PowerShell, checks the launcher and engine SHA-256, and adds the bin directory to your user PATH. The download is about 810 MB. The installer downloads 24 parts, checks each part and assembles the engine automatically. Do not open the numbered ZIP parts individually. Extraction and first startup can take several minutes. The launcher is unsigned. See [release files and checksums](https://github.com/azrilmln/AzLRoute/releases/tag/v1.1.0).
 
 ## First run
 
