@@ -13,7 +13,7 @@ mkdir "%AZL_INSTALL%" || exit /b 1
 echo AzLRoute Full 1.1.0 - close previous AzLRoute windows before installation.
 echo [1/3] Downloading and checking the Windows launcher...
 "%SystemRoot%\System32\curl.exe" --proto "=https" --proto-redir "=https" -fsSL --retry 3 "%AZL_URL%/azlway.exe" -o "%AZL_INSTALL%\azlway.exe" || goto fail
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath (Join-Path $env:AZL_INSTALL 'azlway.exe') -Algorithm SHA256).Hash -ne '4818F9882C117F132CF6E46507A784CB4BC5A34C4BFDE6FA169EA6F5E3FD827E'){throw 'Invalid launcher checksum'}" || goto fail
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath (Join-Path $env:AZL_INSTALL 'azlway.exe') -Algorithm SHA256).Hash -ne '0939B556A80CA21BC0528DDAA81FD11A744F6438982A63861388D041882AB3EB'){throw 'Invalid launcher checksum'}" || goto fail
 echo [2/3] Downloading the engine, Node.js and full dashboard. Allow several minutes.
 "%SystemRoot%\System32\curl.exe" --proto "=https" --proto-redir "=https" -fL --progress-bar --retry 3 "%AZL_URL%/AzLRoute-Engine-1.1.0-windows-x64.zip" -o "%AZL_INSTALL%\engine.zip" || goto fail
 echo [3/3] Verifying SHA-256 and unpacking. Leave CMD open.

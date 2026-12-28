@@ -28,6 +28,10 @@ Allow at least 5 GB of free disk space. The [installer](https://github.com/azril
 
 Press Ctrl+C to stop. Start again with `azlway` in a new CMD. If the port is busy, use `azlway --port 20135` and update your client URL. Use `azlway --no-open` to skip browser launch.
 
+![AzLRoute Workbench showing two local test requests](./assets/workbench.png)
+
+_Workbench from a test installation with a simulated provider and a custom port. The default port is 20130._
+
 ## GitHub account
 
 Run these commands in a separate CMD window.
