@@ -1,13 +1,38 @@
 @echo off
-setlocal DisableDelayedExpansion
+setlocal EnableExtensions DisableDelayedExpansion
 set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
-set "AZL_MODE=%~1"
-echo Installing AzLRoute Local for Windows x64...
-powershell.exe -NoLogo -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if (-not [Environment]::Is64BitOperatingSystem) { throw 'Windows x64 required' }; $tmp=Join-Path $env:TEMP ([guid]::NewGuid().ToString()+'.zip'); $dir=Join-Path $env:LOCALAPPDATA 'AzLRoute\bin'; try { [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/azrilmln/AzLRoute/releases/download/v1.0.0-local.1/AzLRoute-Local-windows-x64.zip' -OutFile $tmp; if ((Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash -ne 'B34EC43E8294C2264E66DCDCF051DA6F40F8AC52EB89563922B1E95B300C9C4E') {throw 'Archive checksum mismatch'}; Expand-Archive -LiteralPath $tmp -DestinationPath $dir -Force; if ($env:AZL_MODE -ne '/portable') { $p=[Environment]::GetEnvironmentVariable('Path','User'); if (($p -split ';') -notcontains $dir) { [Environment]::SetEnvironmentVariable('Path',(($p+';'+$dir).Trim(';')),'User') } } } finally { if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp} }"
-if errorlevel 1 exit /b 1
+set "AZL_URL=https://github.com/azrilmln/AzLRoute/releases/download/v1.1.0"
+set "AZL_INSTALL=%TEMP%\AzLRoute-%RANDOM%-%RANDOM%-%RANDOM%"
+set "AZL_BIN=%LOCALAPPDATA%\AzLRoute\bin"
+if /I "%~1"=="/portable" (set "AZL_PORTABLE=yes") else (set "AZL_PORTABLE=no")
+if /I not "%PROCESSOR_ARCHITECTURE%"=="AMD64" if /I not "%PROCESSOR_ARCHITEW6432%"=="AMD64" (
+  echo This release requires Windows x64.
+  exit /b 1
+)
+mkdir "%AZL_INSTALL%" || exit /b 1
+echo AzLRoute Full 1.1.0 - close previous AzLRoute windows before installation.
+echo [1/3] Downloading and checking the Windows launcher...
+"%SystemRoot%\System32\curl.exe" --proto "=https" --proto-redir "=https" -fsSL --retry 3 "%AZL_URL%/azlway.exe" -o "%AZL_INSTALL%\azlway.exe" || goto fail
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath (Join-Path $env:AZL_INSTALL 'azlway.exe') -Algorithm SHA256).Hash -ne '4818F9882C117F132CF6E46507A784CB4BC5A34C4BFDE6FA169EA6F5E3FD827E'){throw 'Invalid launcher checksum'}" || goto fail
+echo [2/3] Downloading the engine, Node.js and full dashboard. Allow several minutes.
+"%SystemRoot%\System32\curl.exe" --proto "=https" --proto-redir "=https" -fL --progress-bar --retry 3 "%AZL_URL%/AzLRoute-Engine-1.1.0-windows-x64.zip" -o "%AZL_INSTALL%\engine.zip" || goto fail
+echo [3/3] Verifying SHA-256 and unpacking. Leave CMD open.
+"%AZL_INSTALL%\azlway.exe" --install "%AZL_INSTALL%\engine.zip" || goto fail
+"%AZL_BIN%\azlway.exe" --version || goto fail
+if /I "%AZL_PORTABLE%"=="no" (
+  "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $key=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment',$true); $old=[string]$key.GetValue('Path','',[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames); if(($old -split ';') -notcontains $env:AZL_BIN){[Environment]::SetEnvironmentVariable('Path',($old.TrimEnd(';')+';'+$env:AZL_BIN).TrimStart(';'),'User')}; $key.Close()" || goto fail
+)
+call :cleanup
 endlocal
 set "PATH=%LOCALAPPDATA%\AzLRoute\bin;%PATH%"
-"%LOCALAPPDATA%\AzLRoute\bin\azlway.exe" --version
-if errorlevel 1 exit /b 1
-echo Ready. Run azlway in CMD and open the private link it prints.
+echo Ready. Use azlway to start, azlway login for GitHub, or azlway status to verify.
+exit /b 0
+:fail
+echo Installation failed. Check free space, connection and whether AzLRoute is still running.
+call :cleanup
+exit /b 1
+:cleanup
+if exist "%AZL_INSTALL%\engine.zip" del /q "%AZL_INSTALL%\engine.zip"
+if exist "%AZL_INSTALL%\azlway.exe" del /q "%AZL_INSTALL%\azlway.exe"
+rmdir "%AZL_INSTALL%"
 exit /b 0
