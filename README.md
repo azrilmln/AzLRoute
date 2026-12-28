@@ -2,6 +2,20 @@
 <h1 align="center">AzLRoute Full</h1>
 <p align="center">One gateway for your models, agents and fallback routes.</p>
 
+![AzLRoute Home with the four-step setup guide](assets/dashboard.png)
+
+### Free models
+
+Browse **Free-Tier Budget** to compare providers, models and quotas. The catalog shows estimates. Providers set the terms, limits and availability. Shared quotas count once.
+
+![Example rows from the free model catalog](assets/free-models.png)
+
+### How fallback works
+
+Choose a primary model and a backup in **Combos**. Use the combo ID in your agent. When the primary hits a rate limit, AzLRoute can retry the request with the backup.
+
+![A request routed to a backup after a 429 rate limit](assets/fallback.svg)
+
 ### Windows x64
 
 Close AzLRoute, then paste this into **Command Prompt**.

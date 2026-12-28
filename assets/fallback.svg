@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="302" viewBox="0 0 1152 302" role="img" aria-labelledby="title desc">
+  <title id="title">AzLRoute fallback</title>
+  <desc id="desc">The agent sends a request to AzLRoute. If the primary provider returns 429, a configured fallback can handle the request.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#191b20"/><stop offset="1" stop-color="#101114"/></linearGradient>
+    <linearGradient id="hot"><stop stop-color="#ffc08d"/><stop offset="1" stop-color="#ff883c"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#ffaf76" stroke-width="1.6"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1150" height="300" rx="22" fill="url(#bg)" stroke="#303138"/>
+  <g fill="none" stroke="#ffaf76" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M231 151H339"/><path d="M578 151H611Q630 151 630 132V100Q630 78 651 78H715"/>
+    <path d="M630 150V205Q630 224 651 224H715"/>
+  </g>
+  <g stroke="#44454c" fill="#202127">
+    <rect x="39" y="109" width="192" height="84" rx="16"/>
+    <rect x="343" y="109" width="235" height="84" rx="16" stroke="#cd8f61"/>
+    <rect x="720" y="34" width="392" height="88" rx="16"/>
+    <rect x="720" y="180" width="392" height="88" rx="16"/>
+  </g>
+  <g transform="translate(396 151) scale(.42)">
+    <path d="M-51 39 -6 -43H12L-32 39Z M20 -39 59 39H39L11 -18Z" fill="url(#hot)"/>
+    <path d="M-15 39 10 -7H37L18 7 1 39Z" fill="#faf9f5"/>
+  </g>
+  <path d="M65 141l10 10-10 10m16 0h13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="600" fill="#faf9f5">
+    <text x="112" y="159">Agent</text><text x="434" y="159">AzLRoute</text>
+    <text x="750" y="87">Primary</text><text x="750" y="233">Backup</text>
+    <g text-anchor="end" font-size="21"><text x="1083" y="86" fill="#ff8b88">429 · Rate limit</text><text x="1083" y="232" fill="#86e6c0">200 · OK</text></g>
+    <g fill="#cdced7" font-size="18" font-weight="400"><text x="256" y="134">POST</text><text x="364" y="228">One local endpoint</text></g>
+  </g>
+</svg>
