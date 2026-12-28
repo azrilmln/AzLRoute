@@ -7,7 +7,7 @@
 Close AzLRoute, then paste this into **Command Prompt**.
 
 ~~~cmd
-curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.2.0/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
+curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.2.1/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
 ~~~
 
 Open [Workbench](http://127.0.0.1:20130/azlroute.html), set a local password, and connect a provider. Create an API key and point your client to `http://127.0.0.1:20130/v1`.
