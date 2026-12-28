@@ -1,17 +1,41 @@
 <p align="center"><img src="assets/azlroute.svg" width="78" alt=""></p>
 <h1 align="center">AzLRoute Full</h1>
-<p align="center">One local endpoint for your AI models. Connect providers, route requests and track usage.</p>
+<p align="center">One gateway for your models, agents and fallback routes.</p>
 
-### Install on Windows x64
+### Windows x64
 
 Close AzLRoute, then paste this into **Command Prompt**.
 
 ~~~cmd
-curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.0/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
+curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.1/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
 ~~~
 
-Open [Workbench](http://127.0.0.1:20130/azlroute.html), set a local password, and connect a provider. Create an API key and point your client to `http://127.0.0.1:20130/v1`.
+Run `azlway` next time. Windows checks for signed app updates and stable engines at startup and every six hours. Restart to apply. GitHub sign-in is optional with `azlway login`.
 
-Run `azlway` to start again or `azlway login` to connect GitHub. AzLRoute checks for signed app updates and stable engine releases on startup and every six hours. Updates take effect on the next launch. If an engine fails its startup check, the current version stays selected.
+### Linux and macOS
 
-[Latest release](https://github.com/azrilmln/AzLRoute/releases/latest) · [Installer](scripts/cli/install.cmd)
+Install [Node.js 24 LTS](https://nodejs.org/) and curl, then run in Terminal.
+
+~~~sh
+curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.1/install.sh -o azl-install.sh && sh azl-install.sh && "$HOME/.local/bin/azlway"
+~~~
+
+Start again with `~/.local/bin/azlway`. This edition uses manual updates and local dashboard sign-in.
+
+### First request
+
+1. Open [Workbench](http://127.0.0.1:20130/azlroute.html), set your password and follow [Home](http://127.0.0.1:20130/home).
+2. Connect a provider, test a model in Playground and create an AzLRoute API key. Free quotas depend on the provider.
+3. Use the model or combo ID shown in AzLRoute.
+
+| Client | Setting |
+| --- | --- |
+| OpenAI-compatible | Base URL `http://127.0.0.1:20130/v1` |
+| Claude Code | `ANTHROPIC_BASE_URL=http://127.0.0.1:20130` and your AzLRoute key in `ANTHROPIC_API_KEY` |
+| Anthropic Messages | `POST /v1/messages` with `x-api-key` and `anthropic-version: 2023-06-01` |
+
+### Android and iPhone
+
+Use **Add to Home Screen** in Chrome or Safari on your private HTTPS Workbench URL. Enable dashboard login first. The gateway stays on your computer. Its default loopback address only works there.
+
+[Releases and checksums](https://github.com/azrilmln/AzLRoute/releases/latest)
