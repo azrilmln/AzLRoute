@@ -14,7 +14,7 @@ Browse **Free-Tier Budget** to compare providers, models and quotas. The catalog
 
 ### How fallback works
 
-Choose a primary model and a backup in **Combos**. Use the combo ID in your agent. When the primary hits a rate limit, AzLRoute can retry the request with the backup.
+Choose a primary model and one or more backups in **Combos**. Use the combo ID in your agent. When the primary hits a rate limit, AzLRoute can retry the request with the backup.
 
 ![A request routed to a backup after a 429 rate limit](assets/fallback.svg)
 
@@ -23,7 +23,7 @@ Choose a primary model and a backup in **Combos**. Use the combo ID in your agen
 Close AzLRoute, then paste this into **Command Prompt**.
 
 ~~~cmd
-curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.1/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
+curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.2/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
 ~~~
 
 Run `azlway` next time. Windows checks for signed app updates and stable engines at startup and every six hours. Restart to apply. GitHub sign-in is optional with `azlway login`.
@@ -33,7 +33,7 @@ Run `azlway` next time. Windows checks for signed app updates and stable engines
 Install [Node.js 24 LTS](https://nodejs.org/) and curl, then run in Terminal.
 
 ~~~sh
-curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.1/install.sh -o azl-install.sh && sh azl-install.sh && "$HOME/.local/bin/azlway"
+curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.2/install.sh -o azl-install.sh && sh azl-install.sh && "$HOME/.local/bin/azlway"
 ~~~
 
 Start again with `~/.local/bin/azlway`. This edition uses manual updates and local dashboard sign-in.
@@ -49,6 +49,12 @@ Start again with `~/.local/bin/azlway`. This edition uses manual updates and loc
 | OpenAI-compatible | Base URL `http://127.0.0.1:20130/v1` |
 | Claude Code | `ANTHROPIC_BASE_URL=http://127.0.0.1:20130` and your AzLRoute key in `ANTHROPIC_API_KEY` |
 | Anthropic Messages | `POST /v1/messages` with `x-api-key` and `anthropic-version: 2023-06-01` |
+
+### Automatic engine updates
+
+Windows checks for stable engines at launch and every six hours. Reopen the app to use an update. Linux and macOS check the verified engine channel at startup. If you installed the 1.3.1 Unix launcher, run the new installer once.
+
+[Engine checks](https://github.com/azrilmln/AzLRoute/actions/workflows/stable-channel.yml) run every six hours. A compatible engine gets its own release with the existing launcher after Windows, Linux and macOS checks pass.
 
 ### Android and iPhone
 

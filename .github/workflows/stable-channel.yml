@@ -1,0 +1,99 @@
+name: AzLRoute stable channel
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+concurrency:
+  group: stable-channel
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  discover:
+    if: github.repository == 'azrilmln/AzLRoute' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      engine: ${{ steps.check.outputs.engine }}
+      upgrade: ${{ steps.check.outputs.upgrade }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release/channel.cjs discover
+  validate:
+    needs: discover
+    if: needs.discover.outputs.upgrade == 'true' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    env:
+      CANDIDATE: ${{ needs.discover.outputs.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify immutable launcher assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.3.2 --dir dist
+          node scripts/release/channel.cjs verify
+      - name: Probe Windows gateway
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./dist/azlway.exe --setup
+          if ($LASTEXITCODE -ne 0) { throw 'Setup failed' }
+          $exe = Join-Path $env:LOCALAPPDATA 'AzLRoute/bin/azlway.exe'
+          & $exe --sync-engine
+          if ($LASTEXITCODE -ne 0) { throw 'Engine probe failed' }
+          $active = Get-Content (Join-Path $env:LOCALAPPDATA 'AzLRoute/bin/engine.active') -Raw
+          if ($active.Trim() -ne $env:CANDIDATE) { throw 'Candidate changed' }
+      - name: Probe Unix gateway
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -eu
+          node dist/azlway.cjs --probe-engine "$CANDIDATE"
+          runtime="$HOME/.local/share/azlroute/runtime-1.3.2-$CANDIDATE"
+          test -f "$runtime/ready"
+          cd "$runtime"
+          DATA_DIR="$RUNNER_TEMP/probe" HOSTNAME=127.0.0.1 REQUIRE_API_KEY=true AZLROUTE_APP_VERSION=1.3.2 node node_modules/omniroute/bin/omniroute.mjs serve --port 20391 --no-open --no-tray --no-recovery > "$RUNNER_TEMP/probe.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..120}; do
+            if curl -fs --max-time 3 http://127.0.0.1:20391/api/health/ping >/dev/null; then break; fi
+            kill -0 "$server"
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:20391/home -o "$RUNNER_TEMP/home"
+          grep -Fq /azl-brand.js "$RUNNER_TEMP/home"
+          grep -Fq /azl-theme.css "$RUNNER_TEMP/home"
+          curl -fsS http://127.0.0.1:20391/azlroute.html -o "$RUNNER_TEMP/workbench"
+          grep -Fq AzLRoute "$RUNNER_TEMP/workbench"
+  release:
+    needs: [discover, validate]
+    if: needs.discover.outputs.upgrade == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified channel with original signed launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: ${{ needs.discover.outputs.engine }}
+        run: |
+          gh release download v1.3.2 --dir dist
+          node scripts/release/channel.cjs publish
