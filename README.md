@@ -1,5 +1,5 @@
 <p align="center"><img src="assets/azlroute.svg" width="64" alt=""></p>
-<h1 align="center">AzLRoute Full</h1>
+<h1 align="center">AzLRoute</h1>
 <p align="center">Satu alamat lokal untuk model, agen, dan rute cadangan Anda.</p>
 <p align="center"><a href="https://azrilmln.github.io/AzLRoute/"><strong>Unduh aplikasi</strong></a> &nbsp; · &nbsp; <a href="https://azrilmln.github.io/AzLRoute/watch.html">Tonton demo 1:45</a> &nbsp; · &nbsp; <a href="#first-request">Mulai di sini</a></p>
 
@@ -9,17 +9,17 @@
 
 ## Pasang
 
-Siapkan akun GitHub dan koneksi internet. Hentikan AzLRoute versi sebelumnya dengan **Ctrl+C** sebelum memasang. Gunakan satu komputer untuk paket Free. Penyedia model menentukan kuota, masa berlaku, dan persyaratan API key masing-masing.
+Siapkan akun GitHub. Gunakan satu komputer untuk paket Free. Penyedia model menentukan kuota, masa berlaku, dan persyaratan API key masing-masing.
 
 ### Windows x64
 
-Buka **Command Prompt** dan tempel satu baris berikut. Instalasi pertama mengunduh sekitar 810 MB.
+Buka **Command Prompt** dan tempel satu baris berikut untuk menginstall AzLRoute.
 
 ~~~cmd
 curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
 ~~~
 
-Untuk membuka kembali, ketik `azlway` di CMD baru.
+Untuk membuka kembali dashboard, ketik `azlway` di CMD baru.
 
 ### Linux dan macOS
 
