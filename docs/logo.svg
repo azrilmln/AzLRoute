@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-56 -56 120 120" fill="none" role="img" aria-label="AzLRoute">
-<defs>
- <linearGradient id="flame" x1="0" x2=".78" y2="1"><stop stop-color="#ffe6c0"/><stop offset=".27" stop-color="#ff9943"/><stop offset=".46" stop-color="#ffc07e"/><stop offset=".59" stop-color="#ff812d"/><stop offset=".87" stop-color="#f66a14"/><stop offset="1" stop-color="#ffb76e"/></linearGradient>
- <linearGradient id="steel" x2=".94" y2="1"><stop stop-color="#b0acaa"/><stop offset=".45" stop-color="white"/><stop offset=".66" stop-color="#ccc7c6"/><stop offset="1" stop-color="#fff"/></linearGradient>
-</defs>
-<g stroke-width="1.35" stroke-linejoin="round">
- <path d="M-51 39 -6 -43H12L-32 39Z" fill="url(#flame)" stroke="#ffb075"/>
- <path d="M-15 39 10 -7H37L18 7 1 39Z" fill="url(#steel)" stroke="#fff"/>
- <path d="M20 -39 59 39H39L11 -18Z" fill="url(#flame)" stroke="#ffb075"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-56 -56 120 120" role="img" aria-label="AzLRoute">
+  <defs>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ffad66"/>
+      <stop offset="1" stop-color="#ff792b"/>
+    </linearGradient>
+  </defs>
+  <path fill="#f5f5f6" d="M-15 39 10 -7H35L18 7 1 39Z"/>
+  <path fill="url(#amber)" d="M-51 39 -6 -43H12L-32 39Z M20 -39 59 39H39L11 -18Z"/>
+</svg>
