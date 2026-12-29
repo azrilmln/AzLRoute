@@ -39,6 +39,17 @@ async function latest() {
     throw Error("Unexpected upstream release");
   return pkg.version;
 }
+function verifyRuntime(release) {
+  if (release?.tag_name !== "v1.1.0" || release.draft !== false || !Array.isArray(release.assets))
+    throw Error("Windows runtime release is not published");
+  const pins = require("./windows-runtime.json");
+  const assets = new Map(release.assets.map((asset) => [asset.name, asset]));
+  for (const [name, sha] of Object.entries(pins)) {
+    const asset = assets.get(name);
+    if (asset?.state !== "uploaded" || asset.digest !== "sha256:" + sha)
+      throw Error("Windows runtime missing or corrupt: " + name);
+  }
+}
 function current() {
   const release = JSON.parse(gh("api", "repos/" + repo + "/releases/latest"));
   if (
@@ -55,6 +66,7 @@ function current() {
 }
 async function run(op) {
   if (op === "verify") return verify("dist");
+  verifyRuntime(JSON.parse(gh("api", "repos/" + repo + "/releases/tags/v1.1.0")));
   const engine = await latest();
   const previous = current();
   if (op === "discover") {
@@ -100,4 +112,4 @@ if (require.main === module)
     console.error(err.message);
     process.exitCode = 1;
   });
-module.exports = { compare, verify };
+module.exports = { compare, verify, verifyRuntime };

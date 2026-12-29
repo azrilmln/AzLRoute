@@ -14,7 +14,7 @@ echo AzLRoute Full 1.3.4 - close previous AzLRoute windows before installation.
 echo [1/3] Downloading and checking the Windows launcher...
 "%SystemRoot%\System32\curl.exe" --proto "=https" --proto-redir "=https" -fsSL --retry 3 "%AZL_URL%/azlway.exe" -o "%AZL_INSTALL%\azlway.exe" || goto fail
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath (Join-Path $env:AZL_INSTALL 'azlway.exe') -Algorithm SHA256).Hash -ne 'C4A8FA4E09C48EC5D08C77BC06CCF60B13AD0AB079458883AC4C3768BC995FEF'){throw 'Invalid launcher checksum'}" || goto fail
-echo [2/3] Checking runtime. Initial setup downloads around 810 MB and may take several minutes.
+echo [2/3] Checking runtime. Initial setup may take several minutes.
 "%AZL_INSTALL%\azlway.exe" --setup || goto fail
 echo [3/3] Checking the installed launcher.
 "%AZL_BIN%\azlway.exe" --version || goto fail
