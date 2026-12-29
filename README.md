@@ -2,6 +2,8 @@
 <h1 align="center">AzLRoute Full</h1>
 <p align="center">One gateway for your models, agents and fallback routes.</p>
 
+<p align="center"><a href="https://azrilmln.github.io/AzLRoute/"><strong>Download AzLRoute</strong></a></p>
+
 ![AzLRoute Home with the four-step setup guide](assets/dashboard.png)
 
 ### Free models
