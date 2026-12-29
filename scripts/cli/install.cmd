@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
-set "AZL_URL=https://github.com/azrilmln/AzLRoute/releases/download/v1.3.5"
+set "AZL_URL=https://github.com/azrilmln/AzLRoute/releases/download/v1.3.6"
 set "AZL_INSTALL=%TEMP%\AzLRoute-%RANDOM%-%RANDOM%-%RANDOM%"
 set "AZL_BIN=%LOCALAPPDATA%\AzLRoute\bin"
 if /I "%~1"=="/portable" (set "AZL_PORTABLE=yes") else (set "AZL_PORTABLE=no")
@@ -10,10 +10,10 @@ if /I not "%PROCESSOR_ARCHITECTURE%"=="AMD64" if /I not "%PROCESSOR_ARCHITEW6432
   exit /b 1
 )
 mkdir "%AZL_INSTALL%" || exit /b 1
-echo AzLRoute Full 1.3.5 - close previous AzLRoute windows before installation.
+echo AzLRoute Full 1.3.6 - close previous AzLRoute windows before installation.
 echo [1/3] Downloading and checking the Windows launcher...
 "%SystemRoot%\System32\curl.exe" --proto "=https" --proto-redir "=https" -fsSL --retry 3 "%AZL_URL%/azlway.exe" -o "%AZL_INSTALL%\azlway.exe" || goto fail
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath (Join-Path $env:AZL_INSTALL 'azlway.exe') -Algorithm SHA256).Hash -ne '4EEE668496948E1E06D7EE027C2B9584679EF70CCABAD8BF0079B6143C13B874'){throw 'Invalid launcher checksum'}" || goto fail
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath (Join-Path $env:AZL_INSTALL 'azlway.exe') -Algorithm SHA256).Hash -ne 'EC5763563C2E3FEF5E39EC8DEC9ED631F9D26B9D3B447D8AD91D6E9275198AA4'){throw 'Invalid launcher checksum'}" || goto fail
 echo [2/3] Checking runtime. Initial setup may take several minutes.
 "%AZL_INSTALL%\azlway.exe" --setup || goto fail
 echo [3/3] Checking the installed launcher.
