@@ -16,17 +16,17 @@ Siapkan akun GitHub. Gunakan satu komputer untuk paket Free. Penyedia model mene
 Buka **Command Prompt** dan tempel satu baris berikut untuk menginstall AzLRoute.
 
 ~~~cmd
-curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
+curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.5/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
 ~~~
 
-Untuk membuka kembali dashboard, ketik `azlway` di CMD baru.
+Untuk membuka kembali dashboard, ketik `azlway` di CMD baru. Modul tambahan diunduh dari GitHub saat pertama kali diperlukan dan disimpan di komputer.
 
 ### Linux dan macOS
 
 Pasang [Node.js 24 LTS](https://nodejs.org/) dan curl. Jalankan di Terminal tanpa sudo.
 
 ~~~sh
-curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install.sh -o azl-install.sh && sh azl-install.sh && "$HOME/.local/bin/azlway"
+curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.5/install.sh -o azl-install.sh && sh azl-install.sh && "$HOME/.local/bin/azlway"
 ~~~
 
 Buat frasa sandi lokal minimal 10 karakter. Simpan dengan aman untuk membuka kunci perangkat saat menjalankan `~/.local/bin/azlway`. Jika perintah `azlway` tidak ditemukan, gunakan alamat lengkap tersebut untuk semua contoh.

@@ -1,7 +1,7 @@
 const find = selector => document.querySelector(selector);
 const commands = {
-  windows: "curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install.cmd -o \"%TEMP%\\azl-full.cmd\" && call \"%TEMP%\\azl-full.cmd\" && \"%LOCALAPPDATA%\\AzLRoute\\bin\\azlway.exe\"",
-  unix: "curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install.sh -o azl-install.sh && sh azl-install.sh && \"$HOME/.local/bin/azlway\""
+  windows: "curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.5/install.cmd -o \"%TEMP%\\azl-full.cmd\" && call \"%TEMP%\\azl-full.cmd\" && \"%LOCALAPPDATA%\\AzLRoute\\bin\\azlway.exe\"",
+  unix: "curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.5/install.sh -o azl-install.sh && sh azl-install.sh && \"$HOME/.local/bin/azlway\""
 };
 const buttons = document.querySelectorAll("[data-os]");
 const statusLine = find("[role=status]");
@@ -46,7 +46,7 @@ function select(os) {
   }
   find("#more").href = "https://github.com/azrilmln/AzLRoute#first-request";
   find("#more").textContent = "Konfigurasi agen di GitHub ↗";
-  find("#download").href = "https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install." + (win ? "cmd" : "sh");
+  find("#download").href = "https://github.com/azrilmln/AzLRoute/releases/download/v1.3.5/install." + (win ? "cmd" : "sh");
   find("#download span").textContent = "Unduh untuk " + os;
   copyLabel.textContent = "Salin perintah " + shell;
   find("#requirements").textContent = win ? "Windows x64 · GitHub + internet" : "Node.js 24 LTS + curl · GitHub";

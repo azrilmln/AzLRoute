@@ -9,8 +9,10 @@ test("a clean Windows install requires every pinned runtime part", () => {
     digest: "sha256:" + sha,
     state: "uploaded",
   }));
-  assert.equal(assets.length, 24);
-  const release = { tag_name: "v1.1.0", draft: false, assets };
+  for (const pack of ["core", "browser", "tunnel", "compiler", "inference", "editor"]) {
+    assert.ok(pins[pack + ".tar.xz.001"]);
+  }
+  const release = { tag_name: "runtime-3.8.56-x64", draft: false, assets };
   assert.doesNotThrow(() => verifyRuntime(release));
   for (const invalid of [
     null,

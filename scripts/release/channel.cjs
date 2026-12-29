@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const repo = "azrilmln/AzLRoute";
-const launcher = "1.3.4";
+const launcher = "1.3.5";
 const baseline = "3.8.56";
 const stable = /^(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})$/;
 const files = ["azlway.exe", "azlway.cjs", "azlroute-update.json", "install.sh", "install.cmd"];
@@ -40,7 +40,11 @@ async function latest() {
   return pkg.version;
 }
 function verifyRuntime(release) {
-  if (release?.tag_name !== "v1.1.0" || release.draft !== false || !Array.isArray(release.assets))
+  if (
+    release?.tag_name !== "runtime-3.8.56-x64" ||
+    release.draft !== false ||
+    !Array.isArray(release.assets)
+  )
     throw Error("Windows runtime release is not published");
   const pins = require("./windows-runtime.json");
   const assets = new Map(release.assets.map((asset) => [asset.name, asset]));
@@ -66,7 +70,7 @@ function current() {
 }
 async function run(op) {
   if (op === "verify") return verify("dist");
-  verifyRuntime(JSON.parse(gh("api", "repos/" + repo + "/releases/tags/v1.1.0")));
+  verifyRuntime(JSON.parse(gh("api", "repos/" + repo + "/releases/tags/runtime-3.8.56-x64")));
   const engine = await latest();
   const previous = current();
   if (op === "discover") {

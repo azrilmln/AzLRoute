@@ -1,7 +1,7 @@
 {
-  "install.cmd": "356ada92f7d1f305c5238b94b0d3d289680d2c55ef5c7d06739d58001be6714e",
-  "install.sh": "25522b50b04cb6c1e07c3c01a3a2ce108a26a3d83aa9c3ab5efde8fe0a916953",
-  "azlway.exe": "c4a8fa4e09c48ec5d08c77bc06ccf60b13ad0ab079458883ac4c3768bc995fef",
-  "azlway.cjs": "db044d6dc311a311471b2e5fa28475f2077fb281b6fc4223565a14f1551bceb7",
-  "azlroute-update.json": "46b70fd699c0b4db89df131fb8bddd0df2e0f7601511db5ead19de492981ae01"
+  "install.cmd": "e73f2ce92ecfc9d9eb41c09b925c354d8d4150ebe9cf9524090b60a20dbe47d3",
+  "install.sh": "b19f1c06dad081109f0e8ea339afd44e6ef5e0046e7a1dd05e74d97956256c5c",
+  "azlway.exe": "4eee668496948e1e06d7ee027c2b9584679ef70ccabad8bf0079b6143c13b874",
+  "azlway.cjs": "56cbdc335c28ba731b6fa391de8c2d04098ad82eb935e3bc1ffb22e20c8db0c2",
+  "azlroute-update.json": "74df0ccc9bf925e090fe27f770a5c9079c04262783fa7ce15ed1f08a9d9f23dd"
 }
