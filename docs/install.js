@@ -1,7 +1,7 @@
 const find = selector => document.querySelector(selector);
 const commands = {
-  windows: "curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.3/install.cmd -o \"%TEMP%\\azl-full.cmd\" && call \"%TEMP%\\azl-full.cmd\" && \"%LOCALAPPDATA%\\AzLRoute\\bin\\azlway.exe\"",
-  unix: "curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.3/install.sh -o azl-install.sh && sh azl-install.sh && \"$HOME/.local/bin/azlway\""
+  windows: "curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install.cmd -o \"%TEMP%\\azl-full.cmd\" && call \"%TEMP%\\azl-full.cmd\" && \"%LOCALAPPDATA%\\AzLRoute\\bin\\azlway.exe\"",
+  unix: "curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install.sh -o azl-install.sh && sh azl-install.sh && \"$HOME/.local/bin/azlway\""
 };
 const buttons = document.querySelectorAll("[data-os]");
 const statusLine = find("[role=status]");
@@ -46,10 +46,10 @@ function select(os) {
   }
   find("#more").href = "https://github.com/azrilmln/AzLRoute#first-request";
   find("#more").textContent = "Konfigurasi agen di GitHub ↗";
-  find("#download").href = "https://github.com/azrilmln/AzLRoute/releases/download/v1.3.3/install." + (win ? "cmd" : "sh");
+  find("#download").href = "https://github.com/azrilmln/AzLRoute/releases/download/v1.3.4/install." + (win ? "cmd" : "sh");
   find("#download span").textContent = "Unduh untuk " + os;
   copyLabel.textContent = "Salin perintah " + shell;
-  find("#requirements").textContent = win ? "Windows x64 · GitHub + internet" : "Node.js 24 LTS + curl";
+  find("#requirements").textContent = win ? "Windows x64 · GitHub + internet" : "Node.js 24 LTS + curl · GitHub";
   command.textContent = win ? commands.windows : commands.unix;
   statusLine.textContent = "";
   find("#heading").textContent = "Mulai di " + os;
@@ -58,7 +58,7 @@ function select(os) {
     : "Siapkan Node.js 24 LTS dan curl. Salin perintah ke Terminal, atau unduh install.sh lalu jalankan sh install.sh dari folder unduhan.";
   find("#second").textContent = win
     ? "Buka azlway dan masuk dengan GitHub. Akses diperiksa berkala. Koneksi internet diperlukan."
-    : "Jika memasang dari berkas, jalankan ~/.local/bin/azlway untuk membuka AzLRoute.";
+    : "Jalankan ~/.local/bin/azlway. Buat frasa sandi lokal minimal 10 karakter, lalu masuk dengan GitHub. Internet diperlukan selama pemakaian.";
 }
 buttons.forEach(btn => btn.onclick = () => select(btn.dataset.os));
 preview.onclick = () => showCommand(panel.hidden);
