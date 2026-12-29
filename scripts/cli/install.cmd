@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
-set "AZL_URL=https://github.com/azrilmln/AzLRoute/releases/download/v1.3.2"
+set "AZL_URL=https://github.com/azrilmln/AzLRoute/releases/download/v1.3.3"
 set "AZL_INSTALL=%TEMP%\AzLRoute-%RANDOM%-%RANDOM%-%RANDOM%"
 set "AZL_BIN=%LOCALAPPDATA%\AzLRoute\bin"
 if /I "%~1"=="/portable" (set "AZL_PORTABLE=yes") else (set "AZL_PORTABLE=no")
@@ -10,10 +10,10 @@ if /I not "%PROCESSOR_ARCHITECTURE%"=="AMD64" if /I not "%PROCESSOR_ARCHITEW6432
   exit /b 1
 )
 mkdir "%AZL_INSTALL%" || exit /b 1
-echo AzLRoute Full 1.3.2 - close previous AzLRoute windows before installation.
+echo AzLRoute Full 1.3.3 - close previous AzLRoute windows before installation.
 echo [1/3] Downloading and checking the Windows launcher...
 "%SystemRoot%\System32\curl.exe" --proto "=https" --proto-redir "=https" -fsSL --retry 3 "%AZL_URL%/azlway.exe" -o "%AZL_INSTALL%\azlway.exe" || goto fail
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath (Join-Path $env:AZL_INSTALL 'azlway.exe') -Algorithm SHA256).Hash -ne 'D5A42EE0F8EE4619030382C000C6386AA25205A78312A64C44544BEBD5FCD190'){throw 'Invalid launcher checksum'}" || goto fail
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath (Join-Path $env:AZL_INSTALL 'azlway.exe') -Algorithm SHA256).Hash -ne 'AD216FEB27858A45215969ADD74AA4801A66C70758C894A1C8733C2FCF274BBD'){throw 'Invalid launcher checksum'}" || goto fail
 echo [2/3] Checking runtime. Initial setup downloads around 810 MB and may take several minutes.
 "%AZL_INSTALL%\azlway.exe" --setup || goto fail
 echo [3/3] Checking the installed launcher.
@@ -24,7 +24,7 @@ if /I "%AZL_PORTABLE%"=="no" (
 call :cleanup
 endlocal
 set "PATH=%LOCALAPPDATA%\AzLRoute\bin;%PATH%"
-echo Ready. Use azlway to start, azlway login for GitHub, or azlway status to verify.
+echo Ready. Run azlway. GitHub sign-in and online access are required.
 exit /b 0
 :fail
 echo Installation failed. Check free space, connection and whether AzLRoute is still running.

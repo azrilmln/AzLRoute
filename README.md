@@ -23,20 +23,22 @@ Choose a primary model and one or more backups in **Combos**. Use the combo ID i
 Close AzLRoute, then paste this into **Command Prompt**.
 
 ~~~cmd
-curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.2/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
+curl.exe -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.3/install.cmd -o "%TEMP%\azl-full.cmd" && call "%TEMP%\azl-full.cmd" && "%LOCALAPPDATA%\AzLRoute\bin\azlway.exe"
 ~~~
 
-Run `azlway` next time. Windows checks for signed app updates and stable engines at startup and every six hours. Restart to apply. GitHub sign-in is optional with `azlway login`.
+Run `azlway` next time. Windows checks for signed app updates and stable engines at startup and every six hours. Restart to apply. Windows requires GitHub sign-in and an internet connection. The launcher verifies your plan online while running and stops if access expires. Run `azlway plan` to check your plan or `azlway trial` to request a seven-day trial. Free accounts have one device slot.
+
+The access service records your GitHub ID, handle, account creation date, device key fingerprint, app version, platform and verification time. The owner can review activity, manage seats and suspend access. The access check sends no prompts or provider keys.
 
 ### Linux and macOS
 
 Install [Node.js 24 LTS](https://nodejs.org/) and curl, then run in Terminal.
 
 ~~~sh
-curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.2/install.sh -o azl-install.sh && sh azl-install.sh && "$HOME/.local/bin/azlway"
+curl -fsSL https://github.com/azrilmln/AzLRoute/releases/download/v1.3.3/install.sh -o azl-install.sh && sh azl-install.sh && "$HOME/.local/bin/azlway"
 ~~~
 
-Start again with `~/.local/bin/azlway`. This edition uses manual updates and local dashboard sign-in.
+Start again with `~/.local/bin/azlway`. This edition uses local dashboard sign-in and checks the stable engine channel on launch. Launcher upgrades are manual.
 
 ### First request
 
